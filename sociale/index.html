@@ -289,6 +289,20 @@ h1,h2,h3,.big,.vraag p{font-family:'Glitz','Outfit',system-ui,sans-serif !import
     </ul>
   </details>
 
+  <details class="uitleg" id="bijstortenUitleg">
+    <summary>Zo doe je een spontane bijstorting</summary>
+    <p>Een spontane bijstorting is een extra betaling aan je sociaal verzekeringsfonds, bovenop je gewone kwartaalbijdrage. Je beslist zelf of je het doet en hoeveel je stort.</p>
+    <ol>
+      <li><b>Bereken het bedrag.</b> Vul hierboven je verwachte winst of brutoloon in. Het resultaat zegt hoeveel je nog bijstort om op je echte bijdrage van dit jaar uit te komen.</li>
+      <li><b>Zoek je betaalgegevens.</b> Neem je laatste vervaldagbericht van je fonds. Daarop staan het rekeningnummer van je fonds en jouw gestructureerde mededeling, de cijfercode tussen +++ tekens.</li>
+      <li><b>Schrijf het bedrag over</b> naar dat rekeningnummer, met diezelfde gestructureerde mededeling. Zo weet je fonds dat de betaling van jou komt. Bij de meeste fondsen is dat genoeg. Sommige fondsen vragen dat je de bijstorting eerst meldt in je online klantenzone. Twijfel je, bel of mail je fonds en zeg dat je een spontane bijstorting wil doen.</li>
+      <li><b>Betaal op tijd.</b> Het geld moet uiterlijk op 31 december op de rekening van je fonds staan. Een overschrijving is soms een paar werkdagen onderweg, en eind december zijn er feestdagen. Betaal dus ten laatste rond 20 december.</li>
+      <li><b>Bewaar je betalingsbewijs</b> en bezorg het aan je boekhouder. De bijstorting is een beroepskost van het jaar waarin je ze betaalt.</li>
+    </ol>
+    <p>Twee jaar later maakt je fonds de afrekening op je echte inkomen. Wat je bijgestort hebt, gaat er dan af. Stortte je te veel, dan krijg je het verschil terug.</p>
+    <p class="klein">Wil je liever elk kwartaal wat meer betalen dan één groot bedrag in december? Vraag je fonds dan om je voorlopige bijdrage te verhogen.</p>
+  </details>
+
   <details class="uitleg">
     <summary>Hoofdberoep, bijberoep of bedrijfsleider: wat is het verschil?</summary>
     <ul>
@@ -650,7 +664,7 @@ function bereken(){
     advies = '<b>Je betaalt geen sociale bijdragen.</b> In bijberoep ben je vrijgesteld zolang je inkomen op jaarbasis onder ' + eur0(r.bijMin) + ' blijft. ' +
       (heeftVoorlopig && x.voorlopigTot > 0 ? 'Je fonds rekent je voorlopig wel ' + eur0(x.voorlopigKw) + ' per kwartaal aan. Vraag een verlaging tot nul als je kan aantonen dat je onder de drempel blijft. Anders krijg je het in ' + afrekening + ' terug.' : 'Blijf je inkomen wel volgen: ga je erboven, dan betaal je ' + pct(r.t1) + ' op je hele inkomen.');
   } else if(heeftVoorlopig && verschilKw > CONFIG.verschilKlein){
-    if(kanBijstorten) advies = '<b>Stort vóór 31 december ' + jaar + ' nog ' + eur0(bijstorting) + ' bij op de rekening van je fonds.</b> Dat heet een spontane bijstorting. Dan heb je voor ' + jaar + ' betaald wat je echt verschuldigd bent, en je trekt dat bedrag dit jaar nog af van je belastbaar inkomen. Doe je niets, dan krijg je in ' + afrekening + ' een rekening van ongeveer ' + eur0(verschil) + ' in één keer. Liever spreiden? Vraag je fonds om je voorlopige bijdrage te verhogen tot ' + eur0(x.kwGem) + ' per kwartaal.';
+    if(kanBijstorten) advies = '<b>Stort vóór 31 december ' + jaar + ' nog ' + eur0(bijstorting) + ' bij op de rekening van je fonds.</b> Dat heet een spontane bijstorting. Dan heb je voor ' + jaar + ' betaald wat je echt verschuldigd bent, en je trekt dat bedrag dit jaar nog af van je belastbaar inkomen. Doe je niets, dan krijg je in ' + afrekening + ' een rekening van ongeveer ' + eur0(verschil) + ' in één keer. Liever spreiden? Vraag je fonds om je voorlopige bijdrage te verhogen tot ' + eur0(x.kwGem) + ' per kwartaal. <a href="#bijstortenUitleg" onclick="toonBijstorten();return false" style="color:var(--bordeaux);font-weight:700">Zo doe je een spontane bijstorting ↓</a>';
     else advies = '<b>Zet elk kwartaal ' + eur0(verschilKw) + ' extra opzij</b>, of vraag je fonds om je voorlopige bijdrage te verhogen tot ' + eur0(x.kwGem) + ' per kwartaal. Anders krijg je in ' + afrekening + ' een rekening van ongeveer ' + eur0(verschil) + ' in één keer.';
   } else if(heeftVoorlopig && isPrimo && verschilKw < -CONFIG.verschilKlein){
     advies = '<b>Vraag de starterskorting aan bij je fonds.</b> Dan betaal je je eerste 4 kwartalen voorlopig ' + eur0(x.primoVoorlopigKw) + ' per kwartaal in plaats van ' + eur0(x.voorlopigKw) + '. Vraag je ze niet aan, dan krijg je het verschil pas in ' + afrekening + ' terug.';
@@ -769,6 +783,7 @@ function drukAf(){
   Array.prototype.forEach.call(document.querySelectorAll('details'), function(d){ if(d.id !== 'gebruik') d.open = true; });
   window.print();
 }
+function toonBijstorten(){ var d = $('bijstortenUitleg'); d.open = true; d.scrollIntoView({behavior:'smooth', block:'start'}); meldHoogte(); }
 function naarTrajecten(){ $('trajecten').scrollIntoView({behavior:'smooth', block:'start'}); }
 
 $('jaar').addEventListener('change', function(){ vulStart(); bereken(); });
