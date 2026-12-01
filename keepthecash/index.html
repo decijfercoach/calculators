@@ -1,0 +1,818 @@
+<!doctype html>
+<html lang="nl-BE">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Keep the Cash | De Cijfercoach</title>
+<!--
+  KEEP THE CASH CALCULATOR
+  Hoort bij de gratis challenge Keep the Cash (vijf dagen, maandag tot vrijdag, voor onderneemsters in hoofdberoep).
+  Eén calculator met vijf stappen, één per dag. ?dag=1 tot ?dag=5 opent die stap.
+  Alles wordt bewaard in de browser (localStorage, sleutel CONFIG.opslag). Geen login, niets naar een server.
+  Bewust NIET in de lijst op de overzichtspagina en zonder trajectenblokken (beslissing Kimberley, 01/12/2026).
+  Alle tarieven en teksten staan in CONFIG bovenaan het script.
+-->
+<style>
+@font-face{font-family:'Glitz';src:url('../fonts/glitz.woff2') format('woff2');font-weight:400;font-style:normal;font-display:swap}
+@font-face{font-family:'Outfit';src:url('../fonts/outfit-400.woff2') format('woff2');font-weight:400;font-style:normal;font-display:swap}
+@font-face{font-family:'Outfit';src:url('../fonts/outfit-600.woff2') format('woff2');font-weight:600;font-style:normal;font-display:swap}
+@font-face{font-family:'Outfit';src:url('../fonts/outfit-700.woff2') format('woff2');font-weight:700;font-style:normal;font-display:swap}
+@font-face{font-family:'Outfit';src:url('../fonts/outfit-800.woff2') format('woff2');font-weight:800;font-style:normal;font-display:swap}
+:root{
+  /* brandingpalet (00 Kern/05-merk-en-huisstijl.md): Ivory, Soft Ember, Sky, Rouge, Ember, Midnight, Fuchsia */
+  --creme:#fef0e6;--perzik:#fac196;--lila-licht:#b8c5e6;--bordeaux:#bb2d53;--oranje:#f3925a;--lila:#94a3d3;--roze:#e72687;
+  --ink:#2b1d22;--muted:#6f565d;--line:#fac196;--card:#fff;--shadow:0 10px 30px rgba(187,45,83,.08)
+}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--creme);color:var(--ink);font-family:'Outfit',system-ui,-apple-system,'Segoe UI',Arial,sans-serif;font-size:16px;line-height:1.55}
+b,strong{font-weight:700}
+.wrap{max-width:760px;margin:0 auto;padding:20px 16px 36px}
+a{color:var(--bordeaux)}
+a:focus-visible,button:focus-visible,summary:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid var(--lila);outline-offset:2px}
+.hero{background:var(--perzik);border-radius:24px;padding:28px 24px 24px;margin-bottom:16px}
+.eyebrow{font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:var(--bordeaux);font-weight:700;margin:0 0 8px}
+h1{font-size:clamp(34px,8vw,50px);line-height:1.05;color:var(--ink);margin:0 0 10px}
+.intro{margin:0;font-size:16.5px}
+.bewaarnote{margin:14px 0 0;font-size:14.5px;font-weight:600;color:var(--bordeaux)}
+/* balk met vijf stappen */
+.balk{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin:0 0 16px;position:sticky;top:0;z-index:5;background:var(--creme);padding:8px 0}
+.balk button{font:inherit;font-weight:700;font-size:14.5px;border:1.5px solid var(--lila-licht);background:#fff;color:var(--ink);border-radius:14px;padding:9px 2px;cursor:pointer;min-height:48px;line-height:1.15}
+.balk button .v{display:block;font-size:13px;color:var(--bordeaux);min-height:15px}
+.balk button.af{background:var(--lila-licht)}
+.balk button[aria-current=step]{background:var(--bordeaux);border-color:var(--bordeaux);color:var(--creme)}
+.balk button[aria-current=step] .v{color:var(--creme)}
+/* stappen */
+.stap{background:var(--card);border-radius:20px;box-shadow:var(--shadow);margin-bottom:12px;overflow:hidden}
+.stap-kop{display:flex;width:100%;align-items:center;gap:12px;text-align:left;font:inherit;color:var(--ink);background:none;border:0;padding:18px 20px;cursor:pointer}
+.stap-kop .nr{flex:none;width:40px;height:40px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:var(--creme);color:var(--bordeaux);font-weight:800;font-size:15px;border:1.5px solid var(--perzik)}
+.stap.af .stap-kop .nr{background:var(--bordeaux);color:var(--creme);border-color:var(--bordeaux)}
+.stap-kop .t{flex:1;min-width:0}
+.stap-kop .titel{display:block;font-family:'Glitz','Outfit',system-ui,sans-serif;font-size:21px;line-height:1.15;color:var(--bordeaux);word-spacing:.14em}
+.stap-kop .regel{display:block;font-size:14.5px;color:var(--muted);margin-top:2px}
+.stap-kop .pijl{flex:none;font-size:24px;color:var(--bordeaux);line-height:1}
+.stap.open .stap-kop .pijl{transform:rotate(45deg)}
+.stap-body{padding:0 20px 22px}
+.stap:not(.open) .stap-body{display:none}
+.lbl{display:block;font-weight:600;font-size:15px;margin:0 0 7px}
+.field{margin-bottom:16px}
+.hint{font-size:13.5px;color:var(--muted);margin-top:6px}
+.fout{font-size:14px;color:var(--bordeaux);font-weight:700;margin-top:6px}
+.fout:empty{display:none}
+input[type=text],textarea{width:100%;font:inherit;color:var(--ink);background:var(--creme);border:1.5px solid var(--line);border-radius:12px;padding:12px 13px;outline:none;min-height:48px}
+textarea{min-height:76px;resize:vertical;font-size:15px}
+input:focus,textarea:focus{border-color:var(--lila);box-shadow:0 0 0 3px rgba(148,163,211,.25)}
+input[aria-invalid=true]{border-color:var(--bordeaux)}
+.money,.unit{position:relative}
+.money span{position:absolute;left:13px;top:50%;transform:translateY(-50%);color:var(--muted);pointer-events:none}
+.money input{padding-left:30px;text-align:right;font-weight:600;font-variant-numeric:tabular-nums}
+.unit span{position:absolute;right:13px;top:50%;transform:translateY(-50%);color:var(--muted);pointer-events:none}
+.unit input{padding-right:62px;text-align:right;font-weight:600;font-variant-numeric:tabular-nums}
+.plak{background:var(--creme);border:1.5px dashed var(--lila);border-radius:16px;padding:16px;margin:0 0 18px}
+.melding{font-size:15px;font-weight:700;margin-top:8px}
+.melding.ok{color:var(--ink)}
+.melding.nok{color:var(--bordeaux)}
+.melding:empty{display:none}
+.diensten{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.dienst{border:1.5px solid var(--lila-licht);border-radius:16px;padding:14px 14px 0}
+.dienst h3{font-size:19px;margin:0 0 12px;color:var(--bordeaux)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;background:var(--bordeaux);color:var(--creme);border:0;border-radius:999px;font:inherit;font-weight:700;font-size:15px;padding:11px 18px;cursor:pointer;min-height:44px;text-align:center}
+.btn:hover{background:var(--roze)}
+.btn.ghost{background:#fff;color:var(--bordeaux);border:1.5px solid var(--bordeaux)}
+.btn.ghost:hover{background:var(--creme)}
+.btn.waarschuw{background:var(--roze);color:#fff}
+/* resultaat */
+.result{background:var(--bordeaux);color:var(--creme);border-radius:18px;padding:20px;margin:6px 0 14px}
+.result .label{font-size:14.5px;font-weight:600;margin:0;opacity:.9}
+.big{font-family:'Glitz','Outfit',system-ui,sans-serif;font-size:clamp(36px,9vw,52px);line-height:1.05;margin:6px 0 8px;font-variant-numeric:tabular-nums;word-spacing:.14em}
+.big .per{font-family:'Outfit',system-ui,sans-serif;font-size:.36em;font-weight:600;white-space:nowrap}
+.zin{font-size:16.5px;margin:0}
+.result.leeg .zin{opacity:.92}
+.duo{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:6px 0 10px}
+.duo div{border-radius:14px;padding:12px}
+.duo div:nth-child(1){background:var(--lila-licht);color:var(--ink)}
+.duo div:nth-child(2){background:var(--perzik);color:var(--ink)}
+.duo .k{font-size:13.5px;font-weight:600}
+.duo .v{font-family:'Glitz','Outfit',system-ui,sans-serif;font-size:clamp(28px,7vw,38px);line-height:1.1;font-variant-numeric:tabular-nums}
+.meer{background:rgba(255,255,255,.1);border-radius:14px;padding:0 14px;margin-top:14px}
+.meer summary{cursor:pointer;font-weight:700;padding:12px 0;list-style:none;display:flex;justify-content:space-between}
+.meer summary::-webkit-details-marker{display:none}
+.meer summary::after{content:'+';font-size:22px;line-height:1}
+.meer[open] summary::after{content:'−'}
+.meer[open]{padding-bottom:12px}
+.meer p{margin:0 0 8px;font-size:15px}
+.r{display:flex;justify-content:space-between;gap:10px;padding:3px 0;font-size:15px}
+.r b{white-space:nowrap;font-variant-numeric:tabular-nums}
+.r.tot{border-top:1px solid rgba(254,240,230,.4);margin-top:4px;padding-top:7px;font-weight:700}
+/* blokken onder het resultaat */
+.blok{border-radius:16px;margin:0 0 12px;padding:0 16px}
+.blok summary{cursor:pointer;font-weight:700;color:var(--bordeaux);padding:14px 0;list-style:none;display:flex;justify-content:space-between;gap:10px}
+.blok summary::-webkit-details-marker{display:none}
+.blok summary::after{content:'+';font-size:22px;line-height:1}
+.blok[open] summary::after{content:'−'}
+.blok[open]{padding-bottom:14px}
+.anke{background:var(--creme);border-left:5px solid var(--oranje)}
+.anke p{margin:0 0 10px;font-size:15px}
+.anke ul{margin:0 0 12px;padding-left:20px;font-size:15px}
+.checkin{background:var(--creme);border-left:5px solid var(--lila);padding:14px 16px}
+.checkin h3{font-family:'Outfit',system-ui,sans-serif;font-size:16px;font-weight:700;color:var(--bordeaux);margin:0 0 8px}
+.checkin .zinbox{background:#fff;border-radius:12px;padding:12px 14px;font-size:16px;margin:0 0 10px}
+.klaar{font-weight:700;margin-left:10px;color:var(--bordeaux)}
+.klaar:empty{display:none}
+.tip{font-size:14.5px;background:var(--creme);border-radius:12px;padding:10px 14px;margin:0 0 16px;border-left:4px solid var(--perzik)}
+/* fiche */
+.fiche{border:2px solid var(--lila-licht);border-radius:16px;padding:6px 16px 12px;margin:0 0 14px}
+.fiche h3{font-size:22px;color:var(--bordeaux);margin:10px 0 6px}
+.fr{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:8px 0;border-bottom:1px solid var(--creme);font-size:15.5px}
+.fr:last-child{border-bottom:0}
+.fr b{white-space:nowrap;text-align:right;font-variant-numeric:tabular-nums}
+.fr a{font-weight:600;white-space:nowrap}
+.over{background:var(--lila-licht);border-radius:18px;padding:18px;margin:0 0 14px}
+.over .label{font-weight:700;font-size:15px;margin:0}
+.over .big{color:var(--ink)}
+.over p{margin:0 0 6px;font-size:15px}
+.over p.big{font-size:clamp(36px,9vw,52px);margin:6px 0 8px}
+.stap{scroll-margin-top:80px}
+.knoppen{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 14px}
+/* onderaan */
+.onder{background:#fff;border-radius:20px;box-shadow:var(--shadow);padding:20px;margin-top:22px}
+.onder h2{font-size:22px;color:var(--bordeaux);margin:0 0 6px}
+.onder p{margin:0 0 12px;font-size:15px}
+.code{background:var(--creme);border-radius:12px;padding:12px;font-family:Consolas,monospace;font-size:14px;word-break:break-all;margin:0 0 10px}
+.disclaimer{font-size:13px;color:var(--muted);margin-top:18px}
+.brand{text-align:center;margin-top:18px;font-size:13px;color:var(--muted);letter-spacing:.04em}
+h1,h2,h3{font-family:'Glitz','Outfit',system-ui,sans-serif;font-weight:400;word-spacing:.14em}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+@media (max-width:480px){
+  .diensten{grid-template-columns:1fr}
+  .stap-kop{padding:16px 14px}.stap-body{padding:0 14px 18px}
+  .hero{padding:22px 18px 20px}
+  .btn{flex:1 1 auto}
+  .balk button{font-size:13.5px}
+}
+@media print{
+  @page{margin:14mm}
+  html,body{background:#fff;font-size:11pt}
+  .wrap{max-width:none;padding:0}
+  .balk,.plak,.anke,.checkin,.knoppen,.onder,.stap-kop .pijl,.bewaarnote{display:none !important}
+  .hero{background:none;padding:0;margin:0 0 10px}
+  .stap{box-shadow:none;border:1px solid #ccc;break-inside:avoid}
+  .stap .stap-body{display:block !important}
+  .result{background:#fff !important;color:#000 !important;border:1px solid #ccc}
+  .result .big{color:#bb2d53 !important}
+  .meer{background:#fff}
+  .meer summary::after,.blok summary::after{content:''}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="hero">
+    <p class="eyebrow">De Cijfercoach · Challenge</p>
+    <h1>Keep the Cash</h1>
+    <p class="intro">Elke dag zoek je één cijfer op in je eigen zaak. Vrijdag weet je wat je in <span class="jaarNa">2027</span> per maand wil overhouden.</p>
+    <p class="bewaarnote" id="bewaarnote">Je cijfers blijven op dit toestel staan. Niemand anders ziet ze.</p>
+  </header>
+
+  <nav class="balk" aria-label="De vijf dagen" id="balk"></nav>
+
+  <!-- DAG 1 -->
+  <section class="stap" id="stap1" data-dag="1">
+    <button type="button" class="stap-kop" aria-expanded="false" aria-controls="body1"><span class="nr">1</span><span class="t"><span class="titel">Dag 1 · Je vaste kosten</span><span class="regel" id="regel1"></span></span><span class="pijl" aria-hidden="true">+</span></button>
+    <div class="stap-body" id="body1">
+      <div class="plak">
+        <label class="lbl" for="plakregel">Plak hier de regel die Claude je gaf</label>
+        <textarea id="plakregel" rows="2" placeholder="KTC1 | vaste kosten: 14 | per maand: 1830 | ontvangen: 87120"></textarea>
+        <div class="melding" id="plakmelding" aria-live="polite"></div>
+      </div>
+      <div class="field">
+        <label class="lbl" for="aantal">Aantal vaste kosten op je lijst</label>
+        <input type="text" id="aantal" inputmode="numeric" placeholder="bv. 14" autocomplete="off">
+        <div class="fout" id="aantal-fout"></div>
+      </div>
+      <div class="field">
+        <label class="lbl" for="permaand">Totaal van je vaste kosten per maand, in euro</label>
+        <div class="money"><span aria-hidden="true">€</span><input type="text" id="permaand" inputmode="decimal" placeholder="bv. 1.830" autocomplete="off"></div>
+        <div class="fout" id="permaand-fout"></div>
+      </div>
+      <div class="field">
+        <label class="lbl" for="ontvangen">Totaal ontvangen in <span class="jaar">2026</span>, in euro</label>
+        <div class="money"><span aria-hidden="true">€</span><input type="text" id="ontvangen" inputmode="decimal" placeholder="bv. 87.120" autocomplete="off"></div>
+        <div class="fout" id="ontvangen-fout"></div>
+      </div>
+      <div class="result" id="res1"></div>
+      <details class="blok anke"><summary>Het voorbeeld van Anke</summary>
+        <p>Anke heeft een schoonheidssalon. Haar bankscan gaf dit:</p>
+        <ul><li>14 vaste kosten</li><li>€ 1.830 vaste kosten per maand</li><li>€ 87.120 ontvangen in <span class="jaar">2026</span></li></ul>
+        <p>Dat is € 21.960 vaste kosten per jaar. Van elke 100 euro die binnenkwam, ging 25 euro naar vaste kosten.</p>
+        <button type="button" class="btn ghost ankeknop" data-dag="1">Vul in met het voorbeeld van Anke</button>
+      </details>
+      <div class="blok checkin"><h3>Je check in van vandaag</h3><div class="zinbox" id="checkin1"></div><button type="button" class="btn ghost kopieer" data-bron="checkin1">Kopieer</button><span class="klaar" aria-live="polite"></span></div>
+    </div>
+  </section>
+
+  <!-- DAG 2 -->
+  <section class="stap" id="stap2" data-dag="2">
+    <button type="button" class="stap-kop" aria-expanded="false" aria-controls="body2"><span class="nr">2</span><span class="t"><span class="titel">Dag 2 · Van ontvangen naar omzet</span><span class="regel" id="regel2"></span></span><span class="pijl" aria-hidden="true">+</span></button>
+    <div class="stap-body" id="body2">
+      <div class="field">
+        <label class="lbl" for="ontvangen2">Totaal ontvangen in <span class="jaar">2026</span>, in euro</label>
+        <div class="money"><span aria-hidden="true">€</span><input type="text" id="ontvangen2" inputmode="decimal" placeholder="bv. 87.120" autocomplete="off"></div>
+        <div class="hint">Dit cijfer komt van dag 1. Pas je het hier aan, dan verandert het ook daar.</div>
+        <div class="fout" id="ontvangen2-fout"></div>
+      </div>
+      <div class="field">
+        <label class="lbl" for="btw">Je btw tarief in procent</label>
+        <div class="unit"><input type="text" id="btw" inputmode="decimal" autocomplete="off"><span aria-hidden="true">%</span></div>
+        <div class="hint">Werk je met meerdere btw tarieven, neem dan het tarief van het grootste deel van je omzet.</div>
+        <div class="fout" id="btw-fout"></div>
+      </div>
+      <div class="field">
+        <label class="lbl" for="vorigjaar">Ontvangen in <span class="jaar">2026</span> voor facturen van <span class="jaarVoor">2025</span>, inclusief btw</label>
+        <div class="money"><span aria-hidden="true">€</span><input type="text" id="vorigjaar" inputmode="decimal" placeholder="mag leeg blijven" autocomplete="off"></div>
+        <div class="fout" id="vorigjaar-fout"></div>
+      </div>
+      <div class="field">
+        <label class="lbl" for="openst">Facturen van <span class="jaar">2026</span> die nog niet betaald zijn, exclusief btw</label>
+        <div class="money"><span aria-hidden="true">€</span><input type="text" id="openst" inputmode="decimal" placeholder="mag leeg blijven" autocomplete="off"></div>
+        <div class="fout" id="openst-fout"></div>
+      </div>
+      <div class="result" id="res2"></div>
+      <details class="blok anke"><summary>Het voorbeeld van Anke</summary>
+        <p>Anke rekent 21 procent btw. Ze kreeg in <span class="jaar">2026</span> geen geld meer voor facturen van <span class="jaarVoor">2025</span> en al haar klanten betaalden. Die twee vakken laat ze dus leeg.</p>
+        <p>Op haar rekening kwam € 87.120. Haar omzet is € 72.000. Het verschil is € 15.120: dat is btw.</p>
+        <button type="button" class="btn ghost ankeknop" data-dag="2">Vul in met het voorbeeld van Anke</button>
+      </details>
+      <div class="blok checkin"><h3>Je check in van vandaag</h3><div class="zinbox" id="checkin2"></div><button type="button" class="btn ghost kopieer" data-bron="checkin2">Kopieer</button><span class="klaar" aria-live="polite"></span></div>
+    </div>
+  </section>
+
+  <!-- DAG 3 -->
+  <section class="stap" id="stap3" data-dag="3">
+    <button type="button" class="stap-kop" aria-expanded="false" aria-controls="body3"><span class="nr">3</span><span class="t"><span class="titel">Dag 3 · Wat was nooit van jou</span><span class="regel" id="regel3"></span></span><span class="pijl" aria-hidden="true">+</span></button>
+    <div class="stap-body" id="body3">
+      <div class="field">
+        <label class="lbl" for="sociaal">Sociale bijdragen van je laatste kwartaal, in euro</label>
+        <div class="money"><span aria-hidden="true">€</span><input type="text" id="sociaal" inputmode="decimal" placeholder="bv. 1.900" autocomplete="off"></div>
+        <div class="fout" id="sociaal-fout"></div>
+      </div>
+      <div class="field">
+        <label class="lbl" for="vab">Voorafbetalingen belastingen in heel <span class="jaar">2026</span>, in euro</label>
+        <div class="money"><span aria-hidden="true">€</span><input type="text" id="vab" inputmode="decimal" placeholder="mag leeg blijven" autocomplete="off"></div>
+        <div class="hint">Wil je weten wat je zou moeten voorafbetalen? Gebruik dan mijn <a href="https://decijfercoach.be/calculators/?calc=vab/" target="_blank" rel="noopener">calculator Voorafbetalingen</a>. Die opent in een nieuw tabblad.</div>
+        <div class="fout" id="vab-fout"></div>
+      </div>
+      <div class="result" id="res3"></div>
+      <details class="blok anke"><summary>Het voorbeeld van Anke</summary>
+        <p>Anke betaalt € 1.900 sociale bijdragen per kwartaal. In <span class="jaar">2026</span> deed ze € 11.000 voorafbetalingen.</p>
+        <p>Dat is € 18.600 per jaar, of € 1.550 per maand opzij.</p>
+        <button type="button" class="btn ghost ankeknop" data-dag="3">Vul in met het voorbeeld van Anke</button>
+      </details>
+      <div class="blok checkin"><h3>Je check in van vandaag</h3><div class="zinbox" id="checkin3"></div><button type="button" class="btn ghost kopieer" data-bron="checkin3">Kopieer</button><span class="klaar" aria-live="polite"></span></div>
+    </div>
+  </section>
+
+  <!-- DAG 4 -->
+  <section class="stap" id="stap4" data-dag="4">
+    <button type="button" class="stap-kop" aria-expanded="false" aria-controls="body4"><span class="nr">4</span><span class="t"><span class="titel">Dag 4 · Wat brengt een uur je op</span><span class="regel" id="regel4"></span></span><span class="pijl" aria-hidden="true">+</span></button>
+    <div class="stap-body" id="body4">
+      <div class="diensten">
+        <div class="dienst">
+          <h3>Je drukste dienst</h3>
+          <div class="field"><label class="lbl" for="p1">Prijs exclusief btw, in euro</label><div class="money"><span aria-hidden="true">€</span><input type="text" id="p1" inputmode="decimal" placeholder="bv. 55" autocomplete="off"></div><div class="fout" id="p1-fout"></div></div>
+          <div class="field"><label class="lbl" for="m1">Minuten, alles meegeteld</label><div class="unit"><input type="text" id="m1" inputmode="numeric" placeholder="bv. 90" autocomplete="off"><span aria-hidden="true">min</span></div><div class="fout" id="m1-fout"></div></div>
+          <div class="field"><label class="lbl" for="mat1">Materiaal per keer, in euro</label><div class="money"><span aria-hidden="true">€</span><input type="text" id="mat1" inputmode="decimal" placeholder="mag leeg blijven" autocomplete="off"></div><div class="fout" id="mat1-fout"></div></div>
+        </div>
+        <div class="dienst">
+          <h3>Je liefste dienst</h3>
+          <div class="field"><label class="lbl" for="p2">Prijs exclusief btw, in euro</label><div class="money"><span aria-hidden="true">€</span><input type="text" id="p2" inputmode="decimal" placeholder="bv. 38" autocomplete="off"></div><div class="fout" id="p2-fout"></div></div>
+          <div class="field"><label class="lbl" for="m2">Minuten, alles meegeteld</label><div class="unit"><input type="text" id="m2" inputmode="numeric" placeholder="bv. 40" autocomplete="off"><span aria-hidden="true">min</span></div><div class="fout" id="m2-fout"></div></div>
+          <div class="field"><label class="lbl" for="mat2">Materiaal per keer, in euro</label><div class="money"><span aria-hidden="true">€</span><input type="text" id="mat2" inputmode="decimal" placeholder="mag leeg blijven" autocomplete="off"></div><div class="fout" id="mat2-fout"></div></div>
+        </div>
+      </div>
+      <p class="hint" style="margin:0 0 14px">Alles meegeteld: ook voorbereiden, opruimen en de tijd tussen twee klanten.</p>
+      <div class="result" id="res4"></div>
+      <details class="blok anke"><summary>Het voorbeeld van Anke</summary>
+        <p>Haar drukste dienst is een gelaatsverzorging: € 55, 90 minuten, € 8,50 materiaal. Dat is € 31 per uur.</p>
+        <p>Haar liefste dienst is een manicure: € 38, 40 minuten, € 4 materiaal. Dat is € 51 per uur.</p>
+        <button type="button" class="btn ghost ankeknop" data-dag="4">Vul in met het voorbeeld van Anke</button>
+      </details>
+      <div class="blok checkin"><h3>Je check in van vandaag</h3><div class="zinbox" id="checkin4"></div><button type="button" class="btn ghost kopieer" data-bron="checkin4">Kopieer</button><span class="klaar" aria-live="polite"></span></div>
+    </div>
+  </section>
+
+  <!-- DAG 5 -->
+  <section class="stap" id="stap5" data-dag="5">
+    <button type="button" class="stap-kop" aria-expanded="false" aria-controls="body5"><span class="nr">5</span><span class="t"><span class="titel">Dag 5 · Je cijfer voor <span class="jaarNa">2027</span></span><span class="regel" id="regel5"></span></span><span class="pijl" aria-hidden="true">+</span></button>
+    <div class="stap-body" id="body5">
+      <div class="field">
+        <label class="lbl" for="doel">Wat wil je in <span class="jaarNa">2027</span> per maand overhouden, in euro?</label>
+        <div class="money"><span aria-hidden="true">€</span><input type="text" id="doel" inputmode="decimal" placeholder="bv. 3.000" autocomplete="off"></div>
+        <div class="fout" id="doel-fout"></div>
+      </div>
+      <div class="over" id="over"></div>
+      <div class="fiche" id="fiche"></div>
+      <div class="knoppen">
+        <button type="button" class="btn kopieer" data-bron="ficheTekst">Kopieer mijn fiche</button>
+        <button type="button" class="btn ghost" onclick="window.print()">Bewaar als pdf of druk af</button>
+        <span class="klaar" aria-live="polite"></span>
+      </div>
+      <p class="hint" style="margin-top:-6px">Je fiche wordt gewone tekst. Die kan je zo in Claude plakken.</p>
+      <details class="blok anke"><summary>Het voorbeeld van Anke</summary>
+        <p>Anke had in <span class="jaar">2026</span> € 72.000 omzet. Daar gaat € 21.960 vaste kosten af en € 18.600 die ze opzij zet. Dan blijft er € 31.440 over, of € 2.620 per maand.</p>
+        <p>Ze wil in <span class="jaarNa">2027</span> elke maand € 3.000 overhouden. Dat is € 380 per maand meer dan nu.</p>
+        <button type="button" class="btn ghost ankeknop" data-dag="5">Vul in met het voorbeeld van Anke</button>
+      </details>
+      <div class="blok checkin"><h3>Je check in van vandaag</h3><div class="zinbox" id="checkin5"></div><button type="button" class="btn ghost kopieer" data-bron="checkin5">Kopieer</button><span class="klaar" aria-live="polite"></span></div>
+    </div>
+  </section>
+
+  <!-- ONDERAAN -->
+  <section class="onder" aria-labelledby="h-ander">
+    <h2 id="h-ander">Verder werken op een ander toestel</h2>
+    <p>Wil je op je gsm verder werken wat je op je laptop begon? Toon je bewaarcode, kopieer ze en plak ze op je andere toestel hieronder.</p>
+    <div class="knoppen"><button type="button" class="btn ghost" id="btnCode">Toon mijn bewaarcode</button></div>
+    <div id="codeVak" hidden>
+      <div class="code" id="codeTekst"></div>
+      <div class="knoppen"><button type="button" class="btn kopieer" data-bron="codeTekst">Kopieer</button><span class="klaar" aria-live="polite"></span></div>
+    </div>
+    <div class="field">
+      <label class="lbl" for="codeIn">Plak je bewaarcode</label>
+      <textarea id="codeIn" rows="2" placeholder="KTCB1;..."></textarea>
+      <div class="melding" id="codemelding" aria-live="polite"></div>
+    </div>
+    <div class="knoppen" style="margin-top:20px">
+      <button type="button" class="btn ghost" onclick="window.print()">Bewaar als pdf of druk af</button>
+      <button type="button" class="btn ghost" id="btnWis">Wis alles</button>
+    </div>
+    <p class="disclaimer">Deze calculator rekent met de cijfers die jij invult. Hij vervangt geen advies van je boekhouder. Je cijfers gaan nergens heen: ze staan enkel in deze browser.</p>
+  </section>
+  <p class="brand">DE CIJFERCOACH</p>
+  <textarea id="ficheTekst" class="sr" aria-hidden="true" tabindex="-1" readonly></textarea>
+</div>
+
+<script>
+/* ============================== CONFIG ============================== */
+var CONFIG = {
+  /* Het enige tarief in deze calculator. Laatst gecontroleerd: 01/12/2026.
+     Bronnen: https://www.vlaio.be/nl/begeleiding-advies/start/opstart-van-je-onderneming/btw-belasting-op-de-toegevoegde-waarde
+              https://www.accountable.eu/nl-be/help-center/welke-btw-tarieven-gelden-er-in-belgie/
+     Normaal tarief 21%, verlaagde tarieven 12% en 6%. */
+  btwStandaard: 21,
+  btwGecontroleerd: '01/12/2026',
+  jaar: 2026,            /* het jaar waarvan ze de cijfers opzoekt */
+  doeljaar: 2027,        /* het jaar van haar doel */
+  opslag: 'dcc-keepthecash-v1',
+  codePrefix: 'KTCB1',
+  vab: 'https://decijfercoach.be/calculators/?calc=vab/',
+  velden: ['aantal','permaand','ontvangen','btw','vorigjaar','openst','sociaal','vab','p1','m1','mat1','p2','m2','mat2','doel'],
+  anke: {
+    1: {aantal:'14', permaand:'1.830', ontvangen:'87.120'},
+    2: {ontvangen:'87.120', btw:'21', vorigjaar:'', openst:''},
+    3: {sociaal:'1.900', vab:'11.000'},
+    4: {p1:'55', m1:'90', mat1:'8,5', p2:'38', m2:'40', mat2:'4'},
+    5: {doel:'3.000'}   /* doel van Anke: zelf gekozen voorbeeld, niet uit de briefing */
+  }
+};
+/* ==================================================================== */
+
+var $ = function(id){ return document.getElementById(id); };
+var S = {};            /* de ingevulde waarden, zoals getypt */
+var gezien = {};       /* welke stappen al eens open stonden */
+var opslagOk = true;
+var open = 0;
+
+/* getal lezen zoals een Belg het typt: 1.830 of 1830 of 8,50 of € 1.830,00 */
+function leesGetal(v){
+  v = String(v == null ? '' : v).replace(/[€%\s ]/g,'');
+  if(v === '') return null;
+  if(/^[-−–]/.test(v)) return -1;          /* negatief: aparte melding */
+  if(!/^[0-9.,]+$/.test(v)) return NaN;
+  if(v.indexOf(',') > -1){ v = v.replace(/\./g,'').replace(',', '.'); if((v.match(/\./g)||[]).length > 1) return NaN; }
+  else if((v.match(/\./g)||[]).length > 1 || /\.\d{3}$/.test(v)){ v = v.replace(/\./g,''); }
+  var n = parseFloat(v);
+  return isFinite(n) ? n : NaN;
+}
+/* soepeler voor de plakregel van Claude: 87,120 en 87.120 zijn allebei duizendtallen */
+function leesPlakGetal(v){
+  v = String(v).replace(/[€\s ]/g,'');
+  if(!/^[0-9.,]+$/.test(v) || !/\d/.test(v)) return NaN;
+  var punt = v.lastIndexOf('.'), komma = v.lastIndexOf(',');
+  if(punt > -1 && komma > -1){
+    var dec = punt > komma ? '.' : ',', dui = dec === '.' ? ',' : '.';
+    v = v.split(dui).join('').replace(dec, '.');
+  } else if(komma > -1 || punt > -1){
+    var t = komma > -1 ? ',' : '.', delen = v.split(t);
+    if(delen.length > 2 || delen[delen.length-1].length === 3) v = delen.join('');
+    else v = delen.join('.');
+  }
+  var n = parseFloat(v);
+  return isFinite(n) ? n : NaN;
+}
+function eur0(n){ return (n < -0.5 ? '− ' : '') + '€ ' + Math.abs(Math.round(n)).toLocaleString('nl-BE'); }
+function getal0(n){ return Math.round(n).toLocaleString('nl-BE'); }
+function mooi(n){ return n.toLocaleString('nl-BE',{maximumFractionDigits:2}); }
+
+/* één veld controleren; geeft {ok, n} terug en zet de foutmelding */
+var REGELS = {
+  aantal:{geheel:true}, m1:{groterDanNul:true}, m2:{groterDanNul:true}, btw:{max:100}
+};
+function veld(id, foutId){
+  var r = REGELS[id] || {}, raw = S[id], n = leesGetal(raw), msg = '';
+  if(n === null) n = null;
+  else if(n === -1 && /^[-−–]/.test(String(raw).trim())) msg = 'Een negatief getal kan hier niet. Vul het bedrag in zonder minteken.';
+  else if(isNaN(n)) msg = 'Vul enkel cijfers in, bijvoorbeeld 1.830 of 8,50.';
+  else if(r.geheel && n % 1 !== 0) msg = 'Vul een heel getal in, bijvoorbeeld 14.';
+  else if(r.groterDanNul && n === 0) msg = 'Vul meer dan 0 minuten in.';
+  else if(r.max != null && n > r.max) msg = 'Vul een tarief tussen 0 en 100 in.';
+  var fid = foutId || id + '-fout';
+  if($(fid)) $(fid).textContent = msg;
+  var inp = $(id === 'ontvangen' && foutId ? 'ontvangen2' : id);
+  if(inp) inp.setAttribute('aria-invalid', msg ? 'true' : 'false');
+  return msg ? {ok:false, fout:true} : (n === null ? {ok:false, leeg:true} : {ok:true, n:n});
+}
+
+/* ------------------------- berekeningen ------------------------- */
+function reken(){
+  var R = {};
+  var a = veld('aantal'), pm = veld('permaand'), o = veld('ontvangen');
+  veld('ontvangen','ontvangen2-fout');
+  R.aantal = a.ok ? a.n : null;
+  R.vastJaar = pm.ok ? pm.n * 12 : null;
+  R.ontvangen = o.ok ? o.n : null;
+  R.dag1 = a.ok && pm.ok && o.ok;
+  R.per100 = (R.dag1 && o.n > 0) ? Math.round(R.vastJaar / o.n * 100) : null;
+  R.fout1 = !!(a.fout || pm.fout || o.fout);
+
+  var b = veld('btw'), vj = veld('vorigjaar'), os = veld('openst');
+  var btw = b.ok ? b.n : (b.leeg ? CONFIG.btwStandaard : null);
+  R.btw = btw;
+  R.fout2 = !!(o.fout || b.fout || vj.fout || os.fout);
+  if(o.ok && btw !== null && !vj.fout && !os.fout){
+    R.omzet = (o.n - (vj.ok ? vj.n : 0)) / (1 + btw/100) + (os.ok ? os.n : 0);
+    R.verschil = o.n - R.omzet;
+    R.vorigjaar = vj.ok ? vj.n : 0; R.openst = os.ok ? os.n : 0;
+  } else R.omzet = null;
+
+  var s = veld('sociaal'), v = veld('vab');
+  R.fout3 = !!(s.fout || v.fout);
+  if(s.ok && !v.fout){ R.vabJaar = v.ok ? v.n : 0; R.opzijJaar = s.n*4 + R.vabJaar; R.opzijMaand = R.opzijJaar/12; R.sociaal = s.n; }
+  else R.opzijMaand = null;
+
+  R.uur = [null,null]; R.fout4 = false;
+  [1,2].forEach(function(i){
+    var p = veld('p'+i), m = veld('m'+i), mt = veld('mat'+i);
+    if(p.fout || m.fout || mt.fout) R.fout4 = true;
+    if(p.ok && m.ok && !mt.fout) R.uur[i-1] = (p.n - (mt.ok ? mt.n : 0)) / m.n * 60;
+  });
+
+  var d = veld('doel');
+  R.fout5 = !!d.fout;
+  R.doel = d.ok ? d.n : null;
+  R.overMaand = (R.omzet !== null && R.vastJaar !== null && R.opzijMaand !== null) ? (R.omzet - R.vastJaar - R.opzijJaar)/12 : null;
+  return R;
+}
+
+function isAf(R){
+  return {
+    1: R.dag1,
+    2: R.omzet !== null && !R.fout2 && !!gezien[2],
+    3: R.opzijMaand !== null && !R.fout3,
+    4: R.uur[0] !== null && R.uur[1] !== null && !R.fout4,
+    5: R.doel !== null
+  };
+}
+
+function leegRes(el, tekst){ el.className = 'result leeg'; el.innerHTML = '<p class="zin">' + tekst + '</p>'; }
+function foutTekst(){ return 'Kijk de rode melding hierboven na. Dan reken ik verder.'; }
+
+function toon(){
+  var R = reken(), af = isAf(R), J = CONFIG.jaar;
+
+  /* dag 1 */
+  if(R.fout1) leegRes($('res1'), foutTekst());
+  else if(R.dag1 && R.per100 !== null){
+    $('res1').className = 'result';
+    $('res1').innerHTML = '<p class="label">Je vaste kosten per jaar</p><p class="big">' + eur0(R.vastJaar) + '</p>' +
+      '<p class="zin">Van elke 100 euro die binnenkwam, ging ' + R.per100 + ' euro naar vaste kosten.</p>' +
+      '<details class="meer"><summary>Zo reken ik</summary>' +
+      '<div class="r"><span>Vaste kosten per maand</span><b>' + eur0(R.vastJaar/12) + '</b></div>' +
+      '<div class="r"><span>× 12 maanden</span><b>' + eur0(R.vastJaar) + '</b></div>' +
+      '<div class="r"><span>Ontvangen in ' + J + '</span><b>' + eur0(R.ontvangen) + '</b></div>' +
+      '<div class="r tot"><span>Vaste kosten ÷ ontvangen × 100</span><b>' + R.per100 + ' euro</b></div>' +
+      '<p style="margin-top:10px">Ontvangen is alles wat op je zakelijke rekening binnenkwam, met de btw erbij. Morgen haal je die btw eruit.</p></details>';
+  } else if(R.dag1) leegRes($('res1'), 'Je vaste kosten per jaar zijn ' + eur0(R.vastJaar) + '. Vul bij ontvangen een bedrag hoger dan 0 in, dan zie je hoeveel van elke 100 euro naar vaste kosten ging.');
+  else leegRes($('res1'), 'Plak de regel van Claude of vul de drie vakken in. Dan zie je hier je vaste kosten per jaar.');
+  $('regel1').textContent = R.dag1 ? '✓ ' + eur0(R.vastJaar) + ' vaste kosten per jaar' : 'Nog te doen';
+  $('checkin1').textContent = 'Mijn bankscan vond ' + (R.aantal !== null ? getal0(R.aantal) : '...') + ' vaste kosten.';
+
+  /* dag 2 */
+  if(R.fout2) leegRes($('res2'), foutTekst());
+  else if(R.omzet !== null){
+    $('res2').className = 'result';
+    $('res2').innerHTML = '<p class="label">Je omzet van ' + J + '</p><p class="big">' + eur0(R.omzet) + '</p>' +
+      '<p class="zin">Op je rekening kwam ' + eur0(R.ontvangen) + '. Het verschil is ' + eur0(Math.abs(R.verschil)) + '.</p>' +
+      '<details class="meer"><summary>Zo reken ik</summary>' +
+      '<div class="r"><span>Ontvangen in ' + J + '</span><b>' + eur0(R.ontvangen) + '</b></div>' +
+      (R.vorigjaar ? '<div class="r"><span>Min wat je kreeg voor facturen van ' + (J-1) + '</span><b>' + eur0(-R.vorigjaar) + '</b></div>' : '') +
+      '<div class="r"><span>Gedeeld door ' + mooi(1 + R.btw/100) + ' (zonder ' + mooi(R.btw) + ' procent btw)</span><b>' + eur0((R.ontvangen - R.vorigjaar)/(1+R.btw/100)) + '</b></div>' +
+      (R.openst ? '<div class="r"><span>Plus facturen van ' + J + ' die nog openstaan</span><b>' + eur0(R.openst) + '</b></div>' : '') +
+      '<div class="r tot"><span>Je omzet van ' + J + '</span><b>' + eur0(R.omzet) + '</b></div>' +
+      '<p style="margin-top:10px">Omzet is wat je in ' + J + ' verkocht, zonder btw. De btw was nooit van jou: die stort je door aan de staat. Laat je het btw tarief leeg, dan reken ik met ' + CONFIG.btwStandaard + ' procent.</p></details>';
+  } else leegRes($('res2'), 'Vul bovenaan je totaal ontvangen in. Dan zie je hier je omzet.');
+  $('regel2').textContent = af[2] ? '✓ ' + eur0(R.omzet) + ' omzet' : 'Nog te doen';
+  $('checkin2').textContent = 'Mijn cijfer van vandaag verraste me omdat ...';
+
+  /* dag 3 */
+  if(R.fout3) leegRes($('res3'), foutTekst());
+  else if(R.opzijMaand !== null){
+    $('res3').className = 'result';
+    $('res3').innerHTML = '<p class="label">Per maand opzij</p><p class="big">' + eur0(R.opzijMaand) + '</p>' +
+      '<p class="zin">Per jaar is dat ' + eur0(R.opzijJaar) + '. Dit is wat je in ' + J + ' betaalde. Stijgt je winst, dan stijgt dit bedrag mee.</p>' +
+      '<details class="meer"><summary>Zo reken ik</summary>' +
+      '<div class="r"><span>Sociale bijdragen × 4 kwartalen</span><b>' + eur0(R.sociaal*4) + '</b></div>' +
+      '<div class="r"><span>Plus voorafbetalingen</span><b>' + eur0(R.vabJaar) + '</b></div>' +
+      '<div class="r"><span>Samen per jaar</span><b>' + eur0(R.opzijJaar) + '</b></div>' +
+      '<div class="r tot"><span>÷ 12 maanden</span><b>' + eur0(R.opzijMaand) + '</b></div>' +
+      '<p style="margin-top:10px">Dit geld kwam op je rekening, maar het was nooit van jou. Zet het elke maand apart, dan schrik je niet van een rekening.</p></details>';
+  } else leegRes($('res3'), 'Vul je sociale bijdragen van je laatste kwartaal in. Dan zie je hier wat je per maand opzij zet.');
+  $('regel3').textContent = af[3] ? '✓ ' + eur0(R.opzijMaand) + ' per maand opzij' : 'Nog te doen';
+  $('checkin3').textContent = 'Ik heb een aparte rekening om opzij te zetten: ja of nog niet.';
+
+  /* dag 4 */
+  var u1 = R.uur[0], u2 = R.uur[1];
+  if(R.fout4) leegRes($('res4'), foutTekst());
+  else if(u1 !== null || u2 !== null){
+    var zin;
+    if(u1 !== null && u2 !== null){
+      var vers = Math.round(u2) - Math.round(u1);
+      if(vers === 0) zin = 'Allebei brengen ze per uur evenveel op.';
+      else if(vers > 0) zin = 'Je liefste dienst brengt per uur ' + eur0(vers) + ' meer op dan je drukste dienst.';
+      else zin = 'Je drukste dienst brengt per uur ' + eur0(-vers) + ' meer op dan je liefste dienst.';
+    } else zin = 'Vul ook je ' + (u1 === null ? 'drukste' : 'liefste') + ' dienst in. Dan zie je welke per uur meer opbrengt.';
+    if((u1 !== null && u1 < 0) || (u2 !== null && u2 < 0)) zin += ' Let op: een dienst met een minteken kost je meer materiaal dan hij opbrengt.';
+    $('res4').className = 'result';
+    $('res4').innerHTML = '<p class="label">Wat een uur je opbrengt</p><div class="duo">' +
+      '<div><span class="k">Je drukste dienst</span><div class="v">' + (u1 !== null ? eur0(u1) : '...') + '</div><span class="k">per uur</span></div>' +
+      '<div><span class="k">Je liefste dienst</span><div class="v">' + (u2 !== null ? eur0(u2) : '...') + '</div><span class="k">per uur</span></div></div>' +
+      '<p class="zin">' + zin + '</p>' +
+      '<details class="meer"><summary>Zo reken ik</summary><p>Prijs min materiaal, gedeeld door het aantal minuten, maal 60. Zo zie je wat één uur van jouw tijd opbrengt, nog voor je vaste kosten.</p>' +
+      '<p>Tel je minuten eerlijk. De minuten rond een behandeling betaalt niemand apart. Je werkt ze wel.</p></details>';
+  } else leegRes($('res4'), 'Vul per dienst de prijs en de minuten in. Dan zie je hier wat een uur je opbrengt.');
+  $('regel4').textContent = af[4] ? '✓ ' + eur0(u1) + ' en ' + eur0(u2) + ' per uur' : 'Nog te doen';
+  $('checkin4').textContent = 'Mijn best betaalde uur is ...';
+
+  /* dag 5 */
+  toonFiche(R, af);
+  $('regel5').textContent = af[5] ? '✓ Doel ' + eur0(R.doel) + ' per maand' : 'Nog te doen';
+  $('checkin5').textContent = 'Mijn grootste win van deze week is ... en in ' + CONFIG.doeljaar + ' wil ik elke maand ... overhouden.';
+
+  /* stappen en balk */
+  for(var d = 1; d <= 5; d++){
+    $('stap'+d).classList.toggle('af', !!af[d]);
+    var b = $('balk').children[d-1];
+    b.classList.toggle('af', !!af[d]);
+    b.querySelector('.v').textContent = af[d] ? '✓' : '';
+    b.setAttribute('aria-label', 'Dag ' + d + (af[d] ? ', klaar' : ''));
+  }
+  return {R:R, af:af};
+}
+
+function nogInTeVullen(dag){ return '<a href="?dag=' + dag + '" data-ga="' + dag + '">nog in te vullen</a>'; }
+function toonFiche(R, af){
+  var J = CONFIG.jaar, DJ = CONFIG.doeljaar;
+  var rij = function(k, v){ return '<div class="fr"><span>' + k + '</span>' + (v.indexOf('<a') === 0 ? v : '<b>' + v + '</b>') + '</div>'; };
+  var html = '<h3>Je cijferfiche</h3>' +
+    rij('Aantal vaste kosten', R.aantal !== null ? getal0(R.aantal) : nogInTeVullen(1)) +
+    rij('Vaste kosten per jaar', R.vastJaar !== null ? eur0(R.vastJaar) : nogInTeVullen(1)) +
+    rij('Ontvangen in ' + J, R.ontvangen !== null ? eur0(R.ontvangen) : nogInTeVullen(1)) +
+    rij('Omzet van ' + J, R.omzet !== null ? eur0(R.omzet) : nogInTeVullen(2)) +
+    rij('Per maand opzij', R.opzijMaand !== null ? eur0(R.opzijMaand) : nogInTeVullen(3)) +
+    rij('Per uur, je drukste dienst', R.uur[0] !== null ? eur0(R.uur[0]) : nogInTeVullen(4)) +
+    rij('Per uur, je liefste dienst', R.uur[1] !== null ? eur0(R.uur[1]) : nogInTeVullen(4)) +
+    rij('Mijn doel voor ' + DJ + ', per maand', R.doel !== null ? eur0(R.doel) : '<a href="#doel" data-focus="doel">nog in te vullen</a>');
+  $('fiche').innerHTML = html;
+
+  var o = $('over');
+  if(R.fout5){ o.innerHTML = '<p>' + foutTekst() + '</p>'; }
+  else if(R.overMaand !== null){
+    var t = '<p class="label">Wat er in ' + J + ' per maand overbleef na je vaste kosten en wat je opzij zet</p><p class="big">' + eur0(R.overMaand) + ' <span class="per">per maand</span></p>';
+    if(R.doel !== null){
+      var v = Math.round(R.doel) - Math.round(R.overMaand);
+      t += '<p><b>' + (v > 0 ? 'Je doel ligt ' + eur0(v) + ' per maand hoger dan wat er in ' + J + ' overbleef.' : v < 0 ? 'Er bleef in ' + J + ' al ' + eur0(-v) + ' per maand meer over dan je doel.' : 'Er bleef in ' + J + ' precies je doel over.') + '</b></p>';
+    } else t += '<p>Vul je doel in, dan zie je het verschil.</p>';
+    t += '<p>Je materiaal en andere kosten die elke maand verschillen, zitten hier nog niet in.</p>';
+    o.innerHTML = t;
+  } else {
+    var mis = [];
+    if(R.omzet === null) mis.push(nogInTeVullen(2).replace('nog in te vullen','je omzet (dag 2)'));
+    if(R.vastJaar === null) mis.push(nogInTeVullen(1).replace('nog in te vullen','je vaste kosten (dag 1)'));
+    if(R.opzijMaand === null) mis.push(nogInTeVullen(3).replace('nog in te vullen','wat je opzij zet (dag 3)'));
+    o.innerHTML = '<p class="label">Wat er in ' + J + ' per maand overbleef na je vaste kosten en wat je opzij zet</p><p>Hiervoor heb ik nog nodig: ' + mis.join(', ') + '.</p>';
+  }
+
+  /* gewone tekst om in Claude te plakken */
+  var g = function(n){ return n === null ? 'nog in te vullen' : eur0(n).replace(' ',' '); };
+  $('ficheTekst').value = [
+    'Mijn cijferfiche Keep the Cash',
+    'Aantal vaste kosten: ' + (R.aantal !== null ? getal0(R.aantal) : 'nog in te vullen'),
+    'Vaste kosten per jaar: ' + g(R.vastJaar),
+    'Ontvangen in ' + J + ' (met btw): ' + g(R.ontvangen),
+    'Omzet van ' + J + ' (excl. btw): ' + g(R.omzet),
+    'Per maand opzij voor sociale bijdragen en voorafbetalingen: ' + g(R.opzijMaand),
+    'Opbrengst per uur van mijn drukste dienst: ' + g(R.uur[0]),
+    'Opbrengst per uur van mijn liefste dienst: ' + g(R.uur[1]),
+    'Wat er in ' + J + ' per maand overbleef na vaste kosten en opzij zetten: ' + g(R.overMaand) + ' (materiaal en wisselende kosten zitten hier nog niet in)',
+    'Mijn doel voor ' + DJ + ', per maand: ' + g(R.doel)
+  ].join('\n');
+}
+
+/* ------------------------- bewaren ------------------------- */
+function bewaar(){
+  if(!opslagOk) return;
+  try{ localStorage.setItem(CONFIG.opslag, JSON.stringify({v:S, gezien:gezien})); }
+  catch(e){ opslagOk = false; $('bewaarnote').textContent = 'Deze browser bewaart je cijfers niet. Gebruik onderaan je bewaarcode om ze mee te nemen.'; }
+}
+function laad(){
+  try{
+    var d = JSON.parse(localStorage.getItem(CONFIG.opslag) || 'null');
+    if(d && d.v){ S = d.v; gezien = d.gezien || {}; }
+  }catch(e){ opslagOk = false; $('bewaarnote').textContent = 'Deze browser bewaart je cijfers niet. Gebruik onderaan je bewaarcode om ze mee te nemen.'; }
+  if(S.btw == null) S.btw = String(CONFIG.btwStandaard);
+}
+function vulVelden(){
+  CONFIG.velden.forEach(function(k){ if($(k)) $(k).value = S[k] == null ? '' : S[k]; });
+  $('ontvangen2').value = S.ontvangen == null ? '' : S.ontvangen;
+}
+
+/* ------------------------- openen en sluiten ------------------------- */
+function openStap(d, scroll){
+  open = d;
+  if(d === 2 && !gezien[2]){ gezien[2] = true; bewaar(); }
+  for(var i = 1; i <= 5; i++){
+    var st = $('stap'+i), on = i === d;
+    st.classList.toggle('open', on);
+    st.querySelector('.stap-kop').setAttribute('aria-expanded', on ? 'true' : 'false');
+    var b = $('balk').children[i-1];
+    if(on) b.setAttribute('aria-current','step'); else b.removeAttribute('aria-current');
+  }
+  try{ history.replaceState(null, '', '?dag=' + d); }catch(e){}
+  toon();
+  if(scroll) $('stap'+d).scrollIntoView({behavior:'smooth', block:'start'});
+}
+
+/* ------------------------- plakregel van Claude ------------------------- */
+function leesPlakregel(tekst){
+  var t = String(tekst).replace(/ /g,' ');
+  var num = '(€?\\s*\\d[\\d.,\\s]*\\d|€?\\s*\\d)';
+  var zoek = function(label){ var m = t.match(new RegExp(label + '\\s*[:=]?\\s*' + num, 'i')); return m ? leesPlakGetal(m[1]) : NaN; };
+  var a = zoek('vaste\\s*kosten'), pm = zoek('per\\s*maand'), o = zoek('ontvangen');
+  if(isNaN(a) || isNaN(pm) || isNaN(o) || a % 1 !== 0) return null;
+  return {aantal:a, permaand:pm, ontvangen:o};
+}
+function verwerkPlak(){
+  var t = $('plakregel').value.trim(), m = $('plakmelding');
+  if(!t){ m.textContent = ''; return; }
+  var r = leesPlakregel(t);
+  if(r){
+    S.aantal = mooi(r.aantal); S.permaand = mooi(r.permaand); S.ontvangen = mooi(r.ontvangen);
+    vulVelden(); bewaar(); toon();
+    m.className = 'melding ok'; m.textContent = 'Gelukt, je cijfers staan erin.';
+  } else {
+    m.className = 'melding nok'; m.textContent = 'Ik herken deze regel niet. Vul de drie vakken hieronder zelf in.';
+  }
+}
+
+/* ------------------------- bewaarcode ------------------------- */
+function maakCode(){
+  return CONFIG.codePrefix + ';' + CONFIG.velden.map(function(k){ return String(S[k] == null ? '' : S[k]).replace(/[;\s]/g,''); }).join(';') + ';' + (gezien[2] ? '1' : '0');
+}
+function leesCode(t){
+  t = String(t).trim().replace(/\s/g,'');
+  var d = t.split(';');
+  if(d[0].toUpperCase() !== CONFIG.codePrefix || d.length !== CONFIG.velden.length + 2) return false;
+  CONFIG.velden.forEach(function(k, i){ S[k] = d[i+1]; });
+  if(d[d.length-1] === '1') gezien[2] = true;
+  return true;
+}
+
+/* ------------------------- kopiëren ------------------------- */
+function kopieer(tekst, knop){
+  var klaar = knop.parentNode.querySelector('.klaar');
+  var meld = function(ok){ if(klaar){ klaar.textContent = ok ? 'Gekopieerd' : 'Kopiëren lukte niet. Selecteer de tekst en kopieer hem zelf.'; setTimeout(function(){ klaar.textContent=''; }, 2500); } };
+  var oud = function(){
+    var ta = document.createElement('textarea'); ta.value = tekst; ta.setAttribute('readonly',''); ta.style.position='fixed'; ta.style.top='-1000px';
+    document.body.appendChild(ta); ta.select(); var ok = false; try{ ok = document.execCommand('copy'); }catch(e){} document.body.removeChild(ta); meld(ok);
+  };
+  if(navigator.clipboard && window.isSecureContext){ navigator.clipboard.writeText(tekst).then(function(){ meld(true); }, oud); }
+  else oud();
+}
+
+/* twee keer klikken voor iets dat je cijfers vervangt (geen pop-up) */
+function bevestig(knop, vraag, doe){
+  if(knop.dataset.vraag === '1'){ knop.dataset.vraag = ''; knop.textContent = knop.dataset.oud; knop.classList.remove('waarschuw'); doe(); return; }
+  knop.dataset.oud = knop.textContent; knop.dataset.vraag = '1'; knop.textContent = vraag; knop.classList.add('waarschuw');
+  setTimeout(function(){ if(knop.dataset.vraag === '1'){ knop.dataset.vraag=''; knop.textContent = knop.dataset.oud; knop.classList.remove('waarschuw'); } }, 5000);
+}
+
+/* ------------------------- starten ------------------------- */
+(function(){
+  document.querySelectorAll('.jaar').forEach(function(e){ e.textContent = CONFIG.jaar; });
+  document.querySelectorAll('.jaarVoor').forEach(function(e){ e.textContent = CONFIG.jaar - 1; });
+  document.querySelectorAll('.jaarNa').forEach(function(e){ e.textContent = CONFIG.doeljaar; });
+  var balk = $('balk');
+  for(var d = 1; d <= 5; d++){
+    var b = document.createElement('button'); b.type = 'button'; b.dataset.dag = d;
+    b.innerHTML = 'Dag ' + d + '<span class="v"></span>';
+    b.addEventListener('click', function(){ openStap(+this.dataset.dag, true); });
+    balk.appendChild(b);
+  }
+  document.querySelectorAll('.stap-kop').forEach(function(k){
+    k.addEventListener('click', function(){ var d = +k.parentNode.dataset.dag; openStap(d, false); });
+  });
+
+  laad(); vulVelden();
+
+  CONFIG.velden.concat(['ontvangen2']).forEach(function(k){
+    var el = $(k); if(!el) return;
+    el.addEventListener('input', function(){
+      var sleutel = k === 'ontvangen2' ? 'ontvangen' : k;
+      S[sleutel] = el.value;
+      if(k === 'ontvangen2') $('ontvangen').value = el.value;
+      if(k === 'ontvangen') $('ontvangen2').value = el.value;
+      bewaar(); toon();
+    });
+    el.addEventListener('blur', function(){
+      var n = leesGetal(el.value);
+      if(n !== null && !isNaN(n) && n >= 0){ el.value = mooi(n); S[k === 'ontvangen2' ? 'ontvangen' : k] = el.value; if(k==='ontvangen2') $('ontvangen').value = el.value; if(k==='ontvangen') $('ontvangen2').value = el.value; bewaar(); }
+    });
+  });
+
+  $('plakregel').addEventListener('input', verwerkPlak);
+  $('plakregel').addEventListener('paste', function(){ setTimeout(verwerkPlak, 0); });
+
+  document.querySelectorAll('.ankeknop').forEach(function(knop){
+    knop.addEventListener('click', function(){
+      var d = +knop.dataset.dag, A = CONFIG.anke[d];
+      var heeftEigen = Object.keys(A).some(function(k){ return S[k] && String(S[k]).trim() !== '' && String(S[k]) !== A[k] && !(k === 'btw' && S[k] === String(CONFIG.btwStandaard)); });
+      var doe = function(){ Object.keys(A).forEach(function(k){ S[k] = A[k]; }); vulVelden(); bewaar(); toon(); $('res'+d) && $('res'+d).scrollIntoView({behavior:'smooth', block:'center'}); if(d===5) $('over').scrollIntoView({behavior:'smooth', block:'center'}); };
+      if(heeftEigen) bevestig(knop, 'Je eigen cijfers worden vervangen. Klik nog eens.', doe); else doe();
+    });
+  });
+
+  document.querySelectorAll('.kopieer').forEach(function(knop){
+    knop.addEventListener('click', function(){ var bron = $(knop.dataset.bron); kopieer(bron.value != null && bron.tagName === 'TEXTAREA' ? bron.value : bron.textContent, knop); });
+  });
+
+  $('btnCode').addEventListener('click', function(){ $('codeTekst').textContent = maakCode(); $('codeVak').hidden = false; });
+  var codeVerwerk = function(){
+    var t = $('codeIn').value.trim(), m = $('codemelding');
+    if(!t){ m.textContent = ''; return; }
+    if(leesCode(t)){ vulVelden(); bewaar(); toon(); m.className = 'melding ok'; m.textContent = 'Gelukt, al je cijfers staan erin.'; }
+    else { m.className = 'melding nok'; m.textContent = 'Ik herken deze bewaarcode niet. Kopieer ze opnieuw op je andere toestel, van het begin tot het einde.'; }
+  };
+  $('codeIn').addEventListener('input', codeVerwerk);
+
+  $('btnWis').addEventListener('click', function(){
+    bevestig(this, 'Al je cijfers worden gewist. Klik nog eens.', function(){
+      S = {btw:String(CONFIG.btwStandaard)}; gezien = {};
+      try{ localStorage.removeItem(CONFIG.opslag); }catch(e){}
+      $('plakregel').value = ''; $('plakmelding').textContent = ''; $('codeIn').value = ''; $('codemelding').textContent = ''; $('codeVak').hidden = true;
+      vulVelden(); bewaar(); openStap(1, true);
+    });
+  });
+
+  /* links "nog in te vullen" openen de juiste dag zonder de pagina te herladen */
+  document.addEventListener('click', function(e){
+    var a = e.target.closest && e.target.closest('a[data-ga],a[data-focus]');
+    if(!a) return;
+    e.preventDefault();
+    if(a.dataset.ga) openStap(+a.dataset.ga, true); else $(a.dataset.focus).focus();
+  });
+
+  /* welke stap opent: ?dag=3, anders de eerste die nog niet af is */
+  var m = location.search.match(/[?&]dag=(\d)/), start = m ? +m[1] : 0;
+  if(!(start >= 1 && start <= 5)){
+    var af = toon().af; start = 5;
+    for(var i = 1; i <= 5; i++){ if(!af[i]){ start = i; break; } }
+  }
+  openStap(start, false);
+  if(start > 1) setTimeout(function(){ $('stap'+start).scrollIntoView({block:'start'}); }, 50);
+})();
+</script>
+<script>
+function meldHoogte(){ try{ window.parent.postMessage({type:'dcc-height', height: Math.ceil(document.body.getBoundingClientRect().height)}, '*'); }catch(e){} }
+if(window.ResizeObserver){ new ResizeObserver(meldHoogte).observe(document.body); }
+document.addEventListener('toggle', meldHoogte, true);   /* ook bij openklappen van details */
+window.addEventListener('load', meldHoogte);
+</script>
+<script>
+/* koppeling met de insluitcode op decijfercoach.be: hoogte op vraag doorgeven en melden dat er een nieuwe pagina geladen is */
+(function(){
+  function hoogte(){ try{ window.parent.postMessage({type:'dcc-height', height: Math.ceil(document.body.getBoundingClientRect().height)}, '*'); }catch(e){} }
+  window.addEventListener('message', function(e){ if(e.data && e.data.type === 'dcc-vraag-hoogte') hoogte(); });
+  window.addEventListener('load', function(){ try{ window.parent.postMessage({type:'dcc-nav'}, '*'); }catch(e){} hoogte(); });
+})();
+</script>
+</body>
+</html>
