@@ -185,7 +185,7 @@ h1,h2,h3,.big,.vraag p{font-family:'Glitz','Outfit',system-ui,sans-serif !import
       <li><b>Kies je situatie.</b> Eenmanszaak of bedrijfsleider van je vennootschap, hoofdberoep of bijberoep.</li>
       <li><b>Zeg wanneer je gestart bent.</b> Daaruit leidt de calculator af of je nog starter bent. Het kwartaal waarin je begint, telt al volledig mee.</li>
       <li><b>Start je in hoofdberoep, zeg dan of je primostarter bent.</b> Dan krijg je je eerste 4 kwartalen een lagere minimumbijdrage en een korting op je eerste kwartaal.</li>
-      <li><b>Vul in wat je dit jaar verwacht te verdienen.</b> Met een eenmanszaak is dat je winst: wat je verkoopt min je kosten, zonder btw. Als bedrijfsleider is dat je loon plus je voordelen alle aard.</li>
+      <li><b>Vul in wat je dit jaar verwacht te verdienen.</b> Met een eenmanszaak is dat je winst: wat je verkoopt min je kosten, zonder btw. Als bedrijfsleider is dat je brutoloon plus je voordelen alle aard: het bedrag dat je vennootschap je toekent, nog voor belastingen en sociale bijdragen. Dus niet wat je netto op je rekening krijgt.</li>
       <li><b>Ben je geen starter meer?</b> Vul dan in wat je fonds je nu per kwartaal aanrekent. Dat staat op je vervaldagbericht. Zo zie je of je later moet bijbetalen.</li>
     </ol>
     <p class="klein">Eerst eens kijken hoe het werkt? Klik op <b>Probeer met een voorbeeld</b>.</p>
@@ -203,7 +203,7 @@ h1,h2,h3,.big,.vraag p{font-family:'Glitz','Outfit',system-ui,sans-serif !import
     <p class="lbl" id="h-vorm">Hoe werk je?</p>
     <div class="keuze" role="radiogroup" aria-labelledby="h-vorm">
       <label><input type="radio" name="vorm" value="eenmanszaak" checked><span><b>Met een eenmanszaak</b><span class="k">Je onderneemt op eigen naam. Je betaalt bijdragen op je winst.</span></span></label>
-      <label><input type="radio" name="vorm" value="vennootschap"><span><b>Als bedrijfsleider van mijn vennootschap</b><span class="k">Zaakvoerder of bestuurder. Je betaalt bijdragen op je loon en je voordelen alle aard, niet op de winst van je vennootschap.</span></span></label>
+      <label><input type="radio" name="vorm" value="vennootschap"><span><b>Als bedrijfsleider van mijn vennootschap</b><span class="k">Zaakvoerder of bestuurder. Je betaalt bijdragen op je brutoloon en je voordelen alle aard, niet op de winst van je vennootschap.</span></span></label>
     </div>
     <p class="lbl" id="h-beroep">Hoofdberoep of bijberoep?</p>
     <div class="keuze" role="radiogroup" aria-labelledby="h-beroep">
@@ -260,9 +260,14 @@ h1,h2,h3,.big,.vraag p{font-family:'Glitz','Outfit',system-ui,sans-serif !import
       <div class="fout" id="huidig-fout"></div>
     </div>
     <div class="field">
-      <label class="lbl" for="beheer">Beheerskosten van je sociaal verzekeringsfonds</label>
+      <label class="lbl" for="fonds">Je sociaal verzekeringsfonds</label>
+      <select id="fonds" aria-describedby="fonds-hint"></select>
+      <div class="hint" id="fonds-hint">Elk fonds rekent beheerskosten bovenop je bijdragen. De calculator kent het percentage van je fonds.</div>
+    </div>
+    <div class="field" id="beheerVeld">
+      <label class="lbl" for="beheer">Beheerskosten van je fonds</label>
       <div class="unit"><span aria-hidden="true">%</span><input type="text" id="beheer" inputmode="decimal" value="4" autocomplete="off" aria-describedby="beheer-hint beheer-fout"></div>
-      <div class="hint" id="beheer-hint">Elk fonds rekent een klein percentage bovenop je bijdragen, meestal tussen 3% en 4,5%. Je vindt het op je afrekening.</div>
+      <div class="hint" id="beheer-hint">Meestal tussen 3% en 4,5%. Je vindt het op je afrekening.</div>
       <div class="fout" id="beheer-fout"></div>
     </div>
   </section>
@@ -276,9 +281,10 @@ h1,h2,h3,.big,.vraag p{font-family:'Glitz','Outfit',system-ui,sans-serif !import
       <li>Je betaalt <b>per kwartaal</b>. Het kwartaal waarin je start, telt volledig mee, ook als je op de laatste dag begint.</li>
       <li>Je fonds kent je inkomen van dit jaar nog niet. Daarom betaal je eerst een <b>voorlopige bijdrage</b>. Ben je al langer zelfstandige, dan rekent je fonds die op je inkomen van drie jaar geleden, opgewaardeerd naar vandaag. Ben je starter, dan rekent het op een minimuminkomen.</li>
       <li>Zodra de belastingen je echte inkomen doorgeven, meestal twee jaar later, volgt de <b>afrekening</b>. Verdiende je meer, dan betaal je het verschil in één keer bij. Verdiende je minder, dan krijg je geld terug. In hoofdberoep zak je wel nooit onder de minimumbijdrage.</li>
-      <li>Je bijdragen worden berekend op je <b>belastbaar inkomen</b>: je winst of je loon, min de sociale bijdragen die je dat jaar betaald hebt. Betaal je voorlopig weinig, dan blijft je belastbaar inkomen hoog en wordt de afrekening extra groot.</li>
+      <li>Je bijdragen worden berekend op je <b>belastbaar inkomen</b>: je winst of je brutoloon, min de sociale bijdragen die je dat jaar betaald hebt. Betaal je voorlopig weinig, dan blijft je belastbaar inkomen hoog en wordt de afrekening extra groot.</li>
       <li>Ben je maar een deel van het jaar actief, dan rekent je fonds je inkomen om naar een volledig jaar: <b>× 4 en gedeeld door het aantal kwartalen</b> dat je actief was. Verdien je 15.000 euro in 2 kwartalen, dan telt dat als 30.000 euro per jaar.</li>
       <li>Je mag je voorlopige bijdragen zelf <b>verhogen</b>. Wat je betaalt, trek je af als beroepskost in het jaar dat je betaalt. Zo verlaag je meteen je belastingen en vermijd je een grote rekening later.</li>
+      <li>Je mag ook op elk moment zelf extra storten. Dat heet een <b>spontane bijstorting</b>. Veel ondernemers doen dat in december, als ze hun winst van het jaar kennen. Staat het geld uiterlijk op 31 december op de rekening van je fonds, dan trek je het dat jaar nog af. De calculator berekent hoeveel je bijstort om op je echte bijdrage uit te komen.</li>
     </ul>
   </details>
 
@@ -287,7 +293,7 @@ h1,h2,h3,.big,.vraag p{font-family:'Glitz','Outfit',system-ui,sans-serif !import
     <ul>
       <li><b>Hoofdberoep.</b> Je betaalt 20,5% op je inkomen, en minstens de minimumbijdrage. Verdien je minder dan het minimuminkomen, dan betaal je toch dat minimum.</li>
       <li><b>Bijberoep.</b> Je werkt daarnaast minstens halftijds in loondienst, als ambtenaar of als leerkracht, of je hebt een uitkering die daarmee gelijkstaat. Je rechten op pensioen en ziekteverzekering bouw je dan al op via je job. Verdien je minder dan het drempelbedrag, dan betaal je niets. Daarboven betaal je 20,5% op je hele inkomen, zonder het minimum van het hoofdberoep.</li>
-      <li><b>Bedrijfsleider.</b> Ben je zaakvoerder of bestuurder van je vennootschap, dan ben je zelfstandige. Je betaalt bijdragen op wat je vennootschap jou geeft: je loon en je voordelen alle aard, min je beroepskosten. De winst die in je vennootschap blijft, telt niet mee. Neem je geen loon, dan betaal je in hoofdberoep toch de minimumbijdrage.</li>
+      <li><b>Bedrijfsleider.</b> Ben je zaakvoerder of bestuurder van je vennootschap, dan ben je zelfstandige. Je betaalt bijdragen op wat je vennootschap jou geeft: je brutoloon en je voordelen alle aard, min je beroepskosten. De winst die in je vennootschap blijft, telt niet mee. Neem je geen loon, dan betaal je in hoofdberoep toch de minimumbijdrage.</li>
       <li>Hoe je inkomen ook binnenkomt, de schijven zijn dezelfde: 20,5% tot het eerste plafond, 14,16% op het stuk daarboven en niets meer boven het tweede plafond.</li>
     </ul>
   </details>
@@ -347,7 +353,14 @@ var CONFIG = {
     { jaar: 2026, minI: 17374.08, primoMin: 8972.07, bijMin: 1922.16, t1: 0.205, grens1: 75024.54, t2: 0.1416, plafond: 110562.42, primoKorting: 118.52, forfaitMax: 3200, voorlopig: false }
   ],
   forfaitPct: 0.03,          /* forfaitaire beroepskosten bedrijfsleider */
-  beheerStandaard: 4,        /* zelfde als de calculator Loonpakket */
+  /* beheerskosten per fonds, in % op de bijdragen. Lijst van Kimberley (1 december 2026, overzicht via Accountable).
+     Xerius 3,05% ook bevestigd op xerius.be. Partena: het overzicht zegt 4,25%, het eigen barema 2026 van Partena zegt 4,20%:
+     hier staat 4,20%. Jaarlijks nakijken, fondsen passen dit soms aan */
+  fondsen: [
+    { naam: 'Acerta', pct: 3.05 }, { naam: 'Avixi', pct: 4.00 }, { naam: 'Group S', pct: 3.90 }, { naam: 'Liantis', pct: 3.95 },
+    { naam: 'Partena Professional', pct: 4.20 }, { naam: 'Securex', pct: 4.10 }, { naam: 'UCM', pct: 4.05 }, { naam: 'Xerius', pct: 3.05 }
+  ],
+  beheerStandaard: 4,        /* zelfde als de calculator Loonpakket; geldt bij "Ik weet het niet" */
   beheerMax: 10,             /* hoger is zo goed als zeker een tikfout */
   afrekeningNa: 2,           /* de afrekening komt meestal twee jaar later */
   verschilKlein: 25,         /* verschil per kwartaal waaronder het advies zegt dat je goed zit */
@@ -423,6 +436,19 @@ function vulStart(){
   $('start').innerHTML = h; $('start').value = oud;
 }
 vulStart();
+/* fondskeuze: zet het percentage in het veld beheer; dat veld is enkel zichtbaar bij "Ander percentage" */
+(function(){
+  var h = '<option value="">Ik weet het niet (reken met ' + String(CONFIG.beheerStandaard).replace('.', ',') + '%)</option>';
+  CONFIG.fondsen.forEach(function(f, i){ h += '<option value="' + i + '">' + f.naam + ' (' + f.pct.toLocaleString('nl-BE', {minimumFractionDigits:2}) + '%)</option>'; });
+  $('fonds').innerHTML = h + '<option value="anders">Een ander fonds of percentage</option>';
+})();
+function kiesFonds(){
+  var v = $('fonds').value;
+  $('beheerVeld').style.display = v === 'anders' ? '' : 'none';
+  if(v === '') $('beheer').value = String(CONFIG.beheerStandaard);
+  else if(v !== 'anders') $('beheer').value = CONFIG.fondsen[parseInt(v, 10)].pct.toLocaleString('nl-BE', {maximumFractionDigits:2});
+}
+kiesFonds();
 
 /* ---------- de rekenregels ---------- */
 /* situatie: starter, aantal actieve kwartalen in het rekenjaar, primostarter mogelijk */
@@ -539,7 +565,7 @@ function pasVeldenAan(vorm, beroep, s){
     : 'Je was starter tot en met ' + s.laatsteStarterjaar + '. Nu rekent je fonds je voorlopige bijdrage op je inkomen van drie jaar geleden.';
   var soort = $('soort'), oud = soort.value;
   var opties = vorm === 'vennootschap'
-    ? [['loon', 'Mijn loon plus voordelen alle aard, voor sociale bijdragen'], ['netto', 'Mijn belastbaar beroepsinkomen: al na bijdragen en beroepskosten']]
+    ? [['loon', 'Mijn brutoloon plus voordelen alle aard (voor belastingen en sociale bijdragen)'], ['netto', 'Mijn belastbaar beroepsinkomen: al na bijdragen en beroepskosten']]
     : [['winst', 'Mijn winst: verkoop min kosten, nog voor sociale bijdragen'], ['netto', 'Mijn belastbaar inkomen: al na aftrek van mijn sociale bijdragen']];
   if(soort.getAttribute('data-vorm') !== vorm){
     soort.innerHTML = opties.map(function(o){ return '<option value="' + o[0] + '">' + o[1] + '</option>'; }).join('');
@@ -548,11 +574,11 @@ function pasVeldenAan(vorm, beroep, s){
   }
   var s2 = soort.value;
   $('soort-hint').textContent = vorm === 'vennootschap'
-    ? 'Twijfel je? Kies je loon. De calculator trekt je sociale bijdragen en je forfaitaire beroepskosten (3%) er zelf af.'
+    ? 'Twijfel je? Kies je brutoloon. De calculator trekt je sociale bijdragen en je forfaitaire beroepskosten (3%) er zelf af.'
     : 'Twijfel je? Kies je winst. De calculator trekt je sociale bijdragen er zelf af, want die zijn een beroepskost.';
-  $('bedragLbl').textContent = s2 === 'winst' ? 'Verwachte winst dit jaar' : s2 === 'loon' ? 'Loon plus voordelen alle aard dit jaar' : 'Verwacht belastbaar inkomen dit jaar';
+  $('bedragLbl').textContent = s2 === 'winst' ? 'Verwachte winst dit jaar' : s2 === 'loon' ? 'Brutoloon plus voordelen alle aard dit jaar' : 'Verwacht belastbaar inkomen dit jaar';
   $('bedrag-hint').textContent = s2 === 'loon'
-    ? 'Het brutobedrag dat je vennootschap je dit jaar toekent, plus je voordelen alle aard (bv. je bedrijfswagen). Betaalt je vennootschap je sociale bijdragen rechtstreeks, tel ze er dan bij: ook dat is loon. Neem je geen loon, vul dan 0 in.'
+    ? 'Je brutoloon is wat je vennootschap je dit jaar toekent, voor belastingen en sociale bijdragen. Vul dus niet je nettoloon in. Tel er je voordelen alle aard bij (bv. je bedrijfswagen). Betaalt je vennootschap je sociale bijdragen rechtstreeks, tel ze er dan bij: ook dat is loon. Neem je geen loon, vul dan 0 in.'
     : s2 === 'winst' ? 'Zonder btw.' : 'Dat staat op je aanslagbiljet of je boekhouder kan het je geven.';
 }
 
@@ -568,7 +594,7 @@ function bereken(){
   $('disclaimer').textContent = 'Deze calculator geeft een schatting van je sociale bijdragen als zelfstandige in hoofdberoep of bijberoep, met de bedragen van het RSVZ voor ' + r.jaar + (r.voorlopig ? ', die nog bevestigd moeten worden' : '') + '. Je echte bijdragen hangen af van het inkomen dat de belastingen later doorgeven en van de beheerskosten van je fonds. Speciale gevallen zitten er niet in: student-zelfstandige, meewerkende partner, gelijkstelling met bijberoep (artikel 37), kunstenaars en zelfstandigen na hun pensioenleeftijd. Bedragen laatst nagekeken op ' + CONFIG.gecontroleerd + '.';
 
   var fouten = [];
-  var NAMEN = { bedrag: soort === 'winst' ? 'Verwachte winst' : soort === 'loon' ? 'Loon' : 'Belastbaar inkomen', beheer: 'Beheerskosten', huidig: 'Wat je fonds nu aanrekent' };
+  var NAMEN = { bedrag: soort === 'winst' ? 'Verwachte winst' : soort === 'loon' ? 'Brutoloon' : 'Belastbaar inkomen', beheer: 'Beheerskosten', huidig: 'Wat je fonds nu aanrekent' };
   function fout(id, tekst){ zetFout(id, tekst); fouten.push('<a href="#' + id + '" onclick="document.getElementById(\'' + id + '\').focus();return false" style="color:inherit"><b>' + NAMEN[id] + ':</b></a> ' + tekst); }
   var bedrag = leesGetal($('bedrag').value), beheer = leesGetal($('beheer').value);
   var huidig = s.starter ? null : leesGetal($('huidig').value);
@@ -596,6 +622,10 @@ function bereken(){
   var heeftVoorlopig = x.voorlopigTot !== null;
   /* verschil = de afrekening als je niets verandert (zie rekenSociale) */
   var verschil = heeftVoorlopig ? x.afrekening : 0, verschilKw = verschil / q;
+  /* spontane bijstorting: wat je voor 31 december nog bijbetaalt om op je echte bijdrage te komen.
+     Enkel zinvol zolang het jaar niet voorbij is en buiten de grijze zone van het bijberoep */
+  var bijstorting = heeftVoorlopig ? x.tot - x.voorlopigTot : 0;
+  var kanBijstorten = heeftVoorlopig && jaar >= HUIDIG && !x.grijs && bijstorting > CONFIG.verschilKlein;
   var onderDrempel = beroep === 'bij' && x.Iann < r.bijMin;
   var opMinimum = beroep === 'hoofd' && x.Iann <= (isPrimo ? r.primoMin : r.minI);
   var wie = (vorm === 'vennootschap' ? 'bedrijfsleider' : 'zelfstandige') + ' in ' + (beroep === 'bij' ? 'bijberoep' : 'hoofdberoep') + (s.starter ? (isPrimo ? ', primostarter' : ', starter') : '');
@@ -609,7 +639,8 @@ function bereken(){
     advies = '<b>Je betaalt geen sociale bijdragen.</b> In bijberoep ben je vrijgesteld zolang je inkomen op jaarbasis onder ' + eur0(r.bijMin) + ' blijft. ' +
       (heeftVoorlopig && x.voorlopigTot > 0 ? 'Je fonds rekent je voorlopig wel ' + eur0(x.voorlopigKw) + ' per kwartaal aan. Vraag een verlaging tot nul als je kan aantonen dat je onder de drempel blijft. Anders krijg je het in ' + afrekening + ' terug.' : 'Blijf je inkomen wel volgen: ga je erboven, dan betaal je ' + pct(r.t1) + ' op je hele inkomen.');
   } else if(heeftVoorlopig && verschilKw > CONFIG.verschilKlein){
-    advies = '<b>Zet elk kwartaal ' + eur0(verschilKw) + ' extra opzij</b>, of vraag je fonds om je voorlopige bijdrage te verhogen tot ' + eur0(x.kwGem) + ' per kwartaal. Anders krijg je in ' + afrekening + ' een rekening van ongeveer ' + eur0(verschil) + ' in één keer.';
+    if(kanBijstorten) advies = '<b>Stort vóór 31 december ' + jaar + ' nog ' + eur0(bijstorting) + ' bij op de rekening van je fonds.</b> Dat heet een spontane bijstorting. Dan heb je voor ' + jaar + ' betaald wat je echt verschuldigd bent, en je trekt dat bedrag dit jaar nog af van je belastbaar inkomen. Doe je niets, dan krijg je in ' + afrekening + ' een rekening van ongeveer ' + eur0(verschil) + ' in één keer. Liever spreiden? Vraag je fonds om je voorlopige bijdrage te verhogen tot ' + eur0(x.kwGem) + ' per kwartaal.';
+    else advies = '<b>Zet elk kwartaal ' + eur0(verschilKw) + ' extra opzij</b>, of vraag je fonds om je voorlopige bijdrage te verhogen tot ' + eur0(x.kwGem) + ' per kwartaal. Anders krijg je in ' + afrekening + ' een rekening van ongeveer ' + eur0(verschil) + ' in één keer.';
   } else if(heeftVoorlopig && isPrimo && verschilKw < -CONFIG.verschilKlein){
     advies = '<b>Vraag de starterskorting aan bij je fonds.</b> Dan betaal je je eerste 4 kwartalen voorlopig ' + eur0(x.primoVoorlopigKw) + ' per kwartaal in plaats van ' + eur0(x.voorlopigKw) + '. Vraag je ze niet aan, dan krijg je het verschil pas in ' + afrekening + ' terug.';
   } else if(heeftVoorlopig && !s.starter && verschilKw < -CONFIG.verschilKlein){
@@ -627,7 +658,9 @@ function bereken(){
     '<div class="kpi"><div class="k">Echte bijdrage per kwartaal</div><div class="v">' + eur0(x.kwGem) + '</div></div>' +
     (heeftVoorlopig
       ? '<div class="kpi"><div class="k">Wat je fonds je voorlopig aanrekent</div><div class="v">' + eur0(x.voorlopigTot / q) + '</div></div>' +
-        '<div class="kpi"><div class="k">' + (verschilKw >= 0 ? 'Opzij te zetten per kwartaal' : 'Later terug per kwartaal') + '</div><div class="v">' + eur0(Math.abs(verschilKw)) + '</div></div>'
+        (kanBijstorten && verschilKw > CONFIG.verschilKlein && !onderDrempel
+          ? '<div class="kpi"><div class="k">Bij te storten vóór 31 december</div><div class="v">' + eur0(bijstorting) + '</div></div>'
+          : '<div class="kpi"><div class="k">' + (verschilKw >= 0 ? 'Opzij te zetten per kwartaal' : 'Later terug per kwartaal') + '</div><div class="v">' + eur0(Math.abs(verschilKw)) + '</div></div>')
       : '<div class="kpi"><div class="k">Je inkomen op jaarbasis</div><div class="v">' + eur0(x.Iann) + '</div></div>' +
         '<div class="kpi"><div class="k">Opzij te zetten per maand</div><div class="v">' + eur0(x.kwGem / 3) + '</div></div>') +
     '</div>';
@@ -641,7 +674,7 @@ function bereken(){
   h += '<details class="meer" id="meerUitleg"><summary>Meer uitleg: zo komt de calculator aan dit bedrag</summary>';
   h += '<div class="stappen"><div class="t">Je inkomen</div>';
   if(soort === 'winst' || soort === 'loon'){
-    h += '<div class="r"><span>' + (soort === 'winst' ? 'Je verwachte winst' : 'Je loon plus voordelen alle aard') + '</span><b>' + eur(bedrag) + '</b></div>' +
+    h += '<div class="r"><span>' + (soort === 'winst' ? 'Je verwachte winst' : 'Je brutoloon plus voordelen alle aard') + '</span><b>' + eur(bedrag) + '</b></div>' +
          '<div class="r"><span>Min je sociale bijdragen (een beroepskost)</span><b>' + eur(-x.afgetrokken) + '</b></div>';
     if(soort === 'loon') h += '<div class="r"><span>Min forfaitaire beroepskosten (' + pct(CONFIG.forfaitPct) + ', maximum ' + eur0(r.forfaitMax) + ')</span><b>' + eur(-x.forfait) + '</b></div>';
   }
@@ -667,7 +700,9 @@ function bereken(){
     '<div class="r"><span>' + (s.starter ? (beroep === 'bij' ? 'Voorlopige bijdrage starter in bijberoep' : 'Voorlopige bijdrage starter in hoofdberoep') : 'Wat je invulde, per kwartaal') + '</span><b>' + eur(x.voorlopigKw) + '</b></div>' +
     '<div class="r"><span>× ' + kw(q) + (isPrimo && s.starter && x.kwartalen[0].korting ? ', min de korting op je eerste kwartaal' : '') + '</span><b>' + eur(x.voorlopigTot) + '</b></div>' +
     '<div class="r"><span>Je bijdrage als je niets verandert</span><b>' + eur(x.zonderVerhoging) + '</b></div>' +
-    '<div class="r tot"><span>' + (verschil >= 0 ? 'Later bij te betalen' : 'Later terug') + '</span><b>' + eur(Math.abs(verschil)) + '</b></div></div>';
+    '<div class="r tot"><span>' + (verschil >= 0 ? 'Later bij te betalen' : 'Later terug') + '</span><b>' + eur(Math.abs(verschil)) + '</b></div>' +
+    (kanBijstorten && verschilKw > CONFIG.verschilKlein && !onderDrempel ? '<div class="r"><span>Of: nu bijstorten vóór 31 december ' + jaar + ' (' + eur(x.tot) + ' min ' + eur(x.voorlopigTot) + ')</span><b>' + eur(bijstorting) + '</b></div>' : '') + '</div>';
+  if(kanBijstorten && verschilKw > CONFIG.verschilKlein && !onderDrempel) h += '<div class="tip">Zo doe je een spontane bijstorting: schrijf het bedrag over op het rekeningnummer van je fonds, met dezelfde gestructureerde mededeling als op je vervaldagbericht, of vraag je fonds welke mededeling je gebruikt. Het geld moet uiterlijk op 31 december op de rekening van je fonds staan, dus betaal een paar werkdagen vroeger. Enkel dan telt het nog als beroepskost van ' + jaar + '.</div>';
   if(heeftVoorlopig && soort !== 'netto' && Math.abs(x.zonderVerhoging - x.tot) > 1) h += '<div class="tip">Waarom is je bijdrage ' + (x.zonderVerhoging > x.tot ? 'hoger' : 'lager') + ' als je niets verandert? Je trekt dit jaar enkel af wat je dit jaar echt betaalt. Betaal je voorlopig ' + (x.zonderVerhoging > x.tot ? 'minder, dan is je belastbaar inkomen hoger en je bijdrage dus ook' : 'meer, dan is je belastbaar inkomen lager en je bijdrage dus ook') + '. Het grote bedrag bovenaan gaat ervan uit dat je in ' + jaar + ' betaalt wat je echt verschuldigd bent.</div>';
   if(s.starter) h += '<div class="tip">Je bent starter tot en met ' + s.laatsteStarterjaar + '. Tot dan rekent je fonds je voorlopig op het minimum, want het kent je inkomen van drie jaar eerder nog niet. Verdien je meer, vraag dan elk jaar een hogere voorlopige bijdrage of zet het verschil opzij.</div>';
   else h += '<div class="tip">Je fonds rekent je voorlopige bijdrage voor ' + jaar + ' op je inkomen van ' + (jaar - 3) + ', opgewaardeerd naar vandaag. Verdien je nu veel meer dan toen, dan komt er in ' + afrekening + ' een afrekening. Verdien je minder, dan krijg je geld terug.</div>';
@@ -682,7 +717,7 @@ function bereken(){
     '<div class="r"><span>Gestart</span><b>' + (s.vroeger ? jaar - 4 + ' of vroeger' : 'kwartaal ' + s.kwStartGekozen + ' van ' + s.startjaar) + '</b></div>' +
     '<div class="r"><span>' + NAMEN.bedrag + '</span><b>' + eur(bedrag) + '</b></div>' +
     (huidig !== null ? '<div class="r"><span>Wat je fonds nu aanrekent</span><b>' + eur(huidig) + '</b></div>' : '') +
-    '<div class="r"><span>Beheerskosten</span><b>' + pct(bh) + '</b></div></div>';
+    '<div class="r"><span>Beheerskosten' + ($('fonds').value !== '' && $('fonds').value !== 'anders' ? ' ' + CONFIG.fondsen[parseInt($('fonds').value, 10)].naam : '') + '</span><b>' + pct(bh) + '</b></div></div>';
 
   h += '<div class="result-knoppen"><button type="button" class="btn licht" onclick="drukAf()">Bewaar als pdf of druk af</button></div>';
   h += '<div class="vraag"><p>' + CONFIG.vraagTekst + '</p><button type="button" class="naar-trajecten" onclick="naarTrajecten()">' + CONFIG.knopTekst + ' ↓</button></div>';
@@ -707,13 +742,13 @@ function vulVoorbeeld(){
   zetRadio('vorm', v.vorm); zetRadio('beroep', v.beroep); zetRadio('primo', v.primo);
   $('start').value = v.start; $('kwartaal').value = v.kwartaal;
   bereken();                              /* zet de juiste keuzes in het veld "Wat vul je in?" */
-  $('soort').value = v.soort; $('bedrag').value = v.bedrag; $('huidig').value = v.huidig; $('beheer').value = v.beheer;
+  $('soort').value = v.soort; $('bedrag').value = v.bedrag; $('huidig').value = v.huidig; $('fonds').value = ''; kiesFonds();
   bereken();
   $('out').scrollIntoView({behavior:'smooth', block:'start'});
 }
 function wisAlles(){
   zetRadio('vorm', 'eenmanszaak'); zetRadio('beroep', 'hoofd'); zetRadio('primo', 'ja');
-  $('start').value = '0'; $('kwartaal').value = '1'; $('bedrag').value = ''; $('huidig').value = ''; $('beheer').value = String(CONFIG.beheerStandaard);
+  $('start').value = '0'; $('kwartaal').value = '1'; $('bedrag').value = ''; $('huidig').value = ''; $('fonds').value = ''; kiesFonds();
   bereken();
   $('soort').value = $('soort').options[0].value;
   bereken();
@@ -726,6 +761,7 @@ function drukAf(){
 function naarTrajecten(){ $('trajecten').scrollIntoView({behavior:'smooth', block:'start'}); }
 
 $('jaar').addEventListener('change', function(){ vulStart(); bereken(); });
+$('fonds').addEventListener('change', function(){ kiesFonds(); bereken(); });
 ['start','kwartaal','soort','bedrag','beheer','huidig'].forEach(function(id){ $(id).addEventListener('input', bereken); $(id).addEventListener('change', bereken); });
 ['bedrag','beheer','huidig'].forEach(function(id){ $(id).addEventListener('blur', function(){ formatteer(id); }); });
 ['vorm','beroep','primo'].forEach(function(n){ Array.prototype.forEach.call(document.querySelectorAll('input[name=' + n + ']'), function(r){ r.addEventListener('change', bereken); }); });
