@@ -30,23 +30,28 @@ b,strong{font-weight:700}
 .wrap{max-width:760px;margin:0 auto;padding:20px 16px 36px}
 a{color:var(--bordeaux)}
 a:focus-visible,button:focus-visible,summary:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid var(--lila);outline-offset:2px}
-.hero{background:var(--perzik);border-radius:24px;padding:28px 24px 24px;margin-bottom:16px}
-.eyebrow{font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:var(--bordeaux);font-weight:700;margin:0 0 8px}
-h1{font-size:clamp(34px,8vw,50px);line-height:1.05;color:var(--ink);margin:0 0 10px}
-.intro{margin:0;font-size:16.5px}
-.bewaarnote{margin:14px 0 0;font-size:14.5px;font-weight:600;color:var(--bordeaux)}
+/* kleuren van de challenge: verloop van Ember naar Fuchsia, met het KVP logo in de achtergrond */
+body{background-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%201000%202600%22%3E%3Cg%20transform%3D%22translate%28380%20-40%29%20scale%281.45%29%22%3E%3Cpath%20fill%3D%22%23F3925A%22%20fill-opacity%3D%22.16%22%20d%3D%22M618.51%2C188.08c-2.65-4.84-5.64-9.5-8.93-13.94-12.12-16.35-28-29.99-46.39-38.81-22.11-10.6-48.21-14.6-71.39-6.61-23.18%2C7.99-42.3%2C29.45-43.44%2C53.94l-5.81-.93-1.38-63.45-74.88-10.73c-5.8%2C22.4-10.41%2C45.49-8.67%2C68.56%2C1.74%2C23.08%2C10.48%2C46.39%2C27.78%2C61.77-12.84%2C9.32-23.03%2C21.36-31.07%2C34.94h-30.61c-20.3%2C0-41.41%2C1.8-60.91-5.07-12.35-4.35-24.04-12.41-29.09-24.92-5.57-13.82-1.55-29.13%2C5.14-41.79%2C2.12-4%2C4.53-7.84%2C7.14-11.53.93-1.31%2C1.89-2.63%2C2.91-3.96l50.08-61.35%2C67.13-82.24h-98.94l-58.94%2C77.1-34.93%2C45.69V41.97h-9.27s-79.53%2C0-79.53%2C0v67.15c0%2C37.16-4.04%2C75.26%2C10.03%2C110.55%2C5.64%2C14.13%2C14.75%2C27.33%2C26.97%2C36.55.62.47.61%2C1.38-.01%2C1.83-17.31%2C12.56-36.5%2C34.35-36.99%2C56.99-.47%2C21.93%2C0%2C43.93%2C0%2C65.87h88.8v-103.51l23.85-28.92c-5.5%2C23.32-3.35%2C45.23%2C4.28%2C64.27%2C15.49%2C38.67%2C53.6%2C65.46%2C96.25%2C67.96%2C2.17.13%2C4.35.2%2C6.53.2%2C0%2C0%2C21.43%2C0%2C21.43%2C0-2.4%2C22.99-5.96%2C45.9-9.14%2C68.76%2C7.96%2C1.33%2C16%2C2.32%2C23.69%2C3.38%2C12.62%2C1.74%2C25.23%2C3.48%2C37.85%2C5.22%2C6.33.87%2C12.66%2C1.75%2C18.99%2C2.62%2C0%2C0%2C15.78-102.5%2C15.78-102.5-.36%2C2.34%2C10.67%2C11.16%2C12.54%2C12.7%2C4.45%2C3.68%2C9.37%2C6.58%2C14.3%2C9.57%2C10.2%2C6.17%2C21.09%2C11.16%2C32.54%2C14.44%2C26.33%2C7.54%2C53.89%2C6.96%2C78.65-5.29%2C18.77-9.28%2C34.65-23.77%2C47.42-40.36%2C11.5-14.93%2C20.71-32.16%2C26.83-50.4%2C12.22-36.39%2C12.13-76.79-6.58-110.98ZM564.33%2C275.15c-5.22%2C36.35-33.03%2C62.66-71.43%2C57.14-38.91-5.59-57.68-38.59-52.46-74.93%2C5.22-36.35%2C32.52-62.73%2C71.43-57.14%2C38.39%2C5.51%2C57.68%2C38.59%2C52.46%2C74.93Z%22%2F%3E%3C%2Fg%3E%3Cg%20transform%3D%22translate%28-470%201300%29%20scale%281.45%29%22%3E%3Cpath%20fill%3D%22%23F3925A%22%20fill-opacity%3D%22.10%22%20d%3D%22M618.51%2C188.08c-2.65-4.84-5.64-9.5-8.93-13.94-12.12-16.35-28-29.99-46.39-38.81-22.11-10.6-48.21-14.6-71.39-6.61-23.18%2C7.99-42.3%2C29.45-43.44%2C53.94l-5.81-.93-1.38-63.45-74.88-10.73c-5.8%2C22.4-10.41%2C45.49-8.67%2C68.56%2C1.74%2C23.08%2C10.48%2C46.39%2C27.78%2C61.77-12.84%2C9.32-23.03%2C21.36-31.07%2C34.94h-30.61c-20.3%2C0-41.41%2C1.8-60.91-5.07-12.35-4.35-24.04-12.41-29.09-24.92-5.57-13.82-1.55-29.13%2C5.14-41.79%2C2.12-4%2C4.53-7.84%2C7.14-11.53.93-1.31%2C1.89-2.63%2C2.91-3.96l50.08-61.35%2C67.13-82.24h-98.94l-58.94%2C77.1-34.93%2C45.69V41.97h-9.27s-79.53%2C0-79.53%2C0v67.15c0%2C37.16-4.04%2C75.26%2C10.03%2C110.55%2C5.64%2C14.13%2C14.75%2C27.33%2C26.97%2C36.55.62.47.61%2C1.38-.01%2C1.83-17.31%2C12.56-36.5%2C34.35-36.99%2C56.99-.47%2C21.93%2C0%2C43.93%2C0%2C65.87h88.8v-103.51l23.85-28.92c-5.5%2C23.32-3.35%2C45.23%2C4.28%2C64.27%2C15.49%2C38.67%2C53.6%2C65.46%2C96.25%2C67.96%2C2.17.13%2C4.35.2%2C6.53.2%2C0%2C0%2C21.43%2C0%2C21.43%2C0-2.4%2C22.99-5.96%2C45.9-9.14%2C68.76%2C7.96%2C1.33%2C16%2C2.32%2C23.69%2C3.38%2C12.62%2C1.74%2C25.23%2C3.48%2C37.85%2C5.22%2C6.33.87%2C12.66%2C1.75%2C18.99%2C2.62%2C0%2C0%2C15.78-102.5%2C15.78-102.5-.36%2C2.34%2C10.67%2C11.16%2C12.54%2C12.7%2C4.45%2C3.68%2C9.37%2C6.58%2C14.3%2C9.57%2C10.2%2C6.17%2C21.09%2C11.16%2C32.54%2C14.44%2C26.33%2C7.54%2C53.89%2C6.96%2C78.65-5.29%2C18.77-9.28%2C34.65-23.77%2C47.42-40.36%2C11.5-14.93%2C20.71-32.16%2C26.83-50.4%2C12.22-36.39%2C12.13-76.79-6.58-110.98ZM564.33%2C275.15c-5.22%2C36.35-33.03%2C62.66-71.43%2C57.14-38.91-5.59-57.68-38.59-52.46-74.93%2C5.22-36.35%2C32.52-62.73%2C71.43-57.14%2C38.39%2C5.51%2C57.68%2C38.59%2C52.46%2C74.93Z%22%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E");background-repeat:repeat-y;background-position:center top;background-size:100% auto}
+.hero{position:relative;overflow:hidden;background:linear-gradient(135deg,var(--oranje) 0%,var(--roze) 62%,var(--roze) 100%);color:#fff;border-radius:24px;padding:28px 24px 24px;margin-bottom:16px;box-shadow:0 14px 34px rgba(231,38,135,.25)}
+.hero::before{content:"";position:absolute;right:-40px;bottom:-60px;width:360px;height:252px;background:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20717.51%20502.86%22%3E%3Cpath%20fill%3D%22%23FEF0E6%22%20fill-opacity%3D%22.22%22%20d%3D%22M618.51%2C188.08c-2.65-4.84-5.64-9.5-8.93-13.94-12.12-16.35-28-29.99-46.39-38.81-22.11-10.6-48.21-14.6-71.39-6.61-23.18%2C7.99-42.3%2C29.45-43.44%2C53.94l-5.81-.93-1.38-63.45-74.88-10.73c-5.8%2C22.4-10.41%2C45.49-8.67%2C68.56%2C1.74%2C23.08%2C10.48%2C46.39%2C27.78%2C61.77-12.84%2C9.32-23.03%2C21.36-31.07%2C34.94h-30.61c-20.3%2C0-41.41%2C1.8-60.91-5.07-12.35-4.35-24.04-12.41-29.09-24.92-5.57-13.82-1.55-29.13%2C5.14-41.79%2C2.12-4%2C4.53-7.84%2C7.14-11.53.93-1.31%2C1.89-2.63%2C2.91-3.96l50.08-61.35%2C67.13-82.24h-98.94l-58.94%2C77.1-34.93%2C45.69V41.97h-9.27s-79.53%2C0-79.53%2C0v67.15c0%2C37.16-4.04%2C75.26%2C10.03%2C110.55%2C5.64%2C14.13%2C14.75%2C27.33%2C26.97%2C36.55.62.47.61%2C1.38-.01%2C1.83-17.31%2C12.56-36.5%2C34.35-36.99%2C56.99-.47%2C21.93%2C0%2C43.93%2C0%2C65.87h88.8v-103.51l23.85-28.92c-5.5%2C23.32-3.35%2C45.23%2C4.28%2C64.27%2C15.49%2C38.67%2C53.6%2C65.46%2C96.25%2C67.96%2C2.17.13%2C4.35.2%2C6.53.2%2C0%2C0%2C21.43%2C0%2C21.43%2C0-2.4%2C22.99-5.96%2C45.9-9.14%2C68.76%2C7.96%2C1.33%2C16%2C2.32%2C23.69%2C3.38%2C12.62%2C1.74%2C25.23%2C3.48%2C37.85%2C5.22%2C6.33.87%2C12.66%2C1.75%2C18.99%2C2.62%2C0%2C0%2C15.78-102.5%2C15.78-102.5-.36%2C2.34%2C10.67%2C11.16%2C12.54%2C12.7%2C4.45%2C3.68%2C9.37%2C6.58%2C14.3%2C9.57%2C10.2%2C6.17%2C21.09%2C11.16%2C32.54%2C14.44%2C26.33%2C7.54%2C53.89%2C6.96%2C78.65-5.29%2C18.77-9.28%2C34.65-23.77%2C47.42-40.36%2C11.5-14.93%2C20.71-32.16%2C26.83-50.4%2C12.22-36.39%2C12.13-76.79-6.58-110.98ZM564.33%2C275.15c-5.22%2C36.35-33.03%2C62.66-71.43%2C57.14-38.91-5.59-57.68-38.59-52.46-74.93%2C5.22-36.35%2C32.52-62.73%2C71.43-57.14%2C38.39%2C5.51%2C57.68%2C38.59%2C52.46%2C74.93Z%22%2F%3E%3C%2Fsvg%3E") no-repeat center/contain;pointer-events:none}
+.hero > *{position:relative;z-index:1}
+.eyebrow{font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:#fff;font-weight:700;margin:0 0 8px}
+h1{font-size:clamp(34px,8vw,50px);line-height:1.05;color:#fff;margin:0 0 10px}
+.intro{margin:0;font-size:16.5px;font-weight:600;max-width:30em}
+.bewaarnote{display:inline-block;margin:14px 0 0;font-size:14.5px;font-weight:600;color:var(--ink);background:var(--creme);border-radius:999px;padding:6px 14px}
 /* balk met vijf stappen */
 .balk{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin:0 0 16px;position:sticky;top:0;z-index:5;background:var(--creme);padding:8px 0}
-.balk button{font:inherit;font-weight:700;font-size:14.5px;border:1.5px solid var(--lila-licht);background:#fff;color:var(--ink);border-radius:14px;padding:9px 2px;cursor:pointer;min-height:48px;line-height:1.15}
+.balk button{font:inherit;font-weight:700;font-size:14.5px;border:1.5px solid var(--perzik);background:#fff;color:var(--ink);border-radius:14px;padding:9px 2px;cursor:pointer;min-height:48px;line-height:1.15}
 .balk button .v{display:block;font-size:13px;color:var(--bordeaux);min-height:15px}
-.balk button.af{background:var(--lila-licht)}
-.balk button[aria-current=step]{background:var(--bordeaux);border-color:var(--bordeaux);color:var(--creme)}
-.balk button[aria-current=step] .v{color:var(--creme)}
+.balk button.af{background:var(--perzik)}
+.balk button[aria-current=step]{background:linear-gradient(135deg,var(--oranje),var(--roze) 70%);border-color:var(--roze);color:#fff}
+.balk button[aria-current=step] .v{color:#fff}
 /* stappen */
 .stap{background:var(--card);border-radius:20px;box-shadow:var(--shadow);margin-bottom:12px;overflow:hidden}
 .stap-kop{display:flex;width:100%;align-items:center;gap:12px;text-align:left;font:inherit;color:var(--ink);background:none;border:0;padding:18px 20px;cursor:pointer}
 .stap-kop .nr{flex:none;width:40px;height:40px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:var(--creme);color:var(--bordeaux);font-weight:800;font-size:15px;border:1.5px solid var(--perzik)}
-.stap.af .stap-kop .nr{background:var(--bordeaux);color:var(--creme);border-color:var(--bordeaux)}
+.stap.af .stap-kop .nr{background:linear-gradient(135deg,var(--oranje),var(--roze));color:#fff;border-color:var(--roze)}
+.stap.open{border-top:5px solid var(--roze)}
 .stap-kop .t{flex:1;min-width:0}
 .stap-kop .titel{display:block;font-family:'Glitz','Outfit',system-ui,sans-serif;font-size:21px;line-height:1.15;color:var(--bordeaux);word-spacing:.14em}
 .stap-kop .regel{display:block;font-size:14.5px;color:var(--muted);margin-top:2px}
@@ -74,15 +79,16 @@ input[aria-invalid=true]{border-color:var(--bordeaux)}
 .melding.nok{color:var(--bordeaux)}
 .melding:empty{display:none}
 .diensten{display:grid;grid-template-columns:1fr 1fr;gap:14px}
-.dienst{border:1.5px solid var(--lila-licht);border-radius:16px;padding:14px 14px 0}
+.dienst{border:1.5px solid var(--perzik);border-radius:16px;padding:14px 14px 0}
 .dienst h3{font-size:19px;margin:0 0 12px;color:var(--bordeaux)}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;background:var(--bordeaux);color:var(--creme);border:0;border-radius:999px;font:inherit;font-weight:700;font-size:15px;padding:11px 18px;cursor:pointer;min-height:44px;text-align:center}
-.btn:hover{background:var(--roze)}
+.btn{background:var(--roze);color:#fff}
+.btn:hover{background:var(--bordeaux)}
 .btn.ghost{background:#fff;color:var(--bordeaux);border:1.5px solid var(--bordeaux)}
 .btn.ghost:hover{background:var(--creme)}
-.btn.waarschuw{background:var(--roze);color:#fff}
+.btn.waarschuw{background:var(--bordeaux);color:#fff}
 /* resultaat */
-.result{background:var(--bordeaux);color:var(--creme);border-radius:18px;padding:20px;margin:6px 0 14px}
+.result{background:linear-gradient(135deg,var(--roze) 0%,var(--roze) 55%,var(--oranje) 100%);color:#fff;border-radius:18px;padding:20px;margin:6px 0 14px}
 .result .label{font-size:14.5px;font-weight:600;margin:0;opacity:.9}
 .big{font-family:'Glitz','Outfit',system-ui,sans-serif;font-size:clamp(36px,9vw,52px);line-height:1.05;margin:6px 0 8px;font-variant-numeric:tabular-nums;word-spacing:.14em}
 .big .per{font-family:'Outfit',system-ui,sans-serif;font-size:.36em;font-weight:600;white-space:nowrap}
@@ -90,11 +96,11 @@ input[aria-invalid=true]{border-color:var(--bordeaux)}
 .result.leeg .zin{opacity:.92}
 .duo{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:6px 0 10px}
 .duo div{border-radius:14px;padding:12px}
-.duo div:nth-child(1){background:var(--lila-licht);color:var(--ink)}
+.duo div:nth-child(1){background:var(--creme);color:var(--ink)}
 .duo div:nth-child(2){background:var(--perzik);color:var(--ink)}
 .duo .k{font-size:13.5px;font-weight:600}
 .duo .v{font-family:'Glitz','Outfit',system-ui,sans-serif;font-size:clamp(28px,7vw,38px);line-height:1.1;font-variant-numeric:tabular-nums}
-.meer{background:rgba(255,255,255,.1);border-radius:14px;padding:0 14px;margin-top:14px}
+.meer{background:rgba(255,255,255,.16);border-radius:14px;padding:0 14px;margin-top:14px}
 .meer summary{cursor:pointer;font-weight:700;padding:12px 0;list-style:none;display:flex;justify-content:space-between}
 .meer summary::-webkit-details-marker{display:none}
 .meer summary::after{content:'+';font-size:22px;line-height:1}
@@ -114,25 +120,31 @@ input[aria-invalid=true]{border-color:var(--bordeaux)}
 .anke{background:var(--creme);border-left:5px solid var(--oranje)}
 .anke p{margin:0 0 10px;font-size:15px}
 .anke ul{margin:0 0 12px;padding-left:20px;font-size:15px}
-.checkin{background:var(--creme);border-left:5px solid var(--lila);padding:14px 16px}
+.checkin{background:var(--creme);border-left:5px solid var(--roze);padding:14px 16px}
 .checkin h3{font-family:'Outfit',system-ui,sans-serif;font-size:16px;font-weight:700;color:var(--bordeaux);margin:0 0 8px}
 .checkin .zinbox{background:#fff;border-radius:12px;padding:12px 14px;font-size:16px;margin:0 0 10px}
 .klaar{font-weight:700;margin-left:10px;color:var(--bordeaux)}
 .klaar:empty{display:none}
 .tip{font-size:14.5px;background:var(--creme);border-radius:12px;padding:10px 14px;margin:0 0 16px;border-left:4px solid var(--perzik)}
 /* fiche */
-.fiche{border:2px solid var(--lila-licht);border-radius:16px;padding:6px 16px 12px;margin:0 0 14px}
+.fiche{border:2px solid var(--perzik);border-radius:16px;padding:6px 16px 12px;margin:0 0 14px}
 .fiche h3{font-size:22px;color:var(--bordeaux);margin:10px 0 6px}
 .fr{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:8px 0;border-bottom:1px solid var(--creme);font-size:15.5px}
 .fr:last-child{border-bottom:0}
 .fr b{white-space:nowrap;text-align:right;font-variant-numeric:tabular-nums}
 .fr a{font-weight:600;white-space:nowrap}
-.over{background:var(--lila-licht);border-radius:18px;padding:18px;margin:0 0 14px}
+.over{background:var(--perzik);border-radius:18px;padding:18px;margin:0 0 14px}
 .over .label{font-weight:700;font-size:15px;margin:0}
 .over .big{color:var(--ink)}
 .over p{margin:0 0 6px;font-size:15px}
 .over p.big{font-size:clamp(36px,9vw,52px);margin:6px 0 8px}
 .stap{scroll-margin-top:80px}
+/* dagen die nog niet open zijn */
+.stap.slot{opacity:.55;box-shadow:none}
+.stap.slot .stap-kop,.balk button:disabled{cursor:default}
+.stap.slot .pijl{visibility:hidden}
+.balk button:disabled{opacity:.5}
+@media print{.stap.slot{display:none}}
 .knoppen{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 14px}
 /* onderaan */
 .onder{background:#fff;border-radius:20px;box-shadow:var(--shadow);padding:20px;margin-top:22px}
@@ -155,7 +167,11 @@ h1,h2,h3{font-family:'Glitz','Outfit',system-ui,sans-serif;font-weight:400;word-
   html,body{background:#fff;font-size:11pt}
   .wrap{max-width:none;padding:0}
   .balk,.plak,.anke,.checkin,.knoppen,.onder,.stap-kop .pijl,.bewaarnote{display:none !important}
-  .hero{background:none;padding:0;margin:0 0 10px}
+  body{background-image:none !important}
+  .hero{background:none;padding:0;margin:0 0 10px;box-shadow:none}
+  .hero::before{display:none}
+  .hero h1,.hero .eyebrow,.hero .intro{color:#000}
+  .stap.open{border-top:1px solid #ccc}
   .stap{box-shadow:none;border:1px solid #ccc;break-inside:avoid}
   .stap .stap-body{display:block !important}
   .result{background:#fff !important;color:#000 !important;border:1px solid #ccc}
@@ -381,6 +397,8 @@ var S = {};            /* de ingevulde waarden, zoals getypt */
 var gezien = {};       /* welke stappen al eens open stonden */
 var opslagOk = true;
 var open = 0;
+var maxDag = 1;        /* tot welke dag ze mag openklikken: de hoogste ?dag= die ze ooit opende, apart bewaard */
+var SLEUTEL_DAG = CONFIG.opslag + '-dag';
 
 /* getal lezen zoals een Belg het typt: 1.830 of 1830 of 8,50 of € 1.830,00 */
 function leesGetal(v){
@@ -573,7 +591,12 @@ function toon(){
     var b = $('balk').children[d-1];
     b.classList.toggle('af', !!af[d]);
     b.querySelector('.v').textContent = af[d] ? '✓' : '';
-    b.setAttribute('aria-label', 'Dag ' + d + (af[d] ? ', klaar' : ''));
+    var slot = d > maxDag;
+    b.disabled = slot;
+    b.setAttribute('aria-label', 'Dag ' + d + (slot ? ', nog niet open' : af[d] ? ', klaar' : ''));
+    $('stap'+d).classList.toggle('slot', slot);
+    $('stap'+d).querySelector('.stap-kop').disabled = slot;
+    if(slot) $('regel'+d).textContent = 'Opent op dag ' + d;
   }
   return {R:R, af:af};
 }
@@ -647,6 +670,7 @@ function vulVelden(){
 
 /* ------------------------- openen en sluiten ------------------------- */
 function openStap(d, scroll){
+  if(d > maxDag) return;
   open = d;
   if(d === 2 && !gezien[2]){ gezien[2] = true; bewaar(); }
   for(var i = 1; i <= 5; i++){
@@ -791,10 +815,14 @@ function bevestig(knop, vraag, doe){
   });
 
   /* welke stap opent: ?dag=3, anders de eerste die nog niet af is */
+  /* de link uit de les van dag 3 (?dag=3) zet dag 1 tot 3 open; latere dagen blijven op slot */
   var m = location.search.match(/[?&]dag=(\d)/), start = m ? +m[1] : 0;
-  if(!(start >= 1 && start <= 5)){
-    var af = toon().af; start = 5;
-    for(var i = 1; i <= 5; i++){ if(!af[i]){ start = i; break; } }
+  try{ maxDag = Math.min(5, Math.max(1, +localStorage.getItem(SLEUTEL_DAG) || 1)); }catch(e){}
+  if(start >= 1 && start <= 5){
+    if(start > maxDag){ maxDag = start; try{ localStorage.setItem(SLEUTEL_DAG, String(maxDag)); }catch(e){} }
+  } else {
+    var af = toon().af; start = maxDag;
+    for(var i = 1; i <= maxDag; i++){ if(!af[i]){ start = i; break; } }
   }
   openStap(start, false);
   if(start > 1) setTimeout(function(){ $('stap'+start).scrollIntoView({block:'start'}); }, 50);
