@@ -197,9 +197,10 @@ h1,h2,h3{font-family:'Glitz','Outfit',system-ui,sans-serif;font-weight:400;word-
     <button type="button" class="stap-kop" aria-expanded="false" aria-controls="body1"><span class="nr">1</span><span class="t"><span class="titel">Dag 1 · Je vaste kosten</span><span class="regel" id="regel1"></span></span><span class="pijl" aria-hidden="true">+</span></button>
     <div class="stap-body" id="body1">
       <div class="plak">
-        <label class="lbl" for="plakregel">Plak hier de regel die Claude je gaf</label>
+        <label class="lbl" for="plakregel">Plak hier de regel die Claude of ChatGPT je gaf</label>
         <textarea id="plakregel" rows="2" placeholder="KTC1 | vaste kosten: 14 | per maand: 1830 | ontvangen: 87120"></textarea>
         <div class="melding" id="plakmelding" aria-live="polite"></div>
+        <div class="hint">Werk je zonder AI? Sla dit vak over en vul de drie vakken hieronder zelf in.</div>
       </div>
       <div class="field">
         <label class="lbl" for="aantal">Aantal vaste kosten op je lijst</label>
@@ -333,7 +334,7 @@ h1,h2,h3{font-family:'Glitz','Outfit',system-ui,sans-serif;font-weight:400;word-
         <button type="button" class="btn ghost" onclick="window.print()">Bewaar als pdf of druk af</button>
         <span class="klaar" aria-live="polite"></span>
       </div>
-      <p class="hint" style="margin-top:-6px">Je fiche wordt gewone tekst. Die kan je zo in Claude plakken.</p>
+      <p class="hint" style="margin-top:-6px">Je fiche wordt gewone tekst. Die kan je zo in Claude of ChatGPT plakken.</p>
       <details class="blok anke"><summary>Het voorbeeld van Anke</summary>
         <p>Anke had in <span class="jaar">2026</span> € 72.000 omzet. Daar gaat € 21.960 vaste kosten af en € 18.600 die ze opzij zet. Dan blijft er € 31.440 over, of € 2.620 per maand.</p>
         <p>Ze wil in <span class="jaarNa">2027</span> elke maand € 3.000 overhouden. Dat is € 380 per maand meer dan nu.</p>
@@ -520,7 +521,7 @@ function toon(){
       '<div class="r tot"><span>Vaste kosten ÷ ontvangen × 100</span><b>' + R.per100 + ' euro</b></div>' +
       '<p style="margin-top:10px">Ontvangen is alles wat op je zakelijke rekening binnenkwam, met de btw erbij. Morgen haal je die btw eruit.</p></details>';
   } else if(R.dag1) leegRes($('res1'), 'Je vaste kosten per jaar zijn ' + eur0(R.vastJaar) + '. Vul bij ontvangen een bedrag hoger dan 0 in, dan zie je hoeveel van elke 100 euro naar vaste kosten ging.');
-  else leegRes($('res1'), 'Plak de regel van Claude of vul de drie vakken in. Dan zie je hier je vaste kosten per jaar.');
+  else leegRes($('res1'), 'Plak de regel van Claude of ChatGPT, of vul de drie vakken zelf in. Dan zie je hier je vaste kosten per jaar.');
   $('regel1').textContent = R.dag1 ? '✓ ' + eur0(R.vastJaar) + ' vaste kosten per jaar' : 'Nog te doen';
   $('checkin1').textContent = 'Mijn bankscan vond ' + (R.aantal !== null ? getal0(R.aantal) : '...') + ' vaste kosten.';
 
