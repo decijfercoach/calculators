@@ -292,8 +292,8 @@ h1,h2,h3,.big,.vraag p{font-family:'Glitz','Outfit',system-ui,sans-serif !import
   <details class="uitleg">
     <summary>Hoofdberoep, bijberoep of bedrijfsleider: wat is het verschil?</summary>
     <ul>
-      <li><b>Hoofdberoep.</b> Je betaalt 20,5% op je inkomen, en minstens de minimumbijdrage. Verdien je minder dan het minimuminkomen, dan betaal je toch dat minimum.</li>
-      <li><b>Bijberoep.</b> Je werkt daarnaast minstens halftijds in loondienst, als ambtenaar of als leerkracht, of je hebt een uitkering die daarmee gelijkstaat. Je rechten op pensioen en ziekteverzekering bouw je dan al op via je job. Verdien je minder dan het drempelbedrag, dan betaal je niets. Daarboven betaal je 20,5% op je hele inkomen, zonder het minimum van het hoofdberoep.</li>
+      <li><b>Hoofdberoep.</b> Je betaalt 20,5% op je inkomen, en minstens de minimumbijdrage. Verdien je minder dan het minimuminkomen van <span class="t-minI"></span> per jaar, dan betaal je toch het minimum: <span class="t-minKw"></span> per kwartaal, zonder beheerskosten.</li>
+      <li><b>Bijberoep.</b> Je werkt daarnaast minstens halftijds in loondienst, als ambtenaar of als leerkracht, of je hebt een uitkering die daarmee gelijkstaat. Je rechten op pensioen en ziekteverzekering bouw je dan al op via je job. Verdien je op een jaar minder dan <b class="t-bijMin"></b>, dan betaal je niets. Dat bedrag is het drempelbedrag voor het bijberoep. Het gaat om je belastbaar inkomen uit je bijberoep: je winst na aftrek van je kosten. Verdien je meer, dan betaal je 20,5% op je hele inkomen, zonder het minimum van het hoofdberoep.</li>
       <li><b>Bedrijfsleider.</b> Ben je zaakvoerder of bestuurder van je vennootschap, dan ben je zelfstandige. Je betaalt bijdragen op wat je vennootschap jou geeft: je brutoloon en je voordelen alle aard, min je beroepskosten. De winst die in je vennootschap blijft, telt niet mee. Neem je geen loon, dan betaal je in hoofdberoep toch de minimumbijdrage.</li>
       <li>Hoe je inkomen ook binnenkomt, de schijven zijn dezelfde: 20,5% tot het eerste plafond, 14,16% op het stuk daarboven en niets meer boven het tweede plafond.</li>
     </ul>
@@ -303,13 +303,24 @@ h1,h2,h3,.big,.vraag p{font-family:'Glitz','Outfit',system-ui,sans-serif !import
     <summary>Wie is starter? En wie is primostarter?</summary>
     <ul>
       <li><b>Starter.</b> Je bent starter in het jaar dat je begint en de drie volle kalenderjaren daarna. Begin je in januari, februari of maart, dan telt je startjaar zelf al als een vol jaar. Voorbeeld: start je in mei 2026, dan ben je starter tot eind 2029. Start je in februari 2026, dan tot eind 2028.</li>
-      <li>Zolang je starter bent, kent je fonds nog geen inkomen van drie jaar eerder. Daarom rekent het je voorlopig op het <b>minimum</b>: in hoofdberoep op het minimuminkomen, in bijberoep op het drempelbedrag. Verdien je meer, dan volgt later een afrekening. Die kan je vermijden door zelf meer te betalen.</li>
+      <li>Zolang je starter bent, kent je fonds nog geen inkomen van drie jaar eerder. Daarom rekent het je voorlopig op het <b>minimum</b>: in hoofdberoep op het minimuminkomen (<span class="t-minI"></span> per jaar, dat is <span class="t-minKw"></span> per kwartaal), in bijberoep op het drempelbedrag (<span class="t-bijMin"></span> per jaar, dat is <span class="t-bijKw"></span> per kwartaal). Verdien je meer, dan volgt later een afrekening. Die kan je vermijden door zelf meer te betalen.</li>
       <li><b>Primostarter.</b> Je start in hoofdberoep en je was de 20 kwartalen voordien (5 jaar) op geen enkel moment zelfstandige in hoofdberoep, en ook niet gelijkgesteld met bijberoep (artikel 37). Stap je over uit een gewoon bijberoep of was je student-zelfstandige, dan ben je dus primostarter. Wie na minstens twee kwartalen ziekte opnieuw begint, ook.</li>
       <li>Als primostarter ligt je minimum je <b>eerste 4 kwartalen</b> een stuk lager. Je vraagt die starterskorting aan bij je fonds, dan betaal je ook voorlopig minder. Vraag je ze niet aan, dan krijg je het verschil later terug. De korting op je eerste kwartaal krijg je automatisch.</li>
       <li>In bijberoep bestaat er geen primostarter. Daar is het minimum al laag.</li>
     </ul>
   </details>
 
+  <details class="uitleg">
+    <summary>Kan je je bijdragen niet betalen? De vrijstelling van bijdragen</summary>
+    <ul>
+      <li>Zit je tijdelijk in een moeilijke financiële situatie en kan je je sociale bijdragen niet betalen, dan kan je een <b>vrijstelling van bijdragen</b> vragen. Denk aan brand, een natuurramp, een crisis in je sector of grote beroepsuitgaven die je niet kon voorzien.</li>
+      <li>De vrijstelling is bedoeld voor zelfstandigen in <b>hoofdberoep</b>. Je vraagt ze online aan bij het RSVZ of via je sociaal verzekeringsfonds. Het RSVZ beslist, en kan je bijdragen helemaal of voor een deel kwijtschelden.</li>
+      <li>Je kan ze vragen voor je voorlopige bijdragen en voor het bedrag dat je moet bijbetalen na een afrekening. Dien je aanvraag in <b>binnen 12 maanden</b>. Ben je net gestart, dan kan je pas vanaf je vijfde kwartaal een aanvraag doen voor je eerste vier kwartalen.</li>
+      <li><b>Let op je pensioen.</b> De kwartalen waarvoor je een vrijstelling krijgt, tellen niet mee voor je pensioen. Het is dus een noodoplossing.</li>
+      <li>Vraag eerst aan je fonds of je voorlopige bijdrage <b>verlaagd</b> kan worden, of vraag een afbetalingsplan. Dat lost het vaak al op, zonder dat je pensioenrechten verliest.</li>
+      <li>De calculator rekent niet met een vrijstelling. Hij toont wat je zonder vrijstelling verschuldigd bent.</li>
+    </ul>
+  </details>
   <details class="uitleg">
     <summary id="tabelTitel">De bedragen</summary>
     <p id="tabelIntro"></p>
@@ -585,6 +596,8 @@ function bereken(){
   var vorm = radio('vorm'), beroep = radio('beroep');
   var s = situatie(jaar, beroep);
   pasVeldenAan(vorm, beroep, s);
+  /* bedragen in de vaste uitleg */
+  [['t-bijMin', eur(r.bijMin)], ['t-bijKw', eur(r.bijMin * r.t1 / 4)], ['t-minI', eur(r.minI)], ['t-minKw', eur(r.minI * r.t1 / 4)]].forEach(function(p){ Array.prototype.forEach.call(document.querySelectorAll('.' + p[0]), function(el){ el.textContent = p[1]; }); });
   tekenTrajecten(vorm, beroep, s.starter);
   var isPrimo = s.primoMogelijk && radio('primo') === 'ja';
   var soort = $('soort').value;
@@ -776,7 +789,8 @@ function tekenTrajecten(vorm, beroep, starter){
   var sleutel = (breakthrough ? 'fb' : 'ff') + (vorm === 'vennootschap' ? 'v' : 'e');
   if(sleutel === TRAJECT_VORM) return;
   TRAJECT_VORM = sleutel;
-  var lijst = breakthrough ? [CONFIG.trajecten[0]] : [CONFIG.trajecten[1]];   /* geen Financial Co-Pilot hier: beslissing Kimberley */
+  /* altijd de twee trajecten, het traject dat bij de situatie past eerst. Geen Financial Co-Pilot hier: beslissing Kimberley */
+  var lijst = breakthrough ? [CONFIG.trajecten[0], CONFIG.trajecten[1]] : [CONFIG.trajecten[1], CONFIG.trajecten[0]];
   var h = '<p class="eyebrow">The Financial Academy</p><h2 id="h-trajecten">' + CONFIG.trajectenTitel + '</h2><p class="sub">' + CONFIG.trajectenIntro + '</p><div class="tr-grid">';
   lijst.forEach(function(t){
     h += '<a class="tr ' + t.kleur + '" href="' + t.url + '" target="_top"><span class="voor">' + t.voor + '</span><h3>' + t.naam + '</h3><p>' + t.tekst + '</p><span class="go">Ontdek dit traject →</span></a>';
