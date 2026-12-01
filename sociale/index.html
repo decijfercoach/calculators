@@ -80,6 +80,7 @@ input[aria-invalid=true]{border-color:var(--bordeaux);background:#fef0e6}
 .result h2{color:var(--creme)}
 .result .label{font-size:14px;font-weight:600;color:rgba(254,240,230,.85);margin:0}
 .big{font-size:clamp(34px,8vw,50px);line-height:1.05;margin:6px 0 4px;font-variant-numeric:tabular-nums;color:var(--creme)}
+.big .per{font-family:'Outfit',system-ui,sans-serif;font-size:.36em;font-weight:600;letter-spacing:0;word-spacing:0;white-space:nowrap}
 .lead{font-size:16px;margin:0 0 6px;color:rgba(254,240,230,.92)}
 .advies{background:var(--creme);color:var(--ink);border-radius:14px;padding:14px 16px;margin:16px 0 0;font-size:16px;border-left:6px solid var(--roze)}
 .advies b{color:var(--bordeaux)}
@@ -371,9 +372,6 @@ var CONFIG = {
     { naam: 'Financial Fundamentals', voor: 'Voor vrouwen in hoofdberoep', kleur: 'oranje', url: 'https://decijfercoach.be/financialfundamentals/',
       tekst: 'Leer je cijfers begrijpen, neem financieel sterke beslissingen en bouw een zaak die niet alleen groeit, maar ook iets oplevert.' }
   ],
-  /* enkel getoond bij een vennootschap (zelfde tekst als de calculator Loonpakket) */
-  trajectVennootschap: { naam: 'Financial Co-Pilot', voor: 'Voor vrouwen met omzet boven € 200.000', kleur: 'bordeaux', url: 'https://decijfercoach.be/financialcopilot/',
-    tekst: 'Zes maanden 1 op 1, met mij als je financiële rechterhand. Voor gevestigde ondernemers die strategisch willen sturen op hun cijfers.' },
   trajectenTitel: 'Zo kom je nooit meer voor een verrassing te staan',
   trajectenIntro: 'De afrekening van je sociale bijdragen is voor veel ondernemers een grote schrik. In mijn trajecten leer je zelf berekenen wat je opzij zet voor je bijdragen en je belastingen, zodat je elke maand weet wat echt van jou is. Mijn trajecten zijn er exclusief voor vrouwelijke ondernemers.',
   vraagTekst: 'Wil je weten hoeveel je ook voor je belastingen opzij zet?',
@@ -578,7 +576,7 @@ function pasVeldenAan(vorm, beroep, s){
     : 'Twijfel je? Kies je winst. De calculator trekt je sociale bijdragen er zelf af, want die zijn een beroepskost.';
   $('bedragLbl').textContent = s2 === 'winst' ? 'Verwachte winst dit jaar' : s2 === 'loon' ? 'Brutoloon plus voordelen alle aard dit jaar' : 'Verwacht belastbaar inkomen dit jaar';
   $('bedrag-hint').textContent = s2 === 'loon'
-    ? 'Je brutoloon is wat je vennootschap je dit jaar toekent, voor belastingen en sociale bijdragen. Vul dus niet je nettoloon in. Tel er je voordelen alle aard bij (bv. je bedrijfswagen). Betaalt je vennootschap je sociale bijdragen rechtstreeks, tel ze er dan bij: ook dat is loon. Neem je geen loon, vul dan 0 in.'
+    ? 'Je brutoloon is wat je vennootschap je dit jaar toekent, voor belastingen en sociale bijdragen. Vul dus niet je nettoloon in. Je vindt je brutoloon op de loonberekening die je boekhouder of sociaal secretariaat elke maand maakt (× 12), of op je fiche 281.20 van vorig jaar als je loon niet veranderd is. Vind je het niet, vraag het dan aan je boekhouder. Tel er je voordelen alle aard bij (bv. je bedrijfswagen). Betaalt je vennootschap je sociale bijdragen rechtstreeks, tel ze er dan bij: ook dat is loon. Neem je geen loon, vul dan 0 in.'
     : s2 === 'winst' ? 'Zonder btw.' : 'Dat staat op je aanslagbiljet of je boekhouder kan het je geven.';
 }
 
@@ -630,9 +628,9 @@ function bereken(){
   var opMinimum = beroep === 'hoofd' && x.Iann <= (isPrimo ? r.primoMin : r.minI);
   var wie = (vorm === 'vennootschap' ? 'bedrijfsleider' : 'zelfstandige') + ' in ' + (beroep === 'bij' ? 'bijberoep' : 'hoofdberoep') + (s.starter ? (isPrimo ? ', primostarter' : ', starter') : '');
 
-  h += '<p class="label">Sociale bijdragen voor ' + jaar + ', met beheerskosten</p>';
-  h += '<div class="big">' + eur0(x.tot) + '</div>';
-  h += '<p class="lead">Als ' + wie + '. Voor ' + kw(q) + (q < 4 ? ', vanaf ' + KW_NAAM[s.eersteKw] : '') + (x.tot < 0.005 ? '' : '. Dat is gemiddeld ' + eur(x.kwGem) + ' per kwartaal') + (x.kwartalen[0].korting ? ', met ' + eur(x.kwartalen[0].korting * (1 + bh)) + ' korting op je eerste kwartaal' : '') + '.</p>';
+  h += '<p class="label">' + (q === 4 ? 'Je sociale bijdragen voor het hele jaar ' + jaar : 'Je sociale bijdragen voor ' + kw(q) + ' in ' + jaar) + ', met beheerskosten</p>';
+  h += '<div class="big">' + eur0(x.tot) + ' <span class="per">' + (q === 4 ? 'per jaar' : 'voor ' + kw(q)) + '</span></div>';
+  h += '<p class="lead">Als ' + wie + (q === 4 ? '. Dit is het bedrag voor het hele jaar' : '. Voor ' + kw(q) + ', vanaf ' + KW_NAAM[s.eersteKw]) + (x.tot < 0.005 ? '' : '. Per kwartaal is dat gemiddeld ' + eur(x.kwGem)) + (x.kwartalen[0].korting ? ', met ' + eur(x.kwartalen[0].korting * (1 + bh)) + ' korting op je eerste kwartaal' : '') + '.</p>';
 
   var advies;
   if(onderDrempel){
@@ -771,14 +769,14 @@ Array.prototype.forEach.call(document.querySelectorAll('details'), function(d){ 
 window.addEventListener('beforeprint', function(){ Array.prototype.forEach.call(document.querySelectorAll('details'), function(d){ if(d.id !== 'gebruik') d.open = true; }); });
 /* trajecten: Financial Co-Pilot enkel als je bedrijfsleider van een vennootschap bent */
 var TRAJECT_VORM = null;
-/* bijberoep of starter: Financial Breakthrough. Hoofdberoep en geen starter meer: Financial Fundamentals
-   (met Financial Co-Pilot erbij als je bedrijfsleider bent). Beslissing Kimberley, 1 december 2026 */
+/* bijberoep of starter: Financial Breakthrough. Hoofdberoep en geen starter meer: Financial Fundamentals.
+   Beslissing Kimberley, 1 december 2026 */
 function tekenTrajecten(vorm, beroep, starter){
   var breakthrough = beroep === 'bij' || starter;
   var sleutel = (breakthrough ? 'fb' : 'ff') + (vorm === 'vennootschap' ? 'v' : 'e');
   if(sleutel === TRAJECT_VORM) return;
   TRAJECT_VORM = sleutel;
-  var lijst = breakthrough ? [CONFIG.trajecten[0]] : [CONFIG.trajecten[1]].concat(vorm === 'vennootschap' ? [CONFIG.trajectVennootschap] : []);
+  var lijst = breakthrough ? [CONFIG.trajecten[0]] : [CONFIG.trajecten[1]];   /* geen Financial Co-Pilot hier: beslissing Kimberley */
   var h = '<p class="eyebrow">The Financial Academy</p><h2 id="h-trajecten">' + CONFIG.trajectenTitel + '</h2><p class="sub">' + CONFIG.trajectenIntro + '</p><div class="tr-grid">';
   lijst.forEach(function(t){
     h += '<a class="tr ' + t.kleur + '" href="' + t.url + '" target="_top"><span class="voor">' + t.voor + '</span><h3>' + t.naam + '</h3><p>' + t.tekst + '</p><span class="go">Ontdek dit traject →</span></a>';
