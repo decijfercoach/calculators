@@ -261,6 +261,23 @@ details.uitleg:nth-of-type(3n){border-left-color:var(--lila-licht)}
       </div>
     </div>
     <div class="field">
+      <label class="lbl" for="fonds">Je sociaal verzekeringsfonds</label>
+      <!-- beheerskosten per fonds in %: lijst van Kimberley, 1 december 2026 (overzicht via Accountable). Partena 4,20% volgens het eigen barema 2026.
+           Zelfde lijst als CONFIG.fondsen in de calculator Sociale bijdragen: pas ze samen aan -->
+      <select id="fonds">
+        <option value="">Ik weet het niet (reken met 4%)</option>
+        <option value="3.05">Acerta (3,05%)</option>
+        <option value="4.00">Avixi (4,00%)</option>
+        <option value="3.90">Group S (3,90%)</option>
+        <option value="3.95">Liantis (3,95%)</option>
+        <option value="4.20">Partena Professional (4,20%)</option>
+        <option value="4.10">Securex (4,10%)</option>
+        <option value="4.05">UCM (4,05%)</option>
+        <option value="3.05">Xerius (3,05%)</option>
+      </select>
+      <div class="hint">Elk fonds rekent beheerskosten bovenop je sociale bijdragen. De calculator kent het percentage van je fonds.</div>
+    </div>
+    <div class="field">
       <label class="lbl" for="gezin">Gezinssituatie</label>
       <select id="gezin">
         <option value="alleen">Alleenstaand</option>
@@ -408,7 +425,7 @@ details.uitleg:nth-of-type(3n){border-left-color:var(--lila-licht)}
 
     <p class="groep">Je kantoor thuis</p>
     <label class="check"><input type="checkbox" id="oBureau">
-      <span><b>Bureauvergoeding</b> <span class="bedrag" id="oBureauBedrag"></span></span></label>
+      <span><b>Bureauvergoeding</b> <span class="bedrag" id="oBureauBedrag"></span><br><span class="hint" style="display:block;margin-top:2px">Als bedrijfsleider aanvaardt de fiscus dit bedrag niet automatisch, zoals bij werknemers. Leg het daarom vast: een schriftelijke beslissing van je vennootschap, een lijst met je thuiswerkdagen, een korte berekening van je kosten en een vermelding op je fiche 281.20. Wil je volledige zekerheid, vraag dan een ruling aan.</span></span></label>
     <label class="check"><input type="checkbox" id="oPc">
       <span><b>Eigen pc of laptop</b> <span class="bedrag">€ 20 per maand</span></span></label>
     <label class="check"><input type="checkbox" id="oInternet">
@@ -683,7 +700,7 @@ details.uitleg:nth-of-type(3n){border-left-color:var(--lila-licht)}
       <li><b>14,16%</b> op het deel tussen € 75.024,54 en € 110.562,42.</li>
       <li><b>Niets meer</b> boven € 110.562,42. Boven dat plafond kost extra loon je geen extra sociale bijdragen.</li>
       <li><b>Minimum € 890,42 per kwartaal</b> in hoofdberoep, ook als je weinig of geen loon neemt. Dividend laat je bijdrage dus niet zakken onder dat minimum.</li>
-      <li>Daarbovenop rekent je sociaal verzekeringsfonds <b>beheerskosten</b>, gemiddeld rond 4%. De calculator rekent met 4%.</li>
+      <li>Daarbovenop rekent je sociaal verzekeringsfonds <b>beheerskosten</b>, tussen 3,05% en 4,20% volgens je fonds. Kies bovenaan je fonds. Weet je het niet, dan rekent de calculator met 4%.</li>
     </ul>
     <p><b>Geen sociale bijdragen</b> op: dividend, VVPRbis, liquidatiereserve, onkostenvergoedingen, maaltijdcheques, ecocheques en huur onder de wettelijke grens.</p>
     <p>Je sociale bijdragen zijn aftrekbaar in je personenbelasting. Daarom kost een extra € 1.000 loon je minder dan € 205 aan bijdragen plus de volle belasting erbovenop: de calculator rekent dat precies uit.</p>
@@ -722,7 +739,7 @@ details.uitleg:nth-of-type(3n){border-left-color:var(--lila-licht)}
   <details class="uitleg">
     <summary>Onkostenvergoedingen: belastingvrij, maar met regels</summary>
     <ul>
-      <li><b>Bureauvergoeding:</b> € 164,21 per maand sinds september 2026 (€ 157,83 in januari en februari, € 160,99 van maart tot augustus). Voor 2026 samen € 1.938,44. Voorwaarde: je werkt structureel van thuis uit, gemiddeld minstens één dag per week. Het bedrag dekt kantoorkosten zoals verwarming, elektriciteit, klein kantoormateriaal.</li>
+      <li><b>Bureauvergoeding:</b> € 164,21 per maand sinds september 2026 (€ 157,83 in januari en februari, € 160,99 van maart tot augustus). Voor 2026 samen € 1.938,44. Voorwaarde: je werkt structureel van thuis uit, gemiddeld minstens één dag per week. Het bedrag dekt kantoorkosten zoals verwarming, elektriciteit, klein kantoormateriaal. Als bedrijfsleider aanvaardt de fiscus dit bedrag niet automatisch, zoals bij werknemers. Leg het daarom vast: een schriftelijke beslissing van je vennootschap, een lijst met je thuiswerkdagen, een korte berekening van je kosten en een vermelding op je fiche 281.20. Wil je volledige zekerheid, vraag dan een ruling aan.</li>
       <li><b>Eigen pc en eigen internet:</b> elk € 20 per maand. Niet als je vennootschap je een laptop geeft of je internet betaalt: dan krijg je een voordeel alle aard en mag je dezelfde kost niet nog eens forfaitair laten vergoeden.</li>
       <li><b>Tweede scherm, printer of scanner:</b> € 5 per maand per toestel, maximaal € 10, gedurende maximaal 3 jaar. Niet samen met de vergoeding voor een eigen pc.</li>
       <li><b>Kilometervergoeding:</b> voor verplaatsingen voor je zaak met je eigen wagen, nooit voor woon werk. De calculator rekent met € 0,4452 per km (vierde kwartaal 2026). De fiscus aanvaardt dat tot 24.000 km per jaar. Hou een rittenlijst bij. Heb je een bedrijfswagen, dan kan je geen kilometervergoeding krijgen.</li>
@@ -1055,7 +1072,9 @@ function bvsBedrag(kids){
 function rsvzOp(I){
   var r = CONFIG.rsvz, basis = Math.max(I, r.minI);
   var b = Math.min(basis, r.grens1) * r.t1 + Math.max(0, Math.min(basis, r.plafond) - r.grens1) * r.t2;
-  return b * (1 + r.beheer);
+  /* beheerskosten van het gekozen fonds; "Ik weet het niet" = CONFIG.rsvz.beheer */
+  var f = parseFloat(document.getElementById('fonds').value);
+  return b * (1 + (isFinite(f) ? f / 100 : r.beheer));
 }
 function federaal(inkomen, bvs){
   return Math.max(0, schaal(inkomen, CONFIG.pb.schijven) - schaal(bvs, CONFIG.pb.bvsSchijven));
@@ -1647,7 +1666,7 @@ function toonVelden(){
 function waarschuwingen(s){
   var o = [];
   if(val('km') > CONFIG.onkost.kmMax) o.push('De fiscus aanvaardt de kilometervergoeding tot 24.000 km per jaar. De calculator rekent met 24.000 km.');
-  if(chk('oBureau')) o.push('De bureauvergoeding mag enkel als je structureel van thuis uit werkt, gemiddeld minstens één dag per week.');
+  if(chk('oBureau')) o.push('De bureauvergoeding mag enkel als je structureel van thuis uit werkt, gemiddeld minstens één dag per week. Leg ze vast in een beslissing van je vennootschap en zet ze op je fiche 281.20: voor bedrijfsleiders aanvaardt de fiscus het bedrag niet automatisch.');
   if(chk('oMaaltijd') && val('mcDagen') > 0) o.push('Krijg je maaltijdcheques? Laat dan niet dezelfde maaltijd ook nog eens vergoeden.');
   if(val('dagenDienstreis') > CONFIG.onkost.dienstreisMax) o.push('De dagvergoeding voor binnenlandse dienstreizen kan voor maximaal 16 dagen per maand. De calculator rekent met 192 dagen per jaar.');
   if(val('dagenDienstreis') > 0 && val('dagenOnderweg') > 0) o.push('Je vulde zowel dagen onderweg (€ 10) als dagen op dienstreis (' + euro2(CONFIG.onkost.dienstreisNu) + ') in. Tel elke dag maar in één van beide regelingen.');
