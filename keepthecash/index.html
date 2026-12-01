@@ -397,7 +397,7 @@ var S = {};            /* de ingevulde waarden, zoals getypt */
 var gezien = {};       /* welke stappen al eens open stonden */
 var opslagOk = true;
 var open = 0;
-var maxDag = 1;        /* tot welke dag ze mag openklikken: de hoogste ?dag= die ze ooit opende, apart bewaard */
+var maxDag = 1;        /* tot welke dag ze mag openklikken: de dag uit de laatste link (?dag=) die ze opende, apart bewaard */
 var SLEUTEL_DAG = CONFIG.opslag + '-dag';
 
 /* getal lezen zoals een Belg het typt: 1.830 of 1830 of 8,50 of € 1.830,00 */
@@ -680,7 +680,6 @@ function openStap(d, scroll){
     var b = $('balk').children[i-1];
     if(on) b.setAttribute('aria-current','step'); else b.removeAttribute('aria-current');
   }
-  try{ history.replaceState(null, '', '?dag=' + d); }catch(e){}
   toon();
   if(scroll) $('stap'+d).scrollIntoView({behavior:'smooth', block:'start'});
 }
@@ -819,7 +818,8 @@ function bevestig(knop, vraag, doe){
   var m = location.search.match(/[?&]dag=(\d)/), start = m ? +m[1] : 0;
   try{ maxDag = Math.min(5, Math.max(1, +localStorage.getItem(SLEUTEL_DAG) || 1)); }catch(e){}
   if(start >= 1 && start <= 5){
-    if(start > maxDag){ maxDag = start; try{ localStorage.setItem(SLEUTEL_DAG, String(maxDag)); }catch(e){} }
+    /* de link beslist, ook als ze eerder een latere dag opende */
+    maxDag = start; try{ localStorage.setItem(SLEUTEL_DAG, String(maxDag)); }catch(e){}
   } else {
     var af = toon().af; start = maxDag;
     for(var i = 1; i <= maxDag; i++){ if(!af[i]){ start = i; break; } }
