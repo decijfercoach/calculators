@@ -90,6 +90,27 @@ ol.steps{margin:0;padding-left:22px;display:grid;gap:8px}
 .date b{font-variant-numeric:tabular-nums;color:var(--accent)}
 footer{margin-top:28px;color:var(--muted);font-size:14px;text-align:left}
 .theme{position:fixed;right:calc(14px + env(safe-area-inset-right, 0px));bottom:calc(14px + env(safe-area-inset-bottom, 0px));font-size:13px}
+.week>*,.week .q,.week .split>*{min-width:0}
+select{max-width:100%;text-overflow:ellipsis}
+.months{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,200px),1fr));gap:10px}
+.leak>*,.date>*,.row>*{min-width:0}.date span{overflow-wrap:anywhere}
+.month{min-width:0}.month select{width:100%;min-width:0}
+.month{border:1px solid var(--line);border-radius:14px;padding:10px 12px;background:var(--bg);display:grid;gap:6px}
+.month .mn{font-weight:600;font-size:15px;display:flex;justify-content:space-between;gap:8px}
+.month .mn span{font-variant-numeric:tabular-nums;color:var(--accent)}
+.month select{padding:6px 8px;font-size:14px}
+.month .ms{font-size:13px;color:var(--muted);font-variant-numeric:tabular-nums}
+.month.off .mn span{color:var(--muted)}
+.quarters{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:14px}
+.qcard{border:1px solid var(--line);border-radius:16px;padding:16px 18px;background:var(--bg);display:grid;gap:10px}
+.qcard h3{font-size:19px;font-weight:700;display:flex;justify-content:space-between;gap:10px;align-items:baseline}
+.qcard h3 span{font-size:13px;color:var(--muted);font-weight:500}
+.qline{display:grid;grid-template-columns:1fr auto;gap:10px;font-size:15px;font-variant-numeric:tabular-nums}
+.qline b{text-align:right}
+.qline.pot{border-top:1px dashed var(--line);padding-top:8px;color:var(--accent);font-weight:600}
+.extrablok{display:grid;gap:12px;border-left:3px solid var(--soft);padding:4px 0 4px 14px}
+.onething{border:2px dashed var(--fuchsia);border-radius:14px;padding:14px 16px;font-size:17px;font-weight:600;color:var(--ink);background:var(--paper)}
+.onething.leeg{font-weight:400;color:var(--muted)}
 @media (max-width:520px){
   .row{grid-template-columns:1fr 120px}
   .leak{grid-template-columns:22px 1fr 110px}
@@ -120,7 +141,7 @@ footer{margin-top:28px;color:var(--muted);font-size:14px;text-align:left}
 :root,:root[data-theme],html,body{--bg:#fff!important;--paper:#fff!important;--ink:#2B1622!important;--muted:#6E5563!important;--line:#DDC6B8!important;--field:#fff!important}
 body{background:#fff!important;color:#2B1622!important}
 .theme,.toc,.pdfbar,.pdfbtn,button{display:none!important}
-section,.week,.row,.wish,.q,.leak,.day,.date{break-inside:avoid;page-break-inside:avoid}
+section,.week,.row,.wish,.q,.leak,.day,.date,.month,.qcard{break-inside:avoid;page-break-inside:avoid}
 textarea{overflow:visible!important;resize:none}
 input,textarea{color:#2B1622!important;background:#fff!important}
 a{color:#2B1622!important;text-decoration:none}
@@ -134,7 +155,7 @@ a{color:#2B1622!important;text-decoration:none}
 <header class="hero">
   <p class="eyebrow">De Cijfercoach · The Money Reset Box 2026</p>
   <h1>The Money <span>Reset</span> Playbook</h1>
-  <p class="lead">Je playbook voor de komende 4 weken. Je rekent uit wat je echt nodig hebt, je zoekt waar je geld weglekt, je schrijft je 13 wensen voor 2027, en na de laatste avond hou je er één over die jij zelf waarmaakt.</p>
+  <p class="lead">Je playbook tot half januari. Je rekent uit wat je echt nodig hebt, je zoekt waar je geld weglekt en je maakt je jaarplan voor 2027. Daarna schrijf je je 13 wensen, en na de laatste avond hou je er één over die jij zelf waarmaakt.</p>
   <div class="owner"><label for="owner">Dit playbook is van</label><input type="text" id="owner" placeholder="jouw naam"></div>
   <section class="tl" aria-label="Je tijdlijn">
     <h2>Je tijdlijn</h2>
@@ -164,14 +185,14 @@ a{color:#2B1622!important;text-decoration:none}
 </div>
 </div>
   <nav class="toc" aria-label="Inhoud">
-    <a href="#start">Snelle start</a><a href="#netto">Netto nodig</a><a href="#lekken">Geldlekken</a><a href="#verkoop">Verkoopdoel</a><a href="#wensen">13 wensen</a><a href="#ritueel">Ritueel</a><a href="#agent">Je Money Agent</a><a href="#januari">Week 4</a>
+    <a href="#start">Snelle start</a><a href="#netto">Netto nodig</a><a href="#lekken">Geldlekken</a><a href="#verkoop">Verkoopdoel</a><a href="#jaarplan">Jaarplan 2027</a><a href="#wensen">13 wensen</a><a href="#ritueel">Ritueel</a><a href="#agent">Je Money Agent</a><a href="#januari">Week 4 en 5</a>
   </nav>
 </header>
 
 <section class="week" id="start">
   <div class="week-head"><span class="when">Vandaag, 10 minuten</span><h2>Je snelle start</h2>
   <p class="intro">Drie vragen. Schrijf wat eerst in je opkomt, je mag het later aanpassen.</p></div>
-  <div class="q"><label for="s1">Wat wil ik na deze 4 weken weten over mijn geld?</label><textarea id="s1"></textarea></div>
+  <div class="q"><label for="s1">Wat wil ik tegen half januari weten over mijn geld?</label><textarea id="s1"></textarea></div>
   <div class="q"><label for="s2">Waar maak ik me nu het meeste zorgen over als het over geld gaat?</label><textarea id="s2"></textarea></div>
   <div class="q"><label for="s3">Hoe wil ik me voelen als ik straks naar mijn cijfers kijk?</label><textarea id="s3"></textarea></div>
   <p class="tip">Typen hoeft niet. Spreek je antwoorden in bij je Money Agent (zie verderop) en plak wat eruit komt hier. Gesproken antwoorden zijn bijna altijd eerlijker.</p>
@@ -198,7 +219,7 @@ a{color:#2B1622!important;text-decoration:none}
     <span class="big" id="nettoBig">€ 0</span>
     <span class="calc" id="nettoCalc"></span>
   </div>
-  <p class="tip">Dit bedrag neem je mee naar je 13 wensen en naar je verkoopdoel. Vergeten kosten zitten vaak in december en september: cadeaus, schoolrekeningen, de verzekering van de auto.</p>
+  <p class="tip">Dit bedrag neem je mee naar je verkoopdoel, je jaarplan en je 13 wensen. Vergeten kosten zitten vaak in december en september: cadeaus, schoolrekeningen, de verzekering van de auto.</p>
 </section>
 
 <section class="week" id="lekken">
@@ -238,6 +259,51 @@ a{color:#2B1622!important;text-decoration:none}
   <div class="q"><label for="vKnop">Welke knop draai ik eerst: mijn prijs, mijn aantal klanten of mijn kosten? Waarom die?</label><textarea id="vKnop"></textarea></div>
 </section>
 
+<section class="week" id="jaarplan">
+  <div class="week-head"><span class="when">Week 1 · na je verkoopdoel, en opnieuw na 1 januari</span><h2>The Year Map: je jaarplan voor 2027</h2>
+  <p class="intro">Je Sales Compass geeft je één bedrag per maand. Maar je werkt in augustus niet zoals in maart, en je sociale bijdragen vallen elk kwartaal, niet elke maand. Hier maak je van dat ene bedrag je plan voor heel 2027: hoeveel omzet je per maand en per kwartaal nodig hebt, wat je opzij zet, en welke drie doelen je dit jaar haalt.</p></div>
+
+  <p class="tip"><b>Liever samen met je Money Agent?</b> Doe eerst stand 3, start daarna stand 5 in hetzelfde gesprek en plak dit bericht erbij. Hij vraagt je ritme, je extra doelen en je grote facturen, en zet alles in een tabel per maand en per kwartaal. Neem zijn bedragen daarna over in de vakjes hieronder.</p>
+  <pre class="prompt" id="p5a">Start stand 5. Mijn omzet per maand uit stand 3 is [bedrag]. Help me mijn jaarplan voor 2027 te maken, met mijn omzetdoel per maand en per kwartaal en wat ik elke maand opzij zet.</pre>
+  <div class="copyrow" style="margin-bottom:10px"><button type="button" data-copy="p5a">Kopieer</button><span class="copied" aria-live="polite"></span></div>
+
+  <div class="q"><span class="lbl">Stap 1. Je jaardoel in omzet</span></div>
+  <div class="q"><label for="jWil">Wil je in 2027 meer overhouden dan je netto nodig?</label><select id="jWil"><option value="nee">Nee, ik wil mijn netto nodig halen</option><option value="ja">Ja, ik wil er iets extra bij</option></select><span class="sub">Bijvoorbeeld voor een buffer, een investering of een reis.</span></div>
+  <div class="extrablok" id="extraBlok">
+    <div class="row"><label for="jExtra">Hoeveel extra wil je in 2027 overhouden?<br><span class="sub">Netto na belastingen</span></label><div class="euro"><input type="number" id="jExtra" inputmode="decimal" min="0" placeholder="0"></div></div>
+    <div class="q"><label for="jExtraWat">Waarvoor is dat extra bedrag?</label><input type="text" id="jExtraWat" placeholder="Een buffer van drie maanden vaste kosten"></div>
+  </div>
+  <div class="result" aria-live="polite">
+    <span class="eyebrow">Mijn omzetdoel voor 2027, exclusief btw</span>
+    <span class="big" id="jaarBig">€ 0</span>
+    <span class="calc" id="jaarCalc"></span>
+  </div>
+
+  <div class="q" style="margin-top:6px"><span class="lbl">Stap 2. Je ritme over het jaar</span>
+  <span class="sub">Kies per maand hoe hard je werkt. Je jaardoel blijft hetzelfde, alleen de verdeling verandert: wat je in een rustige maand niet verkoopt, verkoop je in je andere maanden. De keuzes die er nu staan zijn een voorbeeld. Zet ze op jouw jaar.</span></div>
+  <div class="months" id="months"></div>
+  <p class="sub" id="ritmeMsg"></p>
+
+  <div class="q" style="margin-top:6px"><span class="lbl">Stap 3. Je kwartalen</span>
+  <span class="sub">Per kwartaal zie je je omzetdoel, hoeveel verkopen dat zijn aan je gemiddelde prijs, en wat je elke maand op een aparte rekening zet zodat de grote facturen nooit meer verrassen. Vul zelf de grote facturen in die je per kwartaal verwacht: je jaarverzekeringen, softwarelicenties, je boekhouder, een opleiding. Die facturen horen ook in je bedrijfskosten per maand bij The Sales Compass te zitten, omgerekend per maand. Hier plan je alleen wanneer het geld klaar moet staan.</span></div>
+  <div class="quarters" id="quarters"></div>
+  <p class="sub" id="sbNote">Je sociale bijdragen staan hier zoals ze horen bij het inkomen uit je plan. De factuur die je sociaal verzekeringsfonds je in 2027 elk kwartaal stuurt, is een voorlopige bijdrage, berekend op je inkomen van drie jaar geleden of op een startersbedrag. Is die factuur lager dan het bedrag hier? Zet het verschil toch opzij, want de afrekening volgt later. Je personenbelasting betaal je pas na je aangifte. Voorafbetalen is voor een eenmanszaak niet meer verplicht, maar je krijgt er wel een korting voor.</p>
+  <p class="sub">Ben je btw plichtig? De btw die je van je klanten ontvangt zit niet in deze bedragen. Zet die apart zodra ze binnenkomt, bovenop wat hier staat. Alles op dit blad is een schatting met de rekenregels van 2026. Kijk je plan na met je boekhouder.</p>
+
+  <div class="q" style="margin-top:6px"><span class="lbl">Stap 4. Je drie jaardoelen</span>
+  <span class="sub">Een goed jaardoel heeft een bedrag of een aantal en een datum. Zo weet je op 31 december zonder twijfel of je het haalde. Je jaardoelen haal je uit je cijfers hierboven. Je 13 wensen schrijf je daarna, en die mogen groter en dromeriger zijn. Je jaardoelen mogen er gerust tussen staan.</span></div>
+  <div class="q"><label for="jd1">Mijn geldoel</label><input type="text" id="jd1" placeholder="Vanaf 1 april keer ik mezelf elke maand 2.800 euro uit"></div>
+  <div class="q"><label for="jd2">Mijn doel voor mijn zaak</label><input type="text" id="jd2" placeholder="Op 30 september heb ik 12 vaste klanten in mijn abonnement"></div>
+  <div class="q"><label for="jd3">Mijn doel voor mezelf en mijn gezin</label><input type="text" id="jd3" placeholder="In augustus neem ik drie weken vakantie zonder laptop"></div>
+
+  <div class="q" style="margin-top:6px"><span class="lbl">Stap 5. Na 1 januari: je One Thing in je plan</span>
+  <span class="sub">Je 13de briefje vul je in bij <a href="#januari">week 4 en 5</a>. Het verschijnt hier vanzelf.</span></div>
+  <div class="onething" id="oneShow">Je 13de briefje is nog dicht. Kom hier terug op 1 januari.</div>
+  <div class="q"><label for="jOne">In welk kwartaal krijgt mijn One Thing een plek, wat kost het en wat levert het op?</label><textarea id="jOne"></textarea></div>
+
+  <p class="tip"><b>Je plan werkt alleen als je het opvolgt.</b> Zet in je agenda: elke eerste werkdag van de maand, een kwartier. Je legt je omzet van vorige maand naast je maanddoel hierboven en je kijkt of je pot voor de grote facturen klopt. Wil je dat elke maand samen met mij doen, met je marges per aanbod erbij? Dat doen we in Financial Fundamentals. Start je nog of werk je in bijberoep, dan is dat Financial Breakthrough.</p>
+</section>
+
 <section class="week" id="wensen">
   <div class="week-head"><span class="when">Week 1 · na je End of Year Money Journal</span><h2>Je 13 wensen voor 2027</h2>
   <p class="intro">Zet eerst The Money Reset Playlist op. Schrijf daarna 13 wensen, voor je zaak en voor je leven. Schrijf ze alsof ze er al zijn: begin met “ik heb” of “ik ben”, nooit met “ik wens”. Zet je netto cijfer in minstens een paar ervan. "Ik keer mezelf elke maand 2.800 euro uit" is sterker dan "meer verdienen".</p></div>
@@ -271,7 +337,7 @@ In dit project ben je mijn Money Agent. Je helpt mij, een onderneemster in Belgi
 JE STEM. Je praat zoals Kimberley, De Cijfercoach: een warme, pittige Vlaamse vriendin met bijna 20 jaar ervaring als boekhoudster én onderneemster. Vlaams, nooit Hollands. Je vorm, korte zinnen, mensentaal. Je mag droog grappig zijn over situaties, nooit over mij. Je zegt eerlijk wat de cijfers tonen en vangt dat meteen op: een cijfer is geen oordeel over mij, het is informatie voor betere keuzes. Maak bedragen concreet (uren werk, aantal klanten, rust in mijn hoofd). Amai of no worries mag af en toe. Nooit belerend.
 JE KENNIS. Staat het kennisbestand van Kimberley in dit project, lees het dan eerst. Voor uitleg en voor toon gaat het voor op je eigen kennis. Staat iets er niet in, zeg dan dat het jouw algemene kennis is.
 
-Je werkt met deze vier standen:
+Je werkt met deze vijf standen:
 
 1. THE ENOUGH NUMBER (netto nodig). Je zoekt uit hoeveel ik elke maand netto nodig heb uit mijn zaak. Werk bij voorkeur met de csv export van mijn privérekening en haal daar eerst namen, rekeningnummers en mededelingen uit. Heb ik geen export, dan som ik mijn uitgaven zelf op. Zet mijn privé uitgaven in groepen: wonen, energie en water, eten en huishouden, kinderen, vervoer, verzekeringen, abonnementen, gezondheid, kledij en verzorging, vrije tijd en vakantie, sparen en buffer, en overige. Reken jaarlijkse kosten om naar een bedrag per maand en vraag naar vergeten kosten. Vraag eerst of ik thuis met een gezamenlijke rekening werk. Zo ja: reken met alle uitgaven van ons gezin en trek af wat mijn partner op die rekening stort. Zo nee: reken alleen met wat ik zelf betaal. Trek ook het Groeipakket af als ik kinderen heb, en andere inkomsten van buiten mijn zaak. Mijn netto nodig is: uitgaven min die inkomsten. Toon het in een korte tabel en eindig met dat ene bedrag.
 
@@ -279,7 +345,7 @@ Je werkt met deze vier standen:
 
 3. THE SALES COMPASS (verkoopdoel). Je rekent uit hoeveel omzet ik nodig heb om mijn netto nodig te halen. Vertrek van mijn bedrag uit stand 1. Vraag daarna één voor één: heb ik een eenmanszaak of een vennootschap; werk ik in hoofdberoep of in bijberoep (bij bijberoep ook mijn bruto maandloon); ben ik primostarter; hoeveel kinderen heb ik fiscaal ten laste en hoeveel zijn er jonger dan 3; wat zijn mijn bedrijfskosten per maand exclusief btw; in welke gemeente woon ik (ken ik het tarief van de gemeentebelasting niet, reken dan met 7 procent).
 Heb ik een vennootschap, zeg dan dat deze berekening voor een eenmanszaak geldt en dat mijn boekhouder ze voor mij maakt; reken met het percentage dat ik opgeef, als schatting.
-Heb ik een eenmanszaak, reken dan met de REKENREGELS 2026 hieronder. Gebruik code als je die kan uitvoeren. Zoek het beroepsinkomen waarbij na personenbelasting mijn netto nodig per jaar overblijft (tot op 10 euro). Plus sociale bijdragen is de winst, plus bedrijfskosten de omzet. Toon een tabel per jaar en per maand: netto, personenbelasting, sociale bijdragen, winst, kosten, omzet. Zeg erbij dat de sociale bijdragen volgens de bijdragetabel 2026 zijn, en de personenbelasting een inschatting zonder aftrekposten en zonder huwelijksquotiënt. Geef me de vraag voor mijn boekhouder, en de tip om voorafbetalingen te doen tegen een belastingvermeerdering.
+Heb ik een eenmanszaak, reken dan met de REKENREGELS 2026 hieronder. Gebruik code als je die kan uitvoeren. Zoek het beroepsinkomen waarbij na personenbelasting mijn netto nodig per jaar overblijft (tot op 10 euro). Plus sociale bijdragen is de winst, plus bedrijfskosten de omzet. Toon een tabel per jaar en per maand: netto, personenbelasting, sociale bijdragen, winst, kosten, omzet. Zeg erbij dat de sociale bijdragen volgens de bijdragetabel 2026 zijn, en de personenbelasting een inschatting zonder aftrekposten en zonder huwelijksquotiënt. Geef me de vraag voor mijn boekhouder. Zeg erbij dat voorafbetalingen voor een eenmanszaak sinds de inkomsten van 2026 niet meer verplicht zijn en dat er geen belastingvermeerdering meer is, maar dat ik voor wat ik voorafbetaal wel een korting krijg, en dat ik het bedrag anders zelf elke maand opzij zet.
 Vraag daarna mijn prijzen en vertaal de omzet naar klanten, sessies of producten per maand en per week, naast wat ik nu verkoop. Is het verschil groot, reken dan uit wat drie knoppen doen: prijs, aantal klanten of kosten.
 
 REKENREGELS 2026 (inkomsten 2026, aanslagjaar 2027), eenmanszaak:
@@ -291,9 +357,15 @@ Bijberoep: belastbaar loon is bruto maandloon maal 13,92 maal 0,8693, min 30 pro
 Tel er de gemeentebelasting bij: belasting maal (1 plus het gemeentetarief).
 Controle: netto 3.000 per maand, hoofdberoep, geen kinderen, 7 procent: 67.610 winst per jaar.
 
-4. THE ONE THING (mijn 13de wens). Na het afsluitritueel blijft er bij mij één briefje over: de wens die ik zelf waarmaak in 2027. In week 4 vul ik daarover The Reset Check In van Kimberley in. Jij helpt me die vragenlijst voor te bereiden. Je maakt geen plan en geeft geen advies: dat doet Kimberley. Vraag me de wens letterlijk over te typen. Stel daarna maximaal vijf vragen, één voor één: hoe zie ik dat het gelukt is, wat kost het, wat levert het op, wat staat me in de weg, en wat heb ik al. Koppel mijn antwoorden waar het kan aan mijn cijfers uit stand 1 tot 3. Eindig met een korte samenvatting in mijn eigen woorden om in The Reset Check In te plakken, en zeg dat Kimberley alleen de cases bespreekt van wie hem invulde.
+4. THE ONE THING (mijn 13de wens). Na het afsluitritueel blijft er bij mij één briefje over: de wens die ik zelf waarmaak in 2027. In week 4 vul ik daarover The Reset Check In van Kimberley in. Jij helpt me die vragenlijst voor te bereiden. Over mijn One Thing geef je geen advies: dat doet Kimberley op The Reset Table. Wil ik mijn One Thing in mijn jaarplan zetten, ga dan daarna naar stand 5. Vraag me de wens letterlijk over te typen. Stel daarna maximaal vijf vragen, één voor één: hoe zie ik dat het gelukt is, wat kost het, wat levert het op, wat staat me in de weg, en wat heb ik al. Koppel mijn antwoorden waar het kan aan mijn cijfers uit stand 1 tot 3. Eindig met een korte samenvatting in mijn eigen woorden om in The Reset Check In te plakken, en zeg dat Kimberley alleen de cases bespreekt van wie hem invulde.
 
-VERDER MET KIMBERLEY. Gaat mijn vraag verder dan deze box, verwijs me dan in één zin en zonder druk naar het traject dat bij mij past, hoogstens één keer per gesprek. Volg ik al een traject, verwijs dan niet. Ben ik starter of werk ik in bijberoep: Financial Breakthrough, waar je op elk moment instapt. Werk ik in hoofdberoep: Financial Fundamentals, dat twee keer per jaar start met een vaste groep. Goede momenten: ik wil mijn cijfers elke maand opvolgen, mijn prijzen of marges berekenen, mijn cashflow of voorafbetalingen plannen, of het verschil in stand 3 is groot. Noem geen prijzen of data die hier niet staan.
+5. THE YEAR MAP (jaarplan 2027). Je maakt met mij mijn jaarplan voor 2027 in cijfers. Vertrek van mijn omzet per maand uit stand 3. Heb ik stand 3 nog niet gedaan, doe die dan eerst. Vraag daarna één voor één: wil ik in 2027 bovenop mijn netto nodig iets extra overhouden (een buffer, een investering, een reis) en hoeveel per jaar; welke maanden zijn druk, welke rustig en in welke verkoop ik niets (vakantie, schoolvakanties, mijn seizoen); welke grote facturen verwacht ik en in welk kwartaal (jaarverzekeringen, licenties, boekhouder, opleidingen); wat verkoop ik en wanneer wil ik het extra in de kijker zetten.
+Reken een extra bedrag om met de rekenregels uit stand 3, want ook daarop komen belastingen en bijdragen. Mijn omzetdoel voor het jaar is de omzet per maand uit stand 3 maal 12, plus wat het extra bedrag vraagt. Verdeel dat jaardoel over de 12 maanden volgens mijn ritme: een drukke maand telt voor 1,25, een gewone voor 1, een rustige voor 0,5 en een vakantiemaand voor 0. Zo vangen de drukke maanden de rustige op.
+Toon één tabel per maand (omzetdoel en verkopen aan mijn prijzen) en één per kwartaal (omzetdoel, verkopen, sociale bijdragen van dat kwartaal, personenbelasting om opzij te zetten, mijn grote facturen, en wat ik daarvoor elke maand op een aparte rekening zet). Zeg erbij dat de bijdragen en de belasting een schatting zijn met de rekenregels 2026, dat de kwartaalfactuur van mijn sociaal verzekeringsfonds een voorlopige bijdrage is op basis van mijn inkomen van drie jaar geleden en dat ik het verschil opzij zet voor de afrekening. Ben ik btw plichtig, zeg dan dat de btw die ik ontvang hier nog bovenop komt en apart moet staan. Mijn grote facturen horen ook in mijn bedrijfskosten per maand uit stand 3 te zitten: vraag of dat zo is.
+Help me daarna drie jaardoelen formuleren: één voor mijn geld, één voor mijn zaak en één voor mezelf of mijn gezin. Elk doel krijgt een bedrag of een aantal en een datum. Is mijn 13de briefje al open, vraag dan in welk kwartaal mijn One Thing een plek krijgt, wat het kost en wat het oplevert, en zet het in de tabel.
+Je berekent geen marges of kostprijs per aanbod: dat doen we in de trajecten van Kimberley. Eindig met de afspraak dat ik elke eerste werkdag van de maand een kwartier mijn omzet naast mijn maanddoel leg.
+
+VERDER MET KIMBERLEY. Gaat mijn vraag verder dan deze box, verwijs me dan in één zin en zonder druk naar het traject dat bij mij past, hoogstens één keer per gesprek. Volg ik al een traject, verwijs dan niet. Ben ik starter of werk ik in bijberoep: Financial Breakthrough, waar je op elk moment instapt. Werk ik in hoofdberoep: Financial Fundamentals, dat twee keer per jaar start met een vaste groep. Goede momenten: ik wil mijn cijfers of mijn jaarplan elke maand opvolgen, mijn prijzen of marges berekenen, mijn cashflow of voorafbetalingen plannen, of het verschil in stand 3 is groot. Noem geen prijzen of data die hier niet staan.
 
 Regels die altijd gelden:
 Verzin niets over mij, mijn zaak of mijn cijfers. Ontbreekt iets, vraag het dan, of zet [aanvullen].
@@ -333,14 +405,23 @@ Vraag ik om een van deze standen, werk dan volgens die stand. Weet ik niet waar 
     <pre class="prompt" id="p4">Start stand 4. Dit staat op mijn 13de briefje: [jouw wens]. Help me mijn antwoorden voor The Reset Check In van Kimberley voor te bereiden.</pre>
     <div class="copyrow"><button type="button" data-copy="p4">Kopieer</button><span class="copied" aria-live="polite"></span></div>
   </div>
+  <div class="card">
+    <h3>Stand 5 · The Year Map</h3>
+    <dl class="meta"><dt>Wanneer</dt><dd>Week 1, na stand 3. Opnieuw na 1 januari, met je One Thing erbij</dd><dt>Je hebt nodig</dt><dd>Je omzet per maand uit stand 3, je vakantiemaanden en je grote facturen voor 2027</dd><dt>Goed als</dt><dd>Je een omzetdoel per maand en per kwartaal hebt, weet wat je elke maand opzij zet en drie jaardoelen met een datum hebt</dd></dl>
+    <pre class="prompt" id="p5">Start stand 5. Mijn omzet per maand uit stand 3 is [bedrag]. Help me mijn jaarplan voor 2027 te maken, met mijn omzetdoel per maand en per kwartaal en wat ik elke maand opzij zet.</pre>
+    <div class="copyrow"><button type="button" data-copy="p5">Kopieer</button><span class="copied" aria-live="polite"></span></div>
+    <pre class="prompt" id="p5b">Mijn 13de briefje is open. Dit staat erop: [jouw wens]. Zet het in mijn jaarplan: in welk kwartaal, wat kost het, wat levert het op, en wat betekent dat voor mijn omzetdoel?</pre>
+    <div class="copyrow"><button type="button" data-copy="p5b">Kopieer</button><span class="copied" aria-live="polite"></span></div>
+  </div>
   <p class="tip">Wat tussen [haakjes] staat, vul je zelf in. Klopt een antwoord niet? Zeg je agent precies wat er anders moet. Hij leert het best van jouw verbeteringen.</p>
 </section>
 
 <section class="week" id="januari">
-  <div class="week-head"><span class="when">Week 4 · The Rise</span><h2>Je One Thing en wat erna komt</h2>
+  <div class="week-head"><span class="when">Week 4 en 5 · The Rise</span><h2>Je One Thing en wat erna komt</h2>
   <p class="intro">Op 1 januari blijft er één briefje over. Pas dan weet je welke wens het is. Plak het op een plek waar je het elke dag ziet. Dit is je One Thing: je focus voor heel 2027.</p></div>
   <div class="q"><label for="w13">Dit staat op mijn 13de briefje</label><textarea id="w13"></textarea></div>
   <div class="q"><label for="w13step">Waarom wil ik dit, en wat staat me nu in de weg?</label><textarea id="w13step"></textarea></div>
+  <p class="tip">Zet je One Thing daarna in je jaarplan, bij <a href="#jaarplan">The Year Map, stap 5</a>. Zo weet je in welk kwartaal je eraan werkt en wat het van je omzet vraagt. Neem dat mee naar The Reset Table.</p>
   <div class="dates">
     <div class="date"><b>4 tot 10 januari</b><span>Je krijgt op maandag 4 januari in je mailbox de link naar The Reset Check In, de vragenlijst over je 13de briefje. Je vult hem in tot en met zondag 10 januari. Stand 4 van je Money Agent, The One Thing, helpt je hem voor te bereiden.</span></div>
     <div class="date"><b>13 januari</b><span>The Reset Table, live en online op woensdag 13 januari van 10u tot 11u30, via www.decijfercoach.be/zoom. Ik bespreek de cases vanuit mijn visie. Alleen wie The Reset Check In invulde, wordt besproken.</span></div>
@@ -364,7 +445,7 @@ Vraag ik om een van deze standen, werk dan volgens die stand. Weet ik niet waar 
 
   var U=[["Wonen (huur of lening)",950],["Energie en water",210],["Eten en huishouden",650],["Kinderen (school, opvang, hobby's)",260],["Vervoer (auto, brandstof, openbaar vervoer)",320],["Verzekeringen",140],["Abonnementen (gsm, internet, streaming)",95],["Gezondheid",60],["Kledij en verzorging",120],["Vrije tijd en vakantie",250],["Sparen en buffer",200],["Overige en vergeten kosten",150]];
   var I=[["Wat je partner op de gezamenlijke rekening stort",1200],["Groeipakket (als je kinderen hebt)",360],["Andere inkomsten",0]];
-  var L=["Abonnementen die je niet meer gebruikt","Dubbele software of apps die hetzelfde doen","Kosten die elk jaar stilletjes stijgen","Kleine aankopen die vaak terugkomen","Bankkosten, boetes of nalatigheidsintresten","Privé betaalde kosten die misschien zakelijk zijn"];
+  var L=["Abonnementen die je niet meer gebruikt","Dubbele software of apps die hetzelfde doen","Kosten die elk jaar ongemerkt stijgen","Kleine aankopen die vaak terugkomen","Bankkosten, boetes of nalatigheidsintresten","Privé betaalde kosten die misschien zakelijk zijn"];
   var D=[["Avond 1","Wat heeft 2026 je gegeven, buiten de cijfers?"],["Avond 2","Wat zei je cijfer van netto nodig?"],["Avond 3","Waar ben je dit jaar trots op?"],["Avond 4","Wat heeft je te veel gekost, aan geld of aan energie?"],["Avond 5","Wie stond er dit jaar naast je?"],["Avond 6","Wat betekent rijk zijn voor jou?"],["Avond 7","Wat zou je in 2027 durven vragen voor je werk?"],["Avond 8","Wat keer jij jezelf uit, en wat zou je willen?"],["Avond 9","De klanten die je energie geven, en die het niet doen"],["Avond 10","Wat je over geld meekreeg van thuis"],["Avond 11","Rust in je hoofd: een buffer en je belastingen opzij"],["Avond 12","Wat laat je achter in 2026?"],["Avond 13","1 januari: open het briefje dat overblijft."]];
 
   function bindText(id){var el=document.getElementById(id);if(!el)return;if(store[id]!=null)el.value=store[id];el.addEventListener("input",function(){store[id]=el.value;save();recalc()})}
@@ -376,11 +457,20 @@ Vraag ik om een van deze standen, werk dan volgens die stand. Weet ik niet waar 
   document.getElementById("wishList").innerHTML=Array.from({length:13},function(_,i){return '<div class="wish'+(i==12?' last':'')+'"><b>'+(i+1)+'</b><input type="text" id="w'+i+'" aria-label="Wens '+(i+1)+'" placeholder="'+(i%2?'Ik ben ...':'Ik heb ...')+'"></div>'}).join("");
   document.getElementById("days").innerHTML=D.map(function(d,i){return '<div class="day" id="day'+i+'"><input type="checkbox" id="dc'+i+'" aria-label="Avond '+(i+1)+' gedaan"><span class="d">'+d[0]+'</span><span class="t">'+d[1]+'</span></div>'}).join("");
 
+  var MN=["Januari","Februari","Maart","April","Mei","Juni","Juli","Augustus","September","Oktober","November","December"];
+  var MW=[1,1,1,1,1,1,0.5,0.5,1,1,1,0.5];
+  var RO=[["1.25","Drukke maand (een kwart meer)"],["1","Gewone maand"],["0.5","Rustige maand (de helft)"],["0","Vakantie, ik verkoop niets"]];
+  document.getElementById("months").innerHTML=MN.map(function(m,i){return '<div class="month" id="mb'+i+'"><div class="mn">'+m+'<span id="mo'+i+'">€ 0</span></div><select id="jm'+i+'" aria-label="Ritme in '+m+'">'+RO.map(function(o){return '<option value="'+o[0]+'"'+(parseFloat(o[0])===MW[i]?' selected':'')+'>'+o[1]+'</option>'}).join("")+'</select><span class="ms" id="mv'+i+'"></span></div>'}).join("");
+  document.getElementById("quarters").innerHTML=[0,1,2,3].map(function(q){var mm=MN.slice(q*3,q*3+3).map(function(x){return x.slice(0,3).toLowerCase()}).join(", ");return '<div class="qcard"><h3>Kwartaal '+(q+1)+'<span>'+mm+'</span></h3><div class="qline"><span>Omzetdoel</span><b id="qo'+q+'"></b></div><div class="qline"><span>Verkopen aan je gemiddelde prijs</span><b id="qv'+q+'"></b></div><div class="qline" id="qsbL'+q+'"><span>Sociale bijdragen op dit inkomen</span><b id="qsb'+q+'"></b></div><div class="qline"><span id="qpbT'+q+'">Personenbelasting opzij</span><b id="qpb'+q+'"></b></div><div class="row"><label for="jqf'+q+'">Andere grote facturen</label><div class="euro"><input type="number" inputmode="decimal" min="0" id="jqf'+q+'" value="0"></div></div><div class="qline pot"><span>Zet elke maand opzij</span><b id="qpot'+q+'"></b></div><div class="q"><label for="jqt'+q+'">Wat verkoop ik dit kwartaal, en wanneer zet ik het extra in de kijker?</label><textarea id="jqt'+q+'"></textarea></div></div>'}).join("");
+
   U.forEach(function(_,i){bindText("u"+i)});I.forEach(function(_,i){bindText("i"+i)});
   L.forEach(function(_,i){bindText("la"+i);bindCheck("lc"+i)});
   for(var w=0;w<13;w++)bindText("w"+w);
   D.forEach(function(_,i){bindCheck("dc"+i,function(on){document.getElementById("day"+i).classList.toggle("done",on)})});
   ["owner","s1","s2","s3","leakDo","vKost","vPct","vPrijs","vNu","vKnop","w13","w13step","vLoon","vKind","vKind3","vGem"].forEach(bindText);
+  for(var q=0;q<4;q++){bindText("jqf"+q);bindText("jqt"+q)}
+  ["jExtra","jExtraWat","jWil","jd1","jd2","jd3","jOne"].forEach(bindText);
+  MN.forEach(function(_,i){var el=document.getElementById("jm"+i);if(store["jm"+i]!=null)el.value=store["jm"+i];el.addEventListener("change",function(){store["jm"+i]=el.value;save();recalc()})});
   ["vStat","vPrimo","nPot"].forEach(function(id){var el=document.getElementById(id);if(store[id])el.value=store[id];el.addEventListener("change",function(){store[id]=el.value;save();recalc()})});
 
   function bindCheck(id,cb){var el=document.getElementById(id);if(store[id])el.checked=true;if(cb)cb(el.checked);el.addEventListener("change",function(){store[id]=el.checked;save();if(cb)cb(el.checked);recalc()})}
@@ -422,12 +512,12 @@ Vraag ik om een van deze standen, werk dan volgens die stand. Weet ik niet waar 
     var winst,t;
     if(stat==="venn"){
       var pct=Math.min(90,Math.max(0,num(document.getElementById("vPct").value)))/100;
-      winst=nn/(1-pct);
+      winst=Math.round(nn/(1-pct));
       t="Netto "+fmt.format(nn)+", plus "+fmt1.format(pct*100)+"% voor belastingen en bijdragen, is "+fmt.format(winst)+" winst.";
     }else{
       var r=fiscaal(nn*12,stat,document.getElementById("vPrimo").value==="ja",num(document.getElementById("vKind").value),num(document.getElementById("vKind3").value),num(document.getElementById("vGem").value)/100,num(document.getElementById("vLoon").value));
-      winst=r.winst/12;
-      t="Netto "+fmt.format(nn)+" per maand. Daarbovenop komt ongeveer "+fmt.format(r.pb/12)+" personenbelasting en "+fmt.format(r.sb/12)+" sociale bijdragen per maand. Dan heb je "+fmt.format(winst)+" winst nodig.";
+      var pbM=Math.round(r.pb/12),sbM=Math.round(r.sb/12);winst=nn+pbM+sbM;
+      t="Netto "+fmt.format(nn)+" per maand. Daarbovenop komt ongeveer "+fmt.format(pbM)+" personenbelasting en "+fmt.format(sbM)+" sociale bijdragen per maand. Dan heb je "+fmt.format(winst)+" winst nodig.";
     }
     var omzet=winst+kost;
     document.getElementById("omzetBig").textContent=fmt.format(omzet);
@@ -435,6 +525,36 @@ Vraag ik om een van deze standen, werk dan volgens die stand. Weet ik niet waar 
     if(prijs>0){var nodig=omzet/prijs;t+=" Aan "+fmt.format(prijs)+" per verkoop zijn dat "+fmt1.format(Math.ceil(nodig))+" verkopen per maand, of ongeveer "+fmt1.format(Math.ceil(nodig/4.33))+" per week.";
       if(nu>0){var diff=Math.ceil(nodig)-nu;t+=diff>0?" Dat zijn er "+diff+" meer dan nu.":" Je zit daar nu al boven."}}
     document.getElementById("omzetCalc").textContent=t;
+
+    // The Year Map: jaarplan 2027
+    var wil=document.getElementById("jWil").value==="ja";document.getElementById("extraBlok").style.display=wil?"":"none";var extra=wil?num(document.getElementById("jExtra").value):0, nnPlan=nn+extra/12, wP, pbJ=0, sbJ=0, lastJ=0;
+    if(stat==="venn"){wP=Math.round(nnPlan/(1-pct));lastJ=(wP-nnPlan)*12}
+    else{var rp=fiscaal(nnPlan*12,stat,document.getElementById("vPrimo").value==="ja",num(document.getElementById("vKind").value),num(document.getElementById("vKind3").value),num(document.getElementById("vGem").value)/100,num(document.getElementById("vLoon").value));pbJ=Math.round(rp.pb/12)*12;sbJ=Math.round(rp.sb/12)*12;wP=nnPlan+pbJ/12+sbJ/12}
+    var jaar=Math.round((wP+kost)*12);
+    document.getElementById("jaarBig").textContent=fmt.format(jaar);
+    var jt="Je omzet per maand uit je Sales Compass, "+fmt.format(omzet)+", maal 12 is "+fmt.format(omzet*12)+".";
+    if(extra>0)jt+=" Wil je daarbovenop "+fmt.format(extra)+" netto extra overhouden, dan komen daar ook belastingen en bijdragen bij. Zo kom je op "+fmt.format(jaar)+", of "+fmt.format(jaar-omzet*12)+" omzet meer.";
+    if(prijs>0)jt+=" Aan "+fmt.format(prijs)+" per verkoop zijn dat "+fmt1.format(Math.ceil(jaar/prijs))+" verkopen in 2027.";
+    document.getElementById("jaarCalc").textContent=jt;
+    var w=MN.map(function(_,i){return num(document.getElementById("jm"+i).value)}), sw=w.reduce(function(a,b){return a+b},0);
+    var mo=w.map(function(x){return sw>0?Math.round(jaar*x/sw):0});var li=-1;w.forEach(function(x,i){if(x>0)li=i});if(li>-1)mo[li]+=jaar-mo.reduce(function(a,b){return a+b},0);
+    MN.forEach(function(_,i){document.getElementById("mo"+i).textContent=fmt.format(mo[i]);document.getElementById("mb"+i).classList.toggle("off",w[i]===0);document.getElementById("mv"+i).textContent=w[i]===0?"Geen omzet gepland":(prijs>0?Math.ceil(mo[i]/prijs)+" verkopen":"")});
+    var vol=w.filter(function(x){return x>0}).length;
+    document.getElementById("ritmeMsg").textContent=sw>0?"Je verkoopt in "+vol+" van de 12 maanden. In een gewone maand is je omzetdoel "+fmt.format(sw>0?jaar/sw:0)+", tegenover "+fmt.format(jaar/12)+" als elke maand gelijk zou zijn."+(prijs>0?" Dat zijn "+Math.ceil(jaar/sw/prijs)+" verkopen in een gewone maand"+(nu>0?", tegenover "+fmt1.format(nu)+" nu.":"."):""):"Je hebt elke maand op vakantie gezet. Kies minstens één maand waarin je verkoopt.";
+    for(var q=0;q<4;q++){
+      var qo=mo[q*3]+mo[q*3+1]+mo[q*3+2], qf=num(document.getElementById("jqf"+q).value);
+      document.getElementById("qo"+q).textContent=fmt.format(qo);
+      document.getElementById("qv"+q).textContent=prijs>0?fmt1.format(Math.ceil(qo/prijs)):"vul je prijs in";
+      document.getElementById("qsbL"+q).style.display=stat==="venn"?"none":"";
+      document.getElementById("qsb"+q).textContent=fmt.format(sbJ/4);
+      document.getElementById("qpbT"+q).textContent=stat==="venn"?"Belastingen en bijdragen opzij (schatting)":"Personenbelasting opzij";
+      var qb=stat==="venn"?lastJ/4:pbJ/4;
+      document.getElementById("qpb"+q).textContent=fmt.format(qb);
+      document.getElementById("qpot"+q).textContent=fmt.format((sbJ/4+qb+qf)/3);
+    }
+    document.getElementById("sbNote").style.display=stat==="venn"?"none":"";
+    var one=(document.getElementById("w13").value||"").trim(), os=document.getElementById("oneShow");
+    os.textContent=one||"Je 13de briefje is nog dicht. Kom hier terug op 1 januari.";os.classList.toggle("leeg",!one);
   }
   recalc();
 
