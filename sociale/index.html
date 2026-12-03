@@ -234,7 +234,7 @@ h1,h2,h3,.big,.vraag p{font-family:'Glitz','Outfit',system-ui,sans-serif !import
     <div id="primoVeld">
       <p class="lbl" id="h-primo">Ben je een primostarter?</p>
       <div class="keuze" role="radiogroup" aria-labelledby="h-primo">
-        <label><input type="radio" name="primo" value="ja" checked><span><b>Ja</b><span class="k">De laatste 5 jaar was ik geen zelfstandige in hoofdberoep. Ook als ik overstap uit bijberoep of als student-zelfstandige.</span></span></label>
+        <label><input type="radio" name="primo" value="ja" checked><span><b>Ja</b><span class="k">De laatste 5 jaar was ik geen zelfstandige in hoofdberoep en ook niet gelijkgesteld met bijberoep (artikel 37). Ook als ik overstap uit bijberoep of als student-zelfstandige, of als ik herstart na ziekte.</span></span></label>
         <label><input type="radio" name="primo" value="nee"><span><b>Nee</b><span class="k">Ik was de laatste 5 jaar al eens zelfstandige in hoofdberoep en begin opnieuw.</span></span></label>
       </div>
     </div>
@@ -350,7 +350,7 @@ h1,h2,h3,.big,.vraag p{font-family:'Glitz','Outfit',system-ui,sans-serif !import
 
 <script>
 /* ======================= CONFIG: hier pas je bedragen aan =======================
-   Laatst gecontroleerd: 1 december 2026.
+   Laatst gecontroleerd: 3 december 2026.
    Bronnen (fin.belgium.be toont een CAPTCHA, daarom de officiële tabel van de FOD Sociale Zekerheid en vakbronnen):
    - FOD Sociale Zekerheid / RSVZ, Sociale bijdragen 2026 (zonder beheerskosten):
      hoofdberoep 20,5% tot 75.024,54 en 14,16% tot 110.562,42, minimum I 17.374,08 (890,42 per kwartaal),
@@ -370,7 +370,7 @@ h1,h2,h3,.big,.vraag p{font-family:'Glitz','Outfit',system-ui,sans-serif !import
    Zelfde schijven als de calculators Loonpakket en Vorm (CONFIG.rsvz).
    ================================================================================ */
 var CONFIG = {
-  gecontroleerd: '1 december 2026',
+  gecontroleerd: '3 december 2026',
   /* per jaar: minI = minimuminkomen hoofdberoep, primoMin = verlaagd minimuminkomen primostarter (eerste 4 kwartalen),
      bijMin = drempel bijberoep (eronder geen bijdragen), t1 tot grens1, t2 tot plafond, daarboven niets;
      primoKorting = korting op de eerste kwartaalbijdrage van een primostarter; forfaitMax = maximum forfaitaire
@@ -731,7 +731,7 @@ function bereken(){
   if(heeftVoorlopig && soort !== 'netto' && Math.abs(x.zonderVerhoging - x.tot) > 1) h += '<div class="tip">Waarom is je bijdrage ' + (x.zonderVerhoging > x.tot ? 'hoger' : 'lager') + ' als je niets verandert? Je trekt dit jaar enkel af wat je dit jaar echt betaalt. Betaal je voorlopig ' + (x.zonderVerhoging > x.tot ? 'minder, dan is je belastbaar inkomen hoger en je bijdrage dus ook' : 'meer, dan is je belastbaar inkomen lager en je bijdrage dus ook') + '. Het grote bedrag bovenaan gaat ervan uit dat je in ' + jaar + ' betaalt wat je echt verschuldigd bent.</div>';
   if(s.starter) h += '<div class="tip">Je bent starter tot en met ' + s.laatsteStarterjaar + '. Tot dan rekent je fonds je voorlopig op het minimum, want het kent je inkomen van drie jaar eerder nog niet. Verdien je meer, vraag dan elk jaar een hogere voorlopige bijdrage of zet het verschil opzij.</div>';
   else h += '<div class="tip">Je fonds rekent je voorlopige bijdrage voor ' + jaar + ' op je inkomen van ' + (jaar - 3) + ', opgewaardeerd naar vandaag. Verdien je nu veel meer dan toen, dan komt er in ' + afrekening + ' een afrekening. Verdien je minder, dan krijg je geld terug.</div>';
-  if(isPrimo) h += '<div class="tip">Blijkt je inkomen later hoger dan je opgaf toen je de starterskorting vroeg, dan betaal je het verschil bij en kan je fonds er een verhoging op aanrekenen. Schat dus eerlijk.</div>';
+  if(isPrimo) h += '<div class="tip">Blijkt je inkomen later hoger dan je opgaf toen je de starterskorting vroeg, dan betaal je het verschil bij en kan je fonds er een verhoging op aanrekenen. Schat dus realistisch.</div>';
   if(vorm === 'vennootschap') h += '<div class="tip">Als bedrijfsleider betaal je bijdragen op wat je vennootschap jou geeft. De winst die in je vennootschap blijft, telt niet mee. Neem je meer loon, dan stijgen je bijdragen. Keer je dividend uit, dan niet.</div>';
   h += '<div class="tip">Wat je aan sociale bijdragen betaalt, trek je af van je inkomen in het jaar dat je betaalt. Betaal je meer dan het minimum, dan daalt je personenbelasting dus ook al dat jaar.</div>';
   h += '</details>';
@@ -795,7 +795,7 @@ $('btnVoorbeeld').addEventListener('click', vulVoorbeeld);
 $('btnWis').addEventListener('click', wisAlles);
 Array.prototype.forEach.call(document.querySelectorAll('details'), function(d){ d.addEventListener('toggle', meldHoogte); });
 window.addEventListener('beforeprint', function(){ Array.prototype.forEach.call(document.querySelectorAll('details'), function(d){ if(d.id !== 'gebruik') d.open = true; }); });
-/* trajecten: Financial Co-Pilot enkel als je bedrijfsleider van een vennootschap bent */
+/* trajecten: enkel Financial Breakthrough en Financial Fundamentals, nooit Financial Co-Pilot (beslissing Kimberley 1/12/2026) */
 var TRAJECT_VORM = null;
 /* bijberoep of starter: Financial Breakthrough. Hoofdberoep en geen starter meer: Financial Fundamentals.
    Beslissing Kimberley, 1 december 2026 */
