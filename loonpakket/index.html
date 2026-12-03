@@ -169,6 +169,11 @@ a:focus-visible,button:focus-visible,summary:focus-visible,select:focus-visible,
 .result .btn.licht{background:var(--creme);color:var(--bordeaux)}
 .result .btn.licht:hover{background:#fff}
 .print-only{display:none}
+.loonkost{background:var(--creme);color:var(--ink);border-radius:16px;padding:15px 17px;margin:0 0 14px}
+.loonkost .lk-k{font-weight:700;font-size:14.5px;color:var(--bordeaux)}
+.loonkost .lk-v{font-family:'Glitz','Outfit',system-ui,sans-serif;font-size:clamp(26px,6vw,34px);line-height:1.1;margin:4px 0 2px;font-variant-numeric:tabular-nums}
+.loonkost .lk-v span{font-family:'Outfit',system-ui,sans-serif;font-size:15px;font-weight:600}
+.loonkost .lk-m{font-size:14.5px}
 @media (max-width:560px){.two{grid-template-columns:1fr}.kpis{grid-template-columns:1fr}.card{padding:20px 16px}details.blok{padding:0}details.blok>summary{padding:18px 16px}details.blok>summary h2{font-size:19px}details.blok .blok-in{padding:0 16px 18px}.hero{padding:26px 20px}th,td{padding:8px 3px;font-size:13.5px}th{font-size:10.5px;letter-spacing:0}}
 @media print{
   @page{margin:14mm}
@@ -971,13 +976,13 @@ details.uitleg:nth-of-type(3n){border-left-color:var(--lila-licht)}
    - minimumbezoldiging en 20%-grens: kbc.be (Minimumbezoldiging bedrijfsleiders aangescherpt), partena-professional.be
    - VVPRbis en liquidatiereserve: programmawet 18/07/2025 en programmawet 30/05/2026 (BS 01/06/2026)
    - voordelen alle aard 2026: BS 24/12/2025 (CO2 referentie), bdo.be, partena-professional.be (verwarming, elektriciteit)
-   - thuiswerk: circulaire 2026/C/84; km: omzendbrief 771 (BS 29/09/2026); dienstreis: circulaire 2026/C/35 en securex.be (1/9/2026)
+   - thuiswerk: circulaire 2026/C/84; km: omzendbrief 771 (BS 29/09/2026); dienstreis: circulaire 2026/C/35 (21,64 vanaf maart), propay.be en besox.be (22,08 vanaf 1/9/2026)
    - VAPZ: circulaire 2026/C/93; maaltijdcheques: partena-professional.be; huur: securex.be (coëfficiënt 5,75)
    Jaarlijkse update: pas jaar en bedragen aan, controleer de teksten in de uitlegblokken. */
 var CONFIG = {
   /* inkomstenjaar waarvoor de bedragen gelden; aanslagjaar = jaar + 1 wordt automatisch berekend */
   jaar: 2026,
-  gecontroleerd: '13 november 2026',
+  gecontroleerd: '3 december 2026',
   /* vennootschapsbelasting, aanslagjaar 2027 */
   venb: { verlaagd: 0.20, schijf: 100000, normaal: 0.25, minLoon: 51000, vaaMax: 0.20 },
   /* personenbelasting, aanslagjaar 2027 */
@@ -1269,7 +1274,22 @@ function model(s, B){
   var divFactor = CONFIG.div[s.route];
   var divNetto = Math.max(0, R) * divFactor;
 
-  return { vapz: s.vapz, vapzVaa: vapzVaa, ipt: s.ipt, iptKost: iptKost, B: B, G: G, T: T, ar: ar, vaa: vaa, aVaa: aVaa, wVaa: wVaa, tVaa: tVaa, rcVaa: rcVaa, warVaa: warVaa, h: h, ok: ok, onkTot: onkTot, mcNetto: mcNetto, eco: eco, bijdrage: bijdrage,
+  /* totale loonkost voor de vennootschap: alles wat ze voor jou betaalt, min je eigen bijdrage voor de wagen.
+     Een bedrijfsleider heeft geen werkgeversbijdragen: sociale bijdragen en belasting zitten in het brutoloon. */
+  var kostDelen = [
+    ['Brutoloon', B], ['Tantième', T],
+    ['Onkostenvergoedingen' + (s.repr > 0 ? ', ook representatie' : ''), onkTot],
+    ['Maaltijdcheques, deel van je vennootschap', s.mc * mcWg], ['Ecocheques', eco],
+    ['Huur van je privékantoor', s.huur],
+    ['Kosten van je bedrijfswagen', autoKost], ['Eigen bijdrage die je betaalt voor je wagen', -bijdrage],
+    ['Kosten van de woning', woonKost], ['Bedrijfsfiets', s.fietsKost],
+    ['VAPZ premie', vapzVaa], ['IPT premie met ' + pct(CONFIG.ipt.taks) + ' taks', iptKost],
+    ['Auteursrechten', s.auteur], ['Warranten' + (s.warrantKost > 0 ? ' en hun kosten' : ''), s.warrant + s.warrantKost]
+  ].filter(function(d){ return Math.abs(d[1]) > 0.5; });
+  var loonkost = betaald - bijdrage;
+
+  return { loonkost: loonkost, kostDelen: kostDelen, aftrekbaar: aftrekbaar, betaald: betaald,
+    vapz: s.vapz, vapzVaa: vapzVaa, ipt: s.ipt, iptKost: iptKost, B: B, G: G, T: T, ar: ar, vaa: vaa, aVaa: aVaa, wVaa: wVaa, tVaa: tVaa, rcVaa: rcVaa, warVaa: warVaa, h: h, ok: ok, onkTot: onkTot, mcNetto: mcNetto, eco: eco, bijdrage: bijdrage,
     W: W, vaaOk: vaaOk, nodig: nodig, loonOk: loonOk, verlaagd: verlaagd, venb: venb, R: R, vu: vu, dbiVerlies: dbiVerlies,
     S: p.S, I: p.I, Ir: p.Ir, kost: p.kost, Q: p.Q, pb: p.pb, nettoLoon: B - p0.S - p0.pb, netto: netto, divNetto: divNetto, totaal: netto + divNetto };
 }
@@ -1324,6 +1344,12 @@ function bereken(){
       'Per jaar is dat ' + eur(m.netto) +
       (m.R > 0.5 ? '. In je vennootschap blijft ' + eur(m.R) + ' winst over: keer je die later uit als dividend, dan hou je er nog ' + eur(m.divNetto) + ' van over.' : '.') + '</p>';
 
+  /* totale loonkost voor de vennootschap */
+  out += '<div class="loonkost"><div class="lk-k">Totale loonkost voor je vennootschap</div>' +
+    '<div class="lk-v">' + eur(m.loonkost) + ' <span>per jaar</span></div>' +
+    '<div class="lk-m">Of ' + eur(m.loonkost/12) + ' per maand. Dat betaalt je vennootschap in totaal voor jou: je brutoloon van ' + eur(m.B) +
+      (m.loonkost - m.B > 0.5 ? ' plus ' + eur(m.loonkost - m.B) + ' aan vergoedingen en andere extra’s' : '') + '.</div></div>';
+
   /* verlaagd tarief, kort */
   var verschil = Math.min(m.W, CONFIG.venb.schijf) * (CONFIG.venb.normaal - CONFIG.venb.verlaagd);
   if(!s.kmo){
@@ -1373,7 +1399,7 @@ function bereken(){
     '</tbody></table>';
   t += '<table><tbody>' +
     rij('Winst van je vennootschap vóór je loonpakket', s.winst) +
-    rij('Wat je loonpakket haar kost', -(s.winst + m.bijdrage - m.R - m.venb - m.dbiVerlies)) +
+    rij('Totale loonkost voor je vennootschap', -m.loonkost) +
     rij('Vennootschapsbelasting', -m.venb) +
     (m.dbiVerlies > 0 ? rij('Verloren roerende voorheffing DBI bevek', -m.dbiVerlies) : '') +
     '<tr class="tot"><td>Winst die in je vennootschap blijft</td><td class="num">' + eur(m.R) + '</td></tr>' +
@@ -1398,6 +1424,21 @@ function bereken(){
     t += '<div class="tip">Je partner verdient te veel voor het huwelijksquotiënt. Dat kan pas als je partner netto minder verdient dan ongeveer ' + eur(m.I * 3/7 / 12 / CONFIG.pb.partnerFactor) + ' per maand. De calculator rekent dus zonder.</div>';
   }
   out += rdet('berekening', 'Bekijk de berekening', t);
+
+  /* 1b. totale loonkost, opgesplitst */
+  var lk = '<table><tbody>' + m.kostDelen.map(function(d){ return rij(d[0], d[1]); }).join('') +
+    '<tr class="tot"><td>Totale loonkost voor je vennootschap per jaar</td><td class="num">' + eur(m.loonkost) + '</td></tr>' +
+    '<tr><td>Per maand</td><td class="num">' + eur(m.loonkost/12) + '</td></tr>' +
+    '</tbody></table>';
+  var nietAftrek = m.betaald - m.aftrekbaar, waarom = [];
+  if(s.wagen && s.wKost > 0 && autoAftrekPct(s) < 1) waarom.push('een deel van de kosten van je bedrijfswagen');
+  if(!s.wagen && s.km > 0 && s.kmAftrek < 1) waarom.push('een deel van de kilometervergoeding');
+  if(s.mc > 0) waarom.push('een deel van de maaltijdcheques');
+  if(s.repr > 0) waarom.push('de helft van de representatiekosten');
+  lk += '<p class="muted" style="font-size:14.5px;margin:10px 0 0">' +
+    (nietAftrek > 0.5 ? 'Daarvan mag je vennootschap ' + eur(m.aftrekbaar) + ' als kost aftrekken. ' + eur(nietAftrek) + ' is niet aftrekbaar' + (waarom.length ? ': ' + lijst(waarom) : '') + '. ' : 'Je vennootschap mag dit allemaal als kost aftrekken. ') +
+    'Als bedrijfsleider ben je zelfstandig: je vennootschap betaalt geen werkgeversbijdragen zoals voor een werknemer. Je sociale bijdragen (' + eur(m.S) + ') en je belasting zitten in je brutoloon, ook als je vennootschap ze rechtstreeks voor jou doorstort.</p>';
+  out += rdet('loonkost', 'Je totale loonkost, stap voor stap', lk);
 
   /* 2. verlaagd tarief */
   var v = '<div class="verdict">' + (m.verlaagd ? 'Ja: 20% op de eerste € 100.000 winst.' : 'Nee: je vennootschap betaalt 25% op alle winst.') + '</div>';
@@ -1585,7 +1626,7 @@ function dividendBlok(s, m, opt, min){
   if(s.ipt > 0 && opt && opt.B < m.B - 50){
     h += '<div class="note"><b>Je hebt een IPT.</b> Een lager loon verkleint de ruimte binnen de grens van 80%. Met ' + eur(opt.B) + ' brutoloon kan je IPT premie van ' + eur(s.ipt) + ' te hoog worden. Check dat bij je verzekeraar voor je je loon verlaagt.</div>';
   }
-  h += '<div class="note"><b>Vergelijk eerlijk.</b> Dividend is pas van jou als je het uitkeert, en een liquidatiereserve geeft pas na 3 jaar 18%' + (s.route === 'vereffening' ? ', en 10% pas bij de vereffening van je vennootschap' : '') + '. Loon bouwt bovendien pensioen op. Neem je beste brutoloon dus als vertrekpunt, niet als wet: kijk ook naar wat je maandelijks nodig hebt en wat je vennootschap als buffer nodig heeft.</div>';
+  h += '<div class="note"><b>Vergelijk goed.</b> Dividend is pas van jou als je het uitkeert, en een liquidatiereserve geeft pas na 3 jaar 18%' + (s.route === 'vereffening' ? ', en 10% pas bij de vereffening van je vennootschap' : '') + '. Loon bouwt bovendien pensioen op. Neem je beste brutoloon dus als vertrekpunt, niet als wet: kijk ook naar wat je maandelijks nodig hebt en wat je vennootschap als buffer nodig heeft.</div>';
   return h;
 }
 
