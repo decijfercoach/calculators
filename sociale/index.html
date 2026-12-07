@@ -662,14 +662,14 @@ function bereken(){
   var advies;
   if(onderDrempel){
     advies = '<b>Je betaalt geen sociale bijdragen.</b> In bijberoep ben je vrijgesteld zolang je inkomen op jaarbasis onder ' + eur0(r.bijMin) + ' blijft. ' +
-      (heeftVoorlopig && x.voorlopigTot > 0 ? 'Je fonds rekent je voorlopig wel ' + eur0(x.voorlopigKw) + ' per kwartaal aan. Vraag een verlaging tot nul als je kan aantonen dat je onder de drempel blijft. Anders krijg je het in ' + afrekening + ' terug.' : 'Blijf je inkomen wel volgen: ga je erboven, dan betaal je ' + pct(r.t1) + ' op je hele inkomen.');
+      (heeftVoorlopig && x.voorlopigTot > 0 ? 'Je fonds rekent je voorlopig wel ' + eur0(x.voorlopigKw) + ' per kwartaal aan. Vraag een verlaging tot nul als je kan aantonen dat je onder de drempel blijft. Anders krijg je het in ' + afrekening + ' in één keer terug.' : 'Blijf je inkomen wel volgen: ga je erboven, dan betaal je ' + pct(r.t1) + ' op je hele inkomen.');
   } else if(heeftVoorlopig && verschilKw > CONFIG.verschilKlein){
     if(kanBijstorten) advies = '<b>Stort vóór 31 december ' + jaar + ' nog ' + eur0(bijstorting) + ' bij op de rekening van je fonds.</b> Dat heet een spontane bijstorting. Dan heb je voor ' + jaar + ' betaald wat je echt verschuldigd bent, en je trekt dat bedrag dit jaar nog af van je belastbaar inkomen. Doe je niets, dan krijg je in ' + afrekening + ' een rekening van ongeveer ' + eur0(verschil) + ' in één keer. Liever spreiden? Vraag je fonds om je voorlopige bijdrage te verhogen tot ' + eur0(x.kwGem) + ' per kwartaal. <a href="#bijstortenUitleg" onclick="toonBijstorten();return false" style="color:var(--bordeaux);font-weight:700">Zo doe je een spontane bijstorting ↓</a>';
     else advies = '<b>Zet elk kwartaal ' + eur0(verschilKw) + ' extra opzij</b>, of vraag je fonds om je voorlopige bijdrage te verhogen tot ' + eur0(x.kwGem) + ' per kwartaal. Anders krijg je in ' + afrekening + ' een rekening van ongeveer ' + eur0(verschil) + ' in één keer.';
   } else if(heeftVoorlopig && isPrimo && verschilKw < -CONFIG.verschilKlein){
-    advies = '<b>Vraag de starterskorting aan bij je fonds.</b> Dan betaal je je eerste 4 kwartalen voorlopig ' + eur0(x.primoVoorlopigKw) + ' per kwartaal in plaats van ' + eur0(x.voorlopigKw) + '. Vraag je ze niet aan, dan krijg je het verschil pas in ' + afrekening + ' terug.';
+    advies = '<b>Vraag de starterskorting aan bij je fonds.</b> Dan betaal je je eerste 4 kwartalen voorlopig ' + eur0(x.primoVoorlopigKw) + ' per kwartaal in plaats van ' + eur0(x.voorlopigKw) + '. Vraag je ze niet aan, dan krijg je het verschil pas in ' + afrekening + ' in één keer terug, ongeveer ' + eur0(-verschil) + '.';
   } else if(heeftVoorlopig && !s.starter && verschilKw < -CONFIG.verschilKlein){
-    advies = '<b>Je betaalt voorlopig ' + eur0(-verschilKw) + ' per kwartaal te veel.</b> Kan je aantonen dat je dit jaar minder verdient dan drie jaar geleden, dan mag je je fonds vragen om je voorlopige bijdrage te verlagen. Doe je niets, dan krijg je het verschil in ' + afrekening + ' terug.';
+    advies = '<b>Je betaalt voorlopig ' + eur0(-verschilKw) + ' per kwartaal te veel.</b> Kan je aantonen dat je dit jaar minder verdient dan drie jaar geleden, dan mag je je fonds vragen om je voorlopige bijdrage te verlagen. Doe je niets, dan krijg je bij de afrekening in ' + afrekening + ' ongeveer ' + eur0(-verschil) + ' in één keer terug.';
   } else if(opMinimum){
     advies = '<b>Je betaalt de minimumbijdrage.</b> Daar kan je in hoofdberoep niet onder, ook al verdien je minder.' + (heeftVoorlopig ? ' Wat je fonds je aanrekent, klopt dus.' : '');
   } else if(!heeftVoorlopig){
@@ -685,7 +685,9 @@ function bereken(){
       ? '<div class="kpi"><div class="k">Wat je fonds je voorlopig aanrekent</div><div class="v">' + eur0(x.voorlopigTot / q) + '</div></div>' +
         (kanBijstorten && verschilKw > CONFIG.verschilKlein && !onderDrempel
           ? '<div class="kpi"><div class="k">Bij te storten vóór 31 december</div><div class="v">' + eur0(bijstorting) + '</div></div>'
-          : '<div class="kpi"><div class="k">' + (verschilKw >= 0 ? 'Opzij te zetten per kwartaal' : 'Later terug per kwartaal') + '</div><div class="v">' + eur0(Math.abs(verschilKw)) + '</div></div>')
+          : (verschilKw >= 0
+            ? '<div class="kpi"><div class="k">Opzij te zetten per kwartaal</div><div class="v">' + eur0(verschilKw) + '</div></div>'
+            : '<div class="kpi"><div class="k">Terug in ' + afrekening + ', in één keer</div><div class="v">' + eur0(-verschil) + '</div></div>'))
       : '<div class="kpi"><div class="k">Je inkomen op jaarbasis</div><div class="v">' + eur0(x.Iann) + '</div></div>' +
         '<div class="kpi"><div class="k">Opzij te zetten per maand</div><div class="v">' + eur0(x.kwGem / 3) + '</div></div>') +
     '</div>';
@@ -725,7 +727,7 @@ function bereken(){
     '<div class="r"><span>' + (s.starter ? (beroep === 'bij' ? 'Voorlopige bijdrage starter in bijberoep' : 'Voorlopige bijdrage starter in hoofdberoep') : 'Wat je invulde, per kwartaal') + '</span><b>' + eur(x.voorlopigKw) + '</b></div>' +
     '<div class="r"><span>× ' + kw(q) + (isPrimo && s.starter && x.kwartalen[0].korting ? ', min de korting op je eerste kwartaal' : '') + '</span><b>' + eur(x.voorlopigTot) + '</b></div>' +
     '<div class="r"><span>Je bijdrage als je niets verandert</span><b>' + eur(x.zonderVerhoging) + '</b></div>' +
-    '<div class="r tot"><span>' + (verschil >= 0 ? 'Later bij te betalen' : 'Later terug') + '</span><b>' + eur(Math.abs(verschil)) + '</b></div>' +
+    '<div class="r tot"><span>' + (verschil >= 0 ? 'Later bij te betalen, in ' + afrekening : 'Terug in ' + afrekening + ', in één keer') + '</span><b>' + eur(Math.abs(verschil)) + '</b></div>' +
     (kanBijstorten && verschilKw > CONFIG.verschilKlein && !onderDrempel ? '<div class="r"><span>Of: nu bijstorten vóór 31 december ' + jaar + ' (' + eur(x.tot) + ' min ' + eur(x.voorlopigTot) + ')</span><b>' + eur(bijstorting) + '</b></div>' : '') + '</div>';
   if(kanBijstorten && verschilKw > CONFIG.verschilKlein && !onderDrempel) h += '<div class="tip">Zo doe je een spontane bijstorting: schrijf het bedrag over op het rekeningnummer van je fonds, met dezelfde gestructureerde mededeling als op je vervaldagbericht, of vraag je fonds welke mededeling je gebruikt. Het geld moet uiterlijk op 31 december op de rekening van je fonds staan, dus betaal een paar werkdagen vroeger. Enkel dan telt het nog als beroepskost van ' + jaar + '.</div>';
   if(heeftVoorlopig && soort !== 'netto' && Math.abs(x.zonderVerhoging - x.tot) > 1) h += '<div class="tip">Waarom is je bijdrage ' + (x.zonderVerhoging > x.tot ? 'hoger' : 'lager') + ' als je niets verandert? Je trekt dit jaar enkel af wat je dit jaar echt betaalt. Betaal je voorlopig ' + (x.zonderVerhoging > x.tot ? 'minder, dan is je belastbaar inkomen hoger en je bijdrage dus ook' : 'meer, dan is je belastbaar inkomen lager en je bijdrage dus ook') + '. Het grote bedrag bovenaan gaat ervan uit dat je in ' + jaar + ' betaalt wat je echt verschuldigd bent.</div>';
