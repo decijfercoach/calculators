@@ -200,10 +200,14 @@ input[type=radio],input[type=checkbox]{accent-color:var(--roze)}
 details.uitleg:nth-of-type(3n+2){border-left-color:var(--roze)}
 details.uitleg:nth-of-type(3n){border-left-color:var(--lila-licht)}
 .groep{color:var(--midnight-donker)}
+.terug{display:inline-block;color:var(--bordeaux);font-weight:600;font-size:14.5px;text-decoration:none;margin:0 0 12px;padding:4px 0}
+.terug:hover{text-decoration:underline}
+@media print{.terug{display:none}}
 </style>
 </head>
 <body>
 <div class="wrap">
+  <a class="terug" href="../../">← Alle calculators</a>
   <header class="hero">
   <p class="eyebrow">De Cijfercoach · Calculator</p>
   <h1>Voorafbetalingen in je eenmanszaak: hoeveel levert het je op?</h1>
@@ -385,6 +389,9 @@ function leesGetal(v){
   if(v === '') return { n: 0, fout: '' };
   if(/^-/.test(v)) return { n: 0, fout: 'Een negatief bedrag kan niet. Typ een getal vanaf 0.' };
   if(!/^[0-9.,]+$/.test(v) || !/[0-9]/.test(v)) return { n: 0, fout: 'Typ enkel cijfers, bijvoorbeeld 12.500.' };
+  /* komma én punt: het laatste teken is het decimaalteken (1.250,50 of 1,250.50); 60,000 lezen als duizendtallen */
+  if(v.indexOf(',') > -1 && v.indexOf('.') > -1 && v.lastIndexOf('.') > v.lastIndexOf(',')) v = v.replace(/,/g,'');
+  else if(/^[1-9]\d{0,2}(,\d{3})+$/.test(v)) v = v.replace(/,/g,'');
   if(v.indexOf(',') > -1){ v = v.replace(/\./g,'').replace(',', '.'); if(v.indexOf(',') > -1) return { n: 0, fout: 'Gebruik maximaal één komma.' }; }
   else if((v.match(/\./g)||[]).length > 1 || /\.\d{3}$/.test(v)){ v = v.replace(/\./g,''); }
   var n = parseFloat(v);
@@ -545,8 +552,13 @@ function bereken(){
     '</div>';
 
   /* waarschuwingen blijven zichtbaar */
-  if(R.zonderVoordeel > 0.5){
-    out += '<div class="note"><b>Te veel gepland.</b> ' + eur(R.zonderVoordeel) + ' van je voorafbetalingen valt boven ' + pct(CONFIG.plafond) + ' van je belasting. Daarop krijg je geen bonificatie, en je krijgt het pas na je aanslag terug, zonder interest. Dat geld hou je beter zelf opzij.</div>';
+  /* boven wat je in totaal verschuldigd bent: dat krijg je pas na je aanslag terug.
+     Tussen het plafond en dat totaal: geen bonificatie, maar het dekt wel je gemeentebelasting */
+  var teVeel = Math.max(0, R.totaalVA - Math.max(R.totaal, R.plafond));
+  if(teVeel > 0.5){
+    out += '<div class="note"><b>Te veel gepland.</b> ' + eur(teVeel) + ' van je voorafbetalingen valt boven wat je in totaal verschuldigd bent. Dat krijg je pas na je aanslag terug, zonder interest. Dat geld hou je beter zelf opzij.</div>';
+  } else if(R.zonderVoordeel > 0.5){
+    out += '<div class="note"><b>Goed om te weten.</b> ' + eur(R.zonderVoordeel) + ' van je voorafbetalingen valt boven ' + pct(CONFIG.plafond) + ' van je belasting. Daarop krijg je geen bonificatie. Het gaat wel naar je gemeentebelasting, dus je krijgt het niet terug.</div>';
   }
   if(!BONI.exact){
     out += '<div class="note">De percentages voor inkomsten ' + JAAR + ' zijn nog niet bekend. De calculator rekent voorlopig met die van ' + BONI.jaar + '.</div>';
