@@ -201,10 +201,14 @@ input[type=radio],input[type=checkbox]{accent-color:var(--roze)}
 details.uitleg:nth-of-type(3n+2){border-left-color:var(--roze)}
 details.uitleg:nth-of-type(3n){border-left-color:var(--lila-licht)}
 .groep{color:var(--midnight-donker)}
+.terug{display:inline-block;color:var(--bordeaux);font-weight:600;font-size:14.5px;text-decoration:none;margin:0 0 12px;padding:4px 0}
+.terug:hover{text-decoration:underline}
+@media print{.terug{display:none}}
 </style>
 </head>
 <body>
 <div class="wrap">
+  <a class="terug" href="../../">← Alle calculators</a>
   <header class="hero">
     <p class="eyebrow">De Cijfercoach · Calculator</p>
     <h1>Voorafbetalingen voor je vennootschap</h1>
@@ -365,6 +369,9 @@ function leesBedrag(v){
   if(v === '') return { leeg: true, n: 0 };
   if(!/^-?[\d.,]+$/.test(v)) return { fout: 'Typ enkel cijfers, bijvoorbeeld 12.500.' };
   if(v.charAt(0) === '-') return { fout: 'Een negatief bedrag kan hier niet. Typ een bedrag vanaf 0.' };
+  /* komma én punt: het laatste teken is het decimaalteken (1.250,50 of 1,250.50); 60,000 lezen als duizendtallen */
+  if(v.indexOf(',') > -1 && v.indexOf('.') > -1 && v.lastIndexOf('.') > v.lastIndexOf(',')) v = v.replace(/,/g,'');
+  else if(/^[1-9]\d{0,2}(,\d{3})+$/.test(v)) v = v.replace(/,/g,'');
   if(v.indexOf(',') > -1){ v = v.replace(/\./g,'').replace(',', '.'); }
   else if((v.match(/\./g)||[]).length > 1 || /\.\d{3}$/.test(v)){ v = v.replace(/\./g,''); }
   var n = parseFloat(v);
