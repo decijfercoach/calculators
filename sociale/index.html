@@ -350,7 +350,7 @@ h1,h2,h3,.big,.vraag p{font-family:'Glitz','Outfit',system-ui,sans-serif !import
 
 <script>
 /* ======================= CONFIG: hier pas je bedragen aan =======================
-   Laatst gecontroleerd: 3 december 2026.
+   Laatst gecontroleerd: 7 december 2026.
    Bronnen (fin.belgium.be toont een CAPTCHA, daarom de officiële tabel van de FOD Sociale Zekerheid en vakbronnen):
    - FOD Sociale Zekerheid / RSVZ, Sociale bijdragen 2026 (zonder beheerskosten):
      hoofdberoep 20,5% tot 75.024,54 en 14,16% tot 110.562,42, minimum I 17.374,08 (890,42 per kwartaal),
@@ -370,7 +370,7 @@ h1,h2,h3,.big,.vraag p{font-family:'Glitz','Outfit',system-ui,sans-serif !import
    Zelfde schijven als de calculators Loonpakket en Vorm (CONFIG.rsvz).
    ================================================================================ */
 var CONFIG = {
-  gecontroleerd: '3 december 2026',
+  gecontroleerd: '7 december 2026',
   /* per jaar: minI = minimuminkomen hoofdberoep, primoMin = verlaagd minimuminkomen primostarter (eerste 4 kwartalen),
      bijMin = drempel bijberoep (eronder geen bijdragen), t1 tot grens1, t2 tot plafond, daarboven niets;
      primoKorting = korting op de eerste kwartaalbijdrage van een primostarter; forfaitMax = maximum forfaitaire
@@ -416,6 +416,10 @@ function leesGetal(v){
   if(v === '') return null;
   if(/^[-−]/.test(v)) return NaN;
   if(!/^[0-9.,]+$/.test(v)) return NaN;
+  /* komma én punt: het laatste teken is het decimaalteken (1.250,50 of 1,250.50) */
+  if(v.indexOf(',') > -1 && v.indexOf('.') > -1) v = v.lastIndexOf('.') > v.lastIndexOf(',') ? v.replace(/,/g,'') : v.replace(/\./g,'').replace(',', '.');
+  /* 60,000 (Engelse schrijfwijze) lezen als duizendtallen */
+  else if(/^[1-9]\d{0,2}(,\d{3})+$/.test(v)) v = v.replace(/,/g,'');
   if(v.indexOf(',') > -1){ v = v.replace(/\./g,'').replace(',', '.'); }
   else if((v.match(/\./g)||[]).length > 1 || /\.\d{3}$/.test(v)){ v = v.replace(/\./g,''); }
   var n = parseFloat(v);
@@ -454,7 +458,7 @@ function jaarInfo(){
 /* startkeuze: waarde = aantal jaren voor het rekenjaar (0 tot 3), 4 = vroeger */
 function vulStart(){
   var jaar = parseInt($('jaar').value, 10), oud = $('start').value || '0', h = '';
-  for(var i = 0; i <= 3; i++) h += '<option value="' + i + '">In ' + (jaar - i) + (i === 0 ? ' (dit jaar)' : '') + '</option>';
+  for(var i = 0; i <= 3; i++) h += '<option value="' + i + '">In ' + (jaar - i) + (i === 0 && jaar === HUIDIG ? ' (dit jaar)' : '') + '</option>';
   h += '<option value="4">In ' + (jaar - 4) + ' of vroeger</option>';
   $('start').innerHTML = h; $('start').value = oud;
 }
@@ -650,6 +654,7 @@ function bereken(){
   /* spontane bijstorting: wat je voor 31 december nog bijbetaalt om op je echte bijdrage te komen.
      Enkel zinvol zolang het jaar niet voorbij is en buiten de grijze zone van het bijberoep */
   var bijstorting = heeftVoorlopig ? x.tot - x.voorlopigTot : 0;
+  var voorbij = jaar < HUIDIG;                                  /* een jaar dat al voorbij is: niets meer te verhogen of te verlagen */
   var kanBijstorten = heeftVoorlopig && jaar >= HUIDIG && !x.grijs && bijstorting > CONFIG.verschilKlein;
   var onderDrempel = beroep === 'bij' && x.Iann < r.bijMin;
   var opMinimum = beroep === 'hoofd' && x.Iann <= (isPrimo ? r.primoMin : r.minI);
@@ -662,12 +667,17 @@ function bereken(){
   var advies;
   if(onderDrempel){
     advies = '<b>Je betaalt geen sociale bijdragen.</b> In bijberoep ben je vrijgesteld zolang je inkomen op jaarbasis onder ' + eur0(r.bijMin) + ' blijft. ' +
-      (heeftVoorlopig && x.voorlopigTot > 0 ? 'Je fonds rekent je voorlopig wel ' + eur0(x.voorlopigKw) + ' per kwartaal aan. Vraag een verlaging tot nul als je kan aantonen dat je onder de drempel blijft. Anders krijg je het in ' + afrekening + ' in één keer terug.' : 'Blijf je inkomen wel volgen: ga je erboven, dan betaal je ' + pct(r.t1) + ' op je hele inkomen.');
+      (heeftVoorlopig && x.voorlopigTot > 0 ? (voorbij ? 'Je fonds rekende je voorlopig wel ' + eur0(x.voorlopigKw) + ' per kwartaal aan. Dat krijg je in ' + afrekening + ' in één keer terug, ongeveer ' + eur0(-verschil) + '.'
+        : 'Je fonds rekent je voorlopig wel ' + eur0(x.voorlopigKw) + ' per kwartaal aan. Vraag een verlaging tot nul als je kan aantonen dat je onder de drempel blijft. Anders krijg je in ' + afrekening + ' ongeveer ' + eur0(-verschil) + ' in één keer terug.') : 'Blijf je inkomen wel volgen: ga je erboven, dan betaal je ' + pct(r.t1) + ' op je hele inkomen.');
   } else if(heeftVoorlopig && verschilKw > CONFIG.verschilKlein){
     if(kanBijstorten) advies = '<b>Stort vóór 31 december ' + jaar + ' nog ' + eur0(bijstorting) + ' bij op de rekening van je fonds.</b> Dat heet een spontane bijstorting. Dan heb je voor ' + jaar + ' betaald wat je echt verschuldigd bent, en je trekt dat bedrag dit jaar nog af van je belastbaar inkomen. Doe je niets, dan krijg je in ' + afrekening + ' een rekening van ongeveer ' + eur0(verschil) + ' in één keer. Liever spreiden? Vraag je fonds om je voorlopige bijdrage te verhogen tot ' + eur0(x.kwGem) + ' per kwartaal. <a href="#bijstortenUitleg" onclick="toonBijstorten();return false" style="color:var(--bordeaux);font-weight:700">Zo doe je een spontane bijstorting ↓</a>';
+    else if(voorbij) advies = '<b>Zet nu ' + eur0(verschil) + ' opzij.</b> Je voorlopige bijdragen voor ' + jaar + ' waren te laag. In ' + afrekening + ' krijg je daarvoor een rekening in één keer, ongeveer dat bedrag.';
     else advies = '<b>Zet elk kwartaal ' + eur0(verschilKw) + ' extra opzij</b>, of vraag je fonds om je voorlopige bijdrage te verhogen tot ' + eur0(x.kwGem) + ' per kwartaal. Anders krijg je in ' + afrekening + ' een rekening van ongeveer ' + eur0(verschil) + ' in één keer.';
+  } else if(heeftVoorlopig && voorbij && verschilKw < -CONFIG.verschilKlein){
+    advies = '<b>Je krijgt in ' + afrekening + ' ongeveer ' + eur0(-verschil) + ' terug, in één keer.</b> Je voorlopige bijdragen voor ' + jaar + ' waren hoger dan wat je echt verschuldigd bent.';
   } else if(heeftVoorlopig && isPrimo && verschilKw < -CONFIG.verschilKlein){
-    advies = '<b>Vraag de starterskorting aan bij je fonds.</b> Dan betaal je je eerste 4 kwartalen voorlopig ' + eur0(x.primoVoorlopigKw) + ' per kwartaal in plaats van ' + eur0(x.voorlopigKw) + '. Vraag je ze niet aan, dan krijg je het verschil pas in ' + afrekening + ' in één keer terug, ongeveer ' + eur0(-verschil) + '.';
+    var nPrimo = x.kwartalen.filter(function(k){ return k.primo; }).length;
+    advies = '<b>Vraag de starterskorting aan bij je fonds.</b> Dan betaal je ' + (nPrimo === q ? 'in ' + jaar : 'in ' + kw(nPrimo) + ' van ' + jaar) + ' voorlopig ' + eur0(x.primoVoorlopigKw) + ' per kwartaal in plaats van ' + eur0(x.voorlopigKw) + '. Vraag je ze niet aan, dan krijg je het verschil pas in ' + afrekening + ' in één keer terug, ongeveer ' + eur0(-verschil) + '.';
   } else if(heeftVoorlopig && !s.starter && verschilKw < -CONFIG.verschilKlein){
     advies = '<b>Je betaalt voorlopig ' + eur0(-verschilKw) + ' per kwartaal te veel.</b> Kan je aantonen dat je dit jaar minder verdient dan drie jaar geleden, dan mag je je fonds vragen om je voorlopige bijdrage te verlagen. Doe je niets, dan krijg je bij de afrekening in ' + afrekening + ' ongeveer ' + eur0(-verschil) + ' in één keer terug.';
   } else if(opMinimum){
@@ -685,15 +695,19 @@ function bereken(){
       ? '<div class="kpi"><div class="k">Wat je fonds je voorlopig aanrekent</div><div class="v">' + eur0(x.voorlopigTot / q) + '</div></div>' +
         (kanBijstorten && verschilKw > CONFIG.verschilKlein && !onderDrempel
           ? '<div class="kpi"><div class="k">Bij te storten vóór 31 december</div><div class="v">' + eur0(bijstorting) + '</div></div>'
-          : (verschilKw >= 0
-            ? '<div class="kpi"><div class="k">Opzij te zetten per kwartaal</div><div class="v">' + eur0(verschilKw) + '</div></div>'
-            : '<div class="kpi"><div class="k">Terug in ' + afrekening + ', in één keer</div><div class="v">' + eur0(-verschil) + '</div></div>'))
+          : (verschilKw > CONFIG.verschilKlein
+            ? (voorbij
+              ? '<div class="kpi"><div class="k">Bij te betalen in ' + afrekening + ', in één keer</div><div class="v">' + eur0(verschil) + '</div></div>'
+              : '<div class="kpi"><div class="k">Opzij te zetten per kwartaal</div><div class="v">' + eur0(verschilKw) + '</div></div>')
+            : verschilKw < -CONFIG.verschilKlein
+            ? '<div class="kpi"><div class="k">Terug in ' + afrekening + ', in één keer</div><div class="v">' + eur0(-verschil) + '</div></div>'
+            : '<div class="kpi"><div class="k">Verschil bij de afrekening in ' + afrekening + '</div><div class="v">' + eur0(verschil) + '</div></div>'))
       : '<div class="kpi"><div class="k">Je inkomen op jaarbasis</div><div class="v">' + eur0(x.Iann) + '</div></div>' +
         '<div class="kpi"><div class="k">Opzij te zetten per maand</div><div class="v">' + eur0(x.kwGem / 3) + '</div></div>') +
     '</div>';
 
   if(q < 4) h += '<div class="note">Je bent maar een deel van ' + jaar + ' actief. Je fonds rekent je inkomen om naar een volledig jaar: ' + eur0(x.I) + ' × 4 / ' + q + ' = ' + eur0(x.Iann) + '. Daarop berekent het je bijdrage per kwartaal.</div>';
-  if(vorm === 'vennootschap') h += '<div class="note">Los van je eigen bijdragen betaalt je vennootschap elk jaar een vennootschapsbijdrage aan het sociaal verzekeringsfonds. Die zit niet in dit bedrag. Hoeveel het is, hangt af van het balanstotaal van je vennootschap. De regeling wordt hervormd en de bronnen noemen voor ' + jaar + ' verschillende bedragen, dus kijk op de afrekening van je fonds. Nieuwe vennootschappen kunnen de eerste jaren vrijgesteld zijn.</div>';
+  if(vorm === 'vennootschap') h += '<div class="note">Los van je eigen bijdragen betaalt je vennootschap elk jaar een vennootschapsbijdrage aan het sociaal verzekeringsfonds. Die zit niet in dit bedrag. Hoeveel het is, hangt af van het balanstotaal van je vennootschap. ' + (jaar === 2026 ? 'Voor 2026 is dat € 409,30, of € 1.022,38 als het balanstotaal boven € 879.163,44 ligt. Je betaalt het vóór 31 december 2026. ' : 'Kijk voor het bedrag van ' + jaar + ' op de rekening van je fonds. ') + 'Nieuwe vennootschappen kunnen de eerste jaren vrijgesteld zijn.</div>';
   if(x.grijs) h += '<div class="note">Je zit vlak bij de drempel van ' + eur0(r.bijMin) + ' voor het bijberoep. Wat je dit jaar aan bijdragen betaalt, gaat van je inkomen af en bepaalt mee of je boven of onder die drempel uitkomt. Reken dit na met je fonds.</div>';
   if(ji.terugval) h += '<div class="note">De bedragen voor ' + jaar + ' zijn nog niet bekend. De calculator rekent met die van ' + r.jaar + '.</div>';
 
