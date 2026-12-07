@@ -255,7 +255,7 @@ details.uitleg:nth-of-type(3n){border-left-color:var(--lila-licht)}
       <div class="field">
         <label class="lbl" for="kinderen">Kinderen ten laste</label>
         <select id="kinderen">
-          <option value="0">Geen</option><option value="1">1 kind</option><option value="2">2 kinderen</option><option value="3">3 kinderen</option><option value="4">4 kinderen</option><option value="5">5 kinderen of meer</option>
+          <option value="0">Geen</option><option value="1">1 kind</option><option value="2">2 kinderen</option><option value="3">3 kinderen</option><option value="4">4 kinderen</option><option value="5">5 kinderen</option><option value="6">6 kinderen</option><option value="7">7 kinderen</option><option value="8">8 kinderen</option>
         </select>
         <div class="hint">Enkel als ze bij jou ten laste staan. Bij een koppel gaan ze naar wie het hoogste inkomen heeft.</div>
       </div>
@@ -982,7 +982,7 @@ details.uitleg:nth-of-type(3n){border-left-color:var(--lila-licht)}
 var CONFIG = {
   /* inkomstenjaar waarvoor de bedragen gelden; aanslagjaar = jaar + 1 wordt automatisch berekend */
   jaar: 2026,
-  gecontroleerd: '3 december 2026',
+  gecontroleerd: '7 december 2026',
   /* vennootschapsbelasting, aanslagjaar 2027 */
   venb: { verlaagd: 0.20, schijf: 100000, normaal: 0.25, minLoon: 51000, vaaMax: 0.20 },
   /* personenbelasting, aanslagjaar 2027 */
@@ -993,8 +993,9 @@ var CONFIG = {
     forfait: 0.03, forfaitMax: 3200,
     /* huwelijksquotiënt: 30% van jullie samengetelde beroepsinkomen, min dat van je partner, met een maximum (wordt afgebouwd tot AJ 2030) */
     quotient: 0.30, quotientMax: 11780,
-    /* schatting: netto maandinkomen partner × 12 × deze factor = belastbaar beroepsinkomen (na forfaitaire beroepskosten) */
-    partnerFactor: 0.70
+    /* schatting: netto maandinkomen partner × 12 × deze factor = belastbaar beroepsinkomen (na forfaitaire beroepskosten).
+       Bij een werknemer ligt het belastbaar inkomen ongeveer op het netto inkomen (netto 2.000 per maand: ± € 22.600 tot € 24.000 belastbaar). 0,70 was te laag (7/12/2026). */
+    partnerFactor: 1.0
   },
   /* sociale bijdragen zelfstandige in hoofdberoep 2026 */
   rsvz: { t1: 0.205, grens1: 75024.54, t2: 0.1416, plafond: 110562.42, minI: 17374.08, beheer: 0.04 },
@@ -1047,9 +1048,14 @@ var $ = function(id){ return document.getElementById(id); };
 function parseBedrag(v){
   if(!v) return 0;
   v = String(v).replace(/[€%\s]/g,'');
-  /* 60,000 of 1,250,000 (Engelse schrijfwijze) lezen als duizendtallen */
-  if(/^\d{1,3}(,\d{3})+$/.test(v) && v.indexOf('.') < 0){ v = v.replace(/,/g,''); }
-  if(v.indexOf(',') > -1){ v = v.replace(/\./g,'').replace(',', '.'); }
+  /* komma én punt: het laatste teken is het decimaalteken (1.250,50 of 1,250.50) */
+  if(v.indexOf(',') > -1 && v.indexOf('.') > -1){
+    v = v.lastIndexOf('.') > v.lastIndexOf(',') ? v.replace(/,/g,'') : v.replace(/\./g,'').replace(',', '.');
+    var m = parseFloat(v); return isFinite(m) && m > 0 ? m : 0;
+  }
+  /* 60,000 of 1,250,000 (Engelse schrijfwijze) lezen als duizendtallen, maar 0,445 blijft een kommagetal */
+  if(/^[1-9]\d{0,2}(,\d{3})+$/.test(v)){ v = v.replace(/,/g,''); }
+  if(v.indexOf(',') > -1){ v = v.replace(',', '.'); }
   else if((v.match(/\./g)||[]).length > 1 || /\.\d{3}$/.test(v)){ v = v.replace(/\./g,''); }
   var n = parseFloat(v);
   return isFinite(n) && n > 0 ? n : 0;
@@ -1251,7 +1257,8 @@ function model(s, B){
   var extraKost = T + s.auteur + s.warrant + s.warrantKost + s.fietsKost + vapzVaa;
   var betaald = B + onkTot + s.mc * mcWg + eco + s.huur + autoKost + woonKost + iptKost + extraKost;
   var aftrekbaar = iptKost + B + ok.aftrek + s.mc * mcAftrek + s.huur + autoKost * autoAftrekPct(s) + woonKost + extraKost;
-  var vu = s.wagen ? aVaa * (s.wKaart ? 0.40 : 0.17) : 0;
+  /* verworpen uitgave: 17% (40% met tankkaart) van het voordeel vóór aftrek van je eigen bijdrage (sinds 1/1/2017, securex.be) */
+  var vu = s.wagen ? (aVaa > 0 || bijdrage > 0 ? autoVaa(Object.assign({}, s, { wBijdrage: 0 })) : 0) * (s.wKaart ? 0.40 : 0.17) : 0;
   var W = Math.max(0, s.winst + bijdrage - aftrekbaar + vu);
   var vaaOk = vaa <= CONFIG.venb.vaaMax * G + 0.005;
   var nodig = Math.min(CONFIG.venb.minLoon, W);
@@ -1435,6 +1442,7 @@ function bereken(){
   if(!s.wagen && s.km > 0 && s.kmAftrek < 1) waarom.push('een deel van de kilometervergoeding');
   if(s.mc > 0) waarom.push('een deel van de maaltijdcheques');
   if(s.repr > 0) waarom.push('de helft van de representatiekosten');
+  if(s.eco) waarom.push('de ecocheques');
   lk += '<p class="muted" style="font-size:14.5px;margin:10px 0 0">' +
     (nietAftrek > 0.5 ? 'Daarvan mag je vennootschap ' + eur(m.aftrekbaar) + ' als kost aftrekken. ' + eur(nietAftrek) + ' is niet aftrekbaar' + (waarom.length ? ': ' + lijst(waarom) : '') + '. ' : 'Je vennootschap mag dit allemaal als kost aftrekken. ') +
     'Als bedrijfsleider ben je zelfstandig: je vennootschap betaalt geen werkgeversbijdragen zoals voor een werknemer. Je sociale bijdragen (' + eur(m.S) + ') en je belasting zitten in je brutoloon, ook als je vennootschap ze rechtstreeks voor jou doorstort.</p>';
