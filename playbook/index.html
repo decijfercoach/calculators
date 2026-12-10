@@ -189,7 +189,7 @@ a{color:#2B1622!important;text-decoration:none}
   </nav>
 </header>
 
-<section class="week" id="start">
+<section class="week" id="tweerekeningen">
   <div class="week-head"><span class="when">Vandaag, 10 minuten</span><h2>Je snelle start</h2>
   <p class="intro">Drie vragen. Schrijf wat eerst in je opkomt, je mag het later aanpassen.</p></div>
   <div class="q"><label for="s1">Wat wil ik tegen half januari weten over mijn geld?</label><textarea id="s1"></textarea></div>
@@ -199,8 +199,8 @@ a{color:#2B1622!important;text-decoration:none}
 </section>
 
 <section class="week" id="netto">
-  <div class="week-head"><span class="when">Week 1 · The Reveal</span><h2>The Enough Number: hoeveel heb je netto nodig?</h2>
-  <p class="intro">Het belangrijkste cijfer van je zaak staat niet in je boekhouding. Het is wat je thuis nodig hebt om rustig te leven. Vul per maand in. Komt iets maar één keer per jaar terug, deel het dan door 12.</p></div>
+  <div class="week-head"><span class="when">Week 1 · Thuis · je privérekening</span><h2>The Enough Number: hoeveel heb je netto nodig?</h2>
+  <p class="intro">Hier kijk je alleen naar thuis: je privérekening, of je gezamenlijke rekening als je die hebt. Hoeveel moet er elke maand van je zaak naar je privérekening gaan om thuis rustig te leven? Dat bedrag staat niet in je boekhouding. Vul per maand in. Komt iets maar één keer per jaar terug, deel het dan door 12.</p>
   <p class="tip"><b>Geen zin om alles zelf op te zoeken? Laat je Money Agent het rekenwerk doen.</b> Download op de website van je bank de verrichtingen van je privérekening van de laatste 12 maanden als csv bestand, met de knop Exporteren of Downloaden. Haal de kolommen met rekeningnummers en namen van personen weg. Voeg het bestand toe in een gesprek met je Money Agent en plak dit bericht erbij. Hij sorteert je uitgaven in dezelfde groepen als hieronder, rekent alles om naar een bedrag per maand en vraagt je wat je vergeten bent. Neem zijn bedragen daarna over in de vakjes hieronder. Is je Money Agent nog niet ingesteld? <a href="#agent">Zo doe je dat.</a></p>
   <pre class="prompt" id="p0">Start stand 1. In de bijlage staan de verrichtingen van mijn privérekening van de laatste 12 maanden. Namen en rekeningnummers heb ik weggehaald. Sorteer mijn uitgaven in groepen, reken alles om naar een bedrag per maand en vraag me daarna naar wat ik vergeten ben.</pre>
   <div class="copyrow" style="margin-bottom:18px"><button type="button" data-copy="p0">Kopieer</button><span class="copied" aria-live="polite"></span></div>
@@ -219,12 +219,12 @@ a{color:#2B1622!important;text-decoration:none}
     <span class="big" id="nettoBig">€ 0</span>
     <span class="calc" id="nettoCalc"></span>
   </div>
-  <p class="tip">Dit bedrag neem je mee naar je verkoopdoel, je jaarplan en je 13 wensen. Vergeten kosten zitten vaak in december en september: cadeaus, schoolrekeningen, de verzekering van de auto.</p>
+  <p class="tip">Dit bedrag schrijft je zaak je elke maand over naar je privérekening. Het is de brug naar je zaak: je neemt het mee naar je verkoopdoel, je jaarplan en je 13 wensen. Vergeten kosten zitten vaak in december en september: cadeaus, schoolrekeningen, de verzekering van de auto.</p>
 </section>
 
 <section class="week" id="lekken">
-  <div class="week-head"><span class="when">Week 1 · als je nog tijd hebt</span><h2>The Leak Hunt: waar lekt je geld?</h2>
-  <p class="intro">Een lek is geld dat vertrekt zonder dat je er bewust voor kiest. Vink aan wat je terugvindt op je rekening en zet er het bedrag per maand bij. Je Money Agent (stand 2, The Leak Hunt) zoekt ze ook voor je in je bankexport.</p></div>
+  <div class="week-head"><span class="when">Week 1 · Thuis en je zaak · als je nog tijd hebt</span><h2>The Leak Hunt: waar lekt je geld?</h2>
+  <p class="intro">Een lek is geld dat vertrekt zonder dat je er bewust voor kiest. Je zoekt in twee rondes. Eerst op je privérekening, die heb je al open van The Enough Number. Daarna op je zakelijke rekening, want daar zitten vaak de vergeten software en de dubbele abonnementen. Vink aan wat je vindt en zet er het bedrag per maand bij. Je Money Agent (stand 2, The Leak Hunt) zoekt ze ook voor je in je bankexport.</p></div>
   <div class="leaks" id="leaks"></div>
   <div class="result" aria-live="polite">
     <span class="eyebrow">Zoveel lekt er per jaar</span>
@@ -235,11 +235,11 @@ a{color:#2B1622!important;text-decoration:none}
 </section>
 
 <section class="week" id="verkoop">
-  <div class="week-head"><span class="when">Week 1 · na je netto cijfer</span><h2>The Sales Compass: hoeveel moet je verkopen?</h2>
-  <p class="intro">Tussen je omzet en wat je netto overhoudt zitten drie lagen: je bedrijfskosten, je sociale bijdragen en je personenbelasting. Reken alles exclusief btw, want die btw is nooit van jou. Heb je een eenmanszaak, dan rekent dit blad je sociale bijdragen uit volgens de bijdragetabel 2026 en maakt het een inschatting van je personenbelasting.</p></div>
+  <div class="week-head"><span class="when">Week 1 · Je zaak · je zakelijke rekening</span><h2>The Sales Compass: hoeveel moet je verkopen?</h2>
+  <p class="intro">Vanaf hier kijk je naar je zaak. Je privé uitgaven zitten al in je Enough Number, die tellen hier niet meer mee. Tussen je omzet en wat je netto overhoudt zitten drie lagen: je bedrijfskosten, je sociale bijdragen en je personenbelasting. Reken alles exclusief btw, want die btw is nooit van jou. Heb je een eenmanszaak, dan rekent dit blad je sociale bijdragen uit volgens de bijdragetabel 2026 en maakt het een inschatting van je personenbelasting.</p></div>
   <div class="split">
     <div class="q"><label for="vNetto">Netto nodig per maand</label><input type="number" id="vNetto" inputmode="decimal" min="0"><span class="sub">Komt automatisch uit week 1. Je mag het aanpassen.</span></div>
-    <div class="q"><label for="vKost">Bedrijfskosten per maand</label><input type="number" id="vKost" inputmode="decimal" min="0" value="900"></div>
+    <div class="q"><label for="vKost">Bedrijfskosten per maand</label><input type="number" id="vKost" inputmode="decimal" min="0" value="900"><span class="sub">Wat je zaak elke maand uitgeeft om te draaien, exclusief btw: software, je boekhouder, verzekeringen, materiaal, huur, en je auto als die op je zaak staat. Neem je zakelijke rekening van de laatste 12 maanden, of de kosten uit de resultatenrekening van je boekhouder, en deel door 12. Laat eruit: je sociale bijdragen, je belastingen en voorafbetalingen, de btw die je doorstort en wat je naar je privérekening overschrijft. De bijdragen en belastingen rekent dit blad zelf, en wat je naar thuis overschrijft, is je Enough Number.</span></div>
     <div class="q"><label for="vStat">Jouw zaak</label><select id="vStat"><option value="hoofd">Eenmanszaak in hoofdberoep</option><option value="bij">Eenmanszaak in bijberoep</option><option value="venn">Vennootschap</option></select></div>
     <div class="q" data-for="hoofd"><label for="vPrimo">Ben je primostarter?</label><select id="vPrimo"><option value="nee">Nee</option><option value="ja">Ja, ik zit in mijn eerste 4 kwartalen</option></select></div>
     <div class="q" data-for="bij"><label for="vLoon">Je bruto maandloon als werknemer</label><input type="number" id="vLoon" inputmode="decimal" min="0" value="3000"></div>
@@ -260,7 +260,7 @@ a{color:#2B1622!important;text-decoration:none}
 </section>
 
 <section class="week" id="jaarplan">
-  <div class="week-head"><span class="when">Week 1 · na je verkoopdoel, en opnieuw na 1 januari</span><h2>The Year Map: je jaarplan voor 2027</h2>
+  <div class="week-head"><span class="when">Week 1 · Je zaak · na je verkoopdoel, en opnieuw na 1 januari</span><h2>The Year Map: je jaarplan voor 2027</h2>
   <p class="intro">Je Sales Compass geeft je één bedrag per maand. Maar je werkt in augustus niet zoals in maart, en je sociale bijdragen vallen elk kwartaal, niet elke maand. Hier maak je van dat ene bedrag je plan voor heel 2027: hoeveel omzet je per maand en per kwartaal nodig hebt, wat je opzij zet, en welke drie doelen je dit jaar haalt.</p></div>
 
   <p class="tip"><b>Liever samen met je Money Agent?</b> Doe eerst stand 3, start daarna stand 5 in hetzelfde gesprek en plak dit bericht erbij. Hij vraagt je ritme, je extra doelen en je grote facturen, en zet alles in een tabel per maand en per kwartaal. Neem zijn bedragen daarna over in de vakjes hieronder.</p>
@@ -285,7 +285,7 @@ a{color:#2B1622!important;text-decoration:none}
   <p class="sub" id="ritmeMsg"></p>
 
   <div class="q" style="margin-top:6px"><span class="lbl">Stap 3. Je kwartalen</span>
-  <span class="sub">Per kwartaal zie je je omzetdoel, hoeveel verkopen dat zijn aan je gemiddelde prijs, en wat je elke maand op een aparte rekening zet zodat de grote facturen nooit meer verrassen. Vul zelf de grote facturen in die je per kwartaal verwacht: je jaarverzekeringen, softwarelicenties, je boekhouder, een opleiding. Die facturen horen ook in je bedrijfskosten per maand bij The Sales Compass te zitten, omgerekend per maand. Hier plan je alleen wanneer het geld klaar moet staan.</span></div>
+  <span class="sub">Per kwartaal zie je je omzetdoel, hoeveel verkopen dat zijn aan je gemiddelde prijs, en wat je elke maand op een aparte zakelijke spaarrekening zet zodat de grote facturen nooit meer verrassen. Vul zelf de grote facturen in die je per kwartaal verwacht: je jaarverzekeringen, softwarelicenties, je boekhouder, een opleiding. Die facturen horen ook in je bedrijfskosten per maand bij The Sales Compass te zitten, omgerekend per maand. Hier plan je alleen wanneer het geld klaar moet staan.</span></div>
   <div class="quarters" id="quarters"></div>
   <p class="sub" id="sbNote">Je sociale bijdragen staan hier zoals ze horen bij het inkomen uit je plan. De factuur die je sociaal verzekeringsfonds je in 2027 elk kwartaal stuurt, is een voorlopige bijdrage, berekend op je inkomen van drie jaar geleden of op een startersbedrag. Is die factuur lager dan het bedrag hier? Zet het verschil toch opzij, want de afrekening volgt later. Je personenbelasting betaal je pas na je aangifte. Voorafbetalen is voor een eenmanszaak niet meer verplicht, maar je krijgt er wel een korting voor.</p>
   <p class="sub">Ben je btw plichtig? De btw die je van je klanten ontvangt zit niet in deze bedragen. Zet die apart zodra ze binnenkomt, bovenop wat hier staat. Alles op dit blad is een schatting met de rekenregels van 2026. Kijk je plan na met je boekhouder.</p>
@@ -396,7 +396,7 @@ Vraag ik om een van deze standen, werk dan volgens die stand. Weet ik niet waar 
   <div class="card">
     <h3>Stand 3 · The Sales Compass</h3>
     <dl class="meta"><dt>Wanneer</dt><dd>Week 1, na je netto cijfer</dd><dt>Je hebt nodig</dt><dd>Je netto nodig, je bedrijfskosten per maand en je prijzen</dd><dt>Goed als</dt><dd>Je weet hoeveel klanten of verkopen je per week nodig hebt</dd></dl>
-    <pre class="prompt" id="p3">Start stand 3. Mijn netto nodig is [bedrag] per maand. Mijn bedrijfskosten zijn ongeveer [bedrag] per maand. Ik heb een [eenmanszaak of vennootschap]. Dit zijn mijn prijzen: [prijzen].</pre>
+    <pre class="prompt" id="p3">Start stand 3. Mijn netto nodig is [bedrag] per maand. Mijn bedrijfskosten zijn ongeveer [bedrag] per maand, exclusief btw en zonder sociale bijdragen, belastingen en overschrijvingen naar mijn privérekening. Ik heb een [eenmanszaak of vennootschap]. Dit zijn mijn prijzen: [prijzen].</pre>
     <div class="copyrow"><button type="button" data-copy="p3">Kopieer</button><span class="copied" aria-live="polite"></span></div>
   </div>
   <div class="card">
